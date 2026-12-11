@@ -21,3 +21,6 @@
 | 2026-10 | monad metropolis (cleanverse) | 6 wks | 2 | no | kanmani | 8 weeks, mainnet, real registry data | long event = long work |
 | 2026-10 | moonpay paybox ch. 1 | 36 hrs | 2 | no | — | — | a plugin the user installs for their own money |
 | 2026-11 | builder.io agent-native | 2 wks | 3 | no | muscle memory, eighty, verbatim, apprentice, groundswell | real stakes, working ai, telegram + mcp | stakes; the judged feature must run |
+| 2026-11 | apart ai x epistemics (confidence audit) | ~3 days | <1 (5.5 hrs) | not in the reviewed top 25% | not checked | a finding (ours hit a ceiling: 1.0 for every model), not an example idea, our own grading, a real readme | `steps/research.md` |
+| 2026-11 | aholo 3d ai (rummage) | 31 days | ~2 | top 50, no prize | ai pop-up book (users' photos and kids' drawings become 3d live) | the sponsor generating live from the user's input; more of the stack; a community push for the 30% vote | law 6 (clock from event open); law 8 |
+| 2026-11 | fly.io hacksgiving (bramblemoor) | 7 days | ? | not in public results (winners emailed dec 1) | not public | the partner connectors whose staff judged (5 of 6 judges) | law 8: the judge map |

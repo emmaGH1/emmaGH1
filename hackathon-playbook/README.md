@@ -1,4 +1,22 @@
-# hackathon playbook v4: read this first
+# hackathon playbook v5: read this first
+
+## what changed in v5 (dec 11)
+
+the post-mortems of rummage (aholo, top 50), bramblemoor (fly.io) and the apart epistemics sprint, checked against what jenny, tim and enoch's winning repos do. full write-up: the "hackathon playbook v5" doc.
+
+| v4 | v5 |
+|---|---|
+| the clock runs from build start; "time is never a reason to skip" | **the clock runs from the event's opening** (`opens` row in PLAN.md, status.mjs warns when the build starts at 25%+); **law 6: commit or skip**. 8 of 9 logged losses got 1–3 days whatever the window |
+| 25%: the sponsor step passes | **25%: the sponsor's best feature runs live from the user's own input** (law 8); a judge map in triage |
+| proof table below the first screen | **law 7: one result against a baseline on the first screen**, `CLAIMS.md` written before the run, a verify-in-30-seconds block, an honesty table |
+| idea score out of 10 | out of 14: + hero moment, + baseline; the hero, baseline and turn written per finalist; one entry, many tracks |
+| film: question → choice → consequence | + the product in the first 10 seconds, a 3-minute shape, the turn, a one-take on youtube the day the journey passes |
+| no research step | **`steps/research.md`**: finding as title, ceiling pilot, control, claims before data, outside gold labels |
+| self-check: the judge audit | + a 10-line self-judge before the audit; a criteria map in the form; community posts during the vote |
+
+---
+
+# v4 notes
 
 ## why v4
 
@@ -41,10 +59,10 @@ hackathon-playbook/
   lane.md           ← the lane, and what each event added to the core
   steps/
     1-triage.md  2-idea.md  3-build.md  4-design.md
-    5-demo.md  6-submit.md  7-postmortem.md
+    5-demo.md  6-submit.md  7-postmortem.md  research.md
   templates/
     AGENTS.md  BRIEF.md  PLAN.md  STATE.md
-    README.md  JUDGES.md  check-live.mjs  run-demo.ts
+    README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
     status.mjs  journey.mjs ← the honest progress board and its checks
     pi/stay-on-course.ts   ← pi extension: north star in every prompt, measured board under every reply
     core/                  ← reusable parts: guard.ts, evidence.ts, telegram.ts

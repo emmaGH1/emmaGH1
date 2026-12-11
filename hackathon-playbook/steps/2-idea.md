@@ -42,8 +42,11 @@ pick the best 3. for each, add:
 - **proof:** what a judge can check (a mainnet tx, a real api result, a playable link)
 - **the winners-post lines:** the two sentences the sponsor could publish: what someone did, and why that earns this award. underline the claim the demo must prove. (try writing stockup's honestly: "users bought tokenized stocks **with the binance web3 wallet**" — it wasn't true, and that shows before building.)
 - **the proof frame:** a sketch of the one screenshot you hope to capture at the payoff
+- **the hero moment:** "in the first 30 seconds, the user ___ and <the judges' sponsor feature> makes ___ appear live." the user's own input, the sponsor's hardest feature, on screen. (aholo's 1st place: the user's own photo becomes a 3d character in the book.)
+- **the baseline:** "without <sponsor or our tool>, ___. with it, ___." and how it gets measured (jenny's moneyowed-nvidia: with the tools 12 of 12 jobs done, the same model alone 2 of 12).
+- **the turn:** the moment in the film where something goes wrong and the product handles it: an attack, bad input, an outage, a cheater (enoch's clasp: the app turns hostile and is shut down four ways).
 
-## 2. score each finalist 0–2 (out of 10)
+## 2. score each finalist 0–2 (out of 14)
 
 | test | 2 means |
 |---|---|
@@ -52,12 +55,14 @@ pick the best 3. for each, add:
 | gate | every disqualifier can be passed, and the riskiest call works in hour 1 |
 | real | runs on real data / mainnet / production apis inside the window |
 | buildable | the one journey passes its checks by the 50% mark |
+| hero | the judges' sponsor feature runs live from the user's own input in the first 30 seconds |
+| baseline | there's a measurable with-vs-without result a judge can rerun |
 
 0 on **sponsor**, **gate** or **real** is out. ties go to the idea built on something the human noticed.
 
 ## 3. collision check (10 minutes, top 2 only)
 
-search this event's gallery and past editions (devpost, dorahacks), github and x. on a close match, name the wedge in one line or drop it. list earlier waves' winners; the pick must not clone them. the list goes in `AGENTS.md` → don't clone.
+search this event's gallery and past editions (devpost, dorahacks), github and x, the host's own list of example ideas, and the last month of repos from jenny, tim, enoch and mrnetwork (they enter the same events). on a close match, name the wedge in one line or drop it. list earlier waves' winners; the pick must not clone them. the list goes in `AGENTS.md` → don't clone.
 
 ## 4. the cold test, then one critique
 
@@ -74,6 +79,10 @@ send the human, phone-sized: per finalist the singularity line · score · winne
 2. `checks/journey.mjs` from `templates/journey.mjs`: one check per step, run at phone width against the live url. the sponsor step ties the sponsor's real response to a fresh input. add a fail-closed row (`J3!`): with the sponsor blocked, the app must not show success.
 3. **prove the checks bite:** run `node scripts/status.mjs` against the landing-page deploy. every step must fail. a check that passes now is worthless; rewrite it.
 4. send the human the journey table and the status board. on their yes: `node scripts/status.mjs --approve "idea approved"`, and commit.
+
+## one entry, many tracks (jenny's pattern)
+
+when an event has several tracks, partner use cases or bounties, build the entry once with a clean core, then add a thin repo or folder per track: its own results table against a baseline, its own `evidence/` and its own rerun command, named for that track's use case (jenny's moneyowed: one core, six partner repos at the same event). this is about the current build, not re-entering an old project: ideas still start fresh. what carries over between events is shared code (`templates/core/`: guard, evidence, receipts, telegram), so day one starts on working plumbing.
 
 ## don't
 

@@ -19,6 +19,20 @@ write three lines in `docs/PLAN.md` under the proof frame:
 
 ## 3. the cut
 
+**the first 10 seconds show the product doing its hero moment.** no logo intro, no setup. the question can be asked over the product on screen. (devpost's judges' guide: if the app first appears after 10 seconds, cut.)
+
+a 3-minute shape:
+
+| seconds | what |
+|---|---|
+| 0–10 | the product on screen, the hero moment starting |
+| 10–25 | who has the problem and what it costs them, one number |
+| 25–120 | the journey, live: the choice, the consequence, the sponsor doing the job |
+| 120–150 | **the turn:** something goes wrong and the product handles it |
+| 150–170 | the baseline result |
+| 170–180 | the invitation: the exact link to try |
+
+
 **question → choice → consequence → sponsor evidence at the point of use → invitation to try.**
 
 - **give the viewer a decision.** show the options, pause, then the answer. (rummage: three closed drawers, a beat, the tap. not a key found on the first pull in 3 seconds.)
@@ -35,7 +49,8 @@ write three lines in `docs/PLAN.md` under the proof frame:
 - **voice:** narration in the human's elevenlabs clone (draft in free local tts), word-synced captions, music cut to the reveal. assembled in hyperframes.
 - **the cold test** (a fresh agent, before the human sees it): play the decisive shot once, voice muted and editorial captions hidden. ask "what changed, and how could you tell?" if the answer has to quote the narrator, recut that shot.
 - **one approval:** the human watches the rough cut on their phone and says yes or what to change.
-- the event's real limit; export, upload where the form embeds it (devpost: public youtube or vimeo), keep the file in a github release, and **check the embed plays signed out**.
+- **record a rough one-take as soon as the journey passes**, upload it unlisted to youtube that day, then improve it and swap the link. a working app always has a video in the form.
+- the event's real limit; export, upload to youtube (unlisted or public) even when the form doesn't ask, put the thumbnail link and the video at the top of the readme, keep the file in a github release as a backup only, and **check the link plays in a private window, signed out**. judges don't download release files.
 - **minimum** (last hour, or the film is blocked): the capture of the decisive moment, a voiceover, a title card with the question and an end card with the link. a working app always gets a video.
 
 ## camera-ready app (while building)

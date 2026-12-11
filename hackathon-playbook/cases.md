@@ -93,6 +93,13 @@ jenny's aegis-skills ships okx's official agent skills in `.agents/skills/`; kes
 - **submission answers in the repo:** brokro's `SUBMISSION.md` keeps the form answers version-controlled.
 - **many prize slots, many losses:** tim's 20 wins over a year include 2nds, 3rds, tracks and categories. the realistic target is about 1 in 5.
 
+## what v5 added (dec 11): four winning repos, read closely
+
+- **jenny, moneyowed-nvidia:** one product (moneyowed) split into six repos for one event, one per partner use case, each naming the partner's own use case numbers. opens on a cost-per-completed-job table: nemotron with moneyowed's tools 12/12 at $0.006 a job, the same model alone 2/12. then dollars: the rules engine recovers $11,500 of $11,500 owed, the best model alone $8,000 with a $200 wrong claim. answers written before any run; every transcript in `evidence/`; one command reruns it. → law 7, one entry many tracks.
+- **tim, scrutineer (1st, hack apertus track 1b):** the title is the finding ("in french or english it will usually tell you rejected, whatever actually happened"). one anecdote, then every swiss federal vote since 1990: 6,716 questions, 8 question types, a control that hides the title, a question about a vote not yet held. a dated claim ledger before the first request; the headline claim failed and he reported it. dataset on hugging face, gold from the official record pinned by hash. → `steps/research.md`.
+- **enoch, clasp (overall winner, nervos fiber infrastructure):** banner, one promise, youtube demo embedded, "verify it yourself in 30 seconds" (three commands, expected output), a real testnet proof section, a security lab ("attack it and watch it win"), an honesty table of what's real vs simplified. the film has a turn: the app turns hostile and is shut down four ways. → step 5's turn, step 6's verify block and honesty table.
+- **aholo winners (rummage's event):** 1st, an ai pop-up book where the user's photo and kids' drawings become 3d live. 3rd included a robot sim with a surprising measured finding (a 57kg sandbag passed 8 of 10 runs, a skateboard under 3kg passed 0 of 10). 6 of 16 single awards were for popularity. the ¥100k "3d ai new species" award went unclaimed and becomes a fund and incubation program. → law 8, the community line in step 6.
+
 ## worked examples for v4 (nov 22)
 
 ### the singularity: roux

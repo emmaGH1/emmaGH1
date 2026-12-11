@@ -1,13 +1,13 @@
 ---
 name: hackathon-playbook
-description: emmanuel's hackathon playbook (v4). use when deciding whether to enter a hackathon, picking an idea, building, checking progress, writing the readme, demoing, submitting or reviewing a result, or when the human says "triage", "idea", "status", "checkpoint", "readme", "demo", "submit", "postmortem", "away mode" or "note:".
+description: emmanuel's hackathon playbook (v5). use when deciding whether to enter a hackathon, picking an idea, building, checking progress, writing the readme, demoing, submitting or reviewing a result, or when the human says "triage", "idea", "status", "checkpoint", "readme", "demo", "submit", "postmortem", "away mode" or "note:".
 ---
 
-# hackathon playbook v4
+# hackathon playbook v5
 
 one goal: **place.** this file is loaded every session; open a step file only when you reach it.
 
-## the five laws
+## the eight laws
 
 1. **qualify before you impress.** most losses happened before a judge understood the entry (no store link, the judged feature didn't run, the named wallet unused). try the hardest qualifying step and the riskiest sponsor call for real, in hour 1.
 2. **one action, two payoffs.** the idea is one user action whose result also gives the sponsor what it wants: *"when they ___, they get ___, and <sponsor> gets ___."* (roux: friends tap once, get a fair restaurant; flynet gets diners at blackbird.)
@@ -15,19 +15,23 @@ one goal: **place.** this file is loaded every session; open a step file only wh
 4. **the repo measures progress, not the agent.** progress is `node scripts/status.mjs`: every journey step has an approved check run on the live url. no percentages, no "almost done".
 5. **the readme is the product page.** judges read the readme, not the code. it opens on what the reader gets to do, shows it, and lets them try exactly that.
 
+6. **commit or skip.** enter only when you can give the build at least 40% of the event's window, or when shared code you already have does most of the plumbing. a 2-day build in a month-long event is a skip, not an entry (rummage: about 2 of 31 days; apart epistemics: 5.5 hours).
+7. **beat a baseline in public.** the readme's first screen carries one measured result against a baseline: with the sponsor vs without, your tool vs the model alone, before vs after. the expected answers are written in `CLAIMS.md` before the run. no baseline, no finding.
+8. **build for the judges in the room.** list every judge and partner company in triage. the sponsor feature those judges care about most runs live, from the user's own input, in the first 30 seconds of the film (aholo's winner made 3d from the user's own photo; rummage pre-generated everything. at fly.io, 5 of 6 judges came from partners bramblemoor didn't use).
+
 never fabricate: no invented users, metrics, transactions, "live" states or ai results. no forced "first ever" claims.
 
 ## the clock
 
-the clock runs from build start to deadline; marks are percentages of it.
+the clock runs from **the event's opening** to the deadline; marks are percentages of it. a late start shows up as a late clock, not a fresh one. (v4 ran it from build start, so starting with 2 days left in a month-long event still read as "hour 1, on time".)
 
 | mark | must be true (measured by `status`) |
 |---|---|
-| hour 1 | brief written, sponsor tooling installed, live url up, hardest qualifying step and riskiest sponsor call tried for real |
+| hour 1 of the build | brief written, judge map done, sponsor tooling installed, live url up, hardest qualifying step and riskiest sponsor call tried for real |
 | 10% | idea picked; journey and checks approved (`--approve`) |
-| 25% | the sponsor step passes in the deployed app |
+| 25% | the sponsor's best feature runs live, from the user's own input, in the deployed app |
 | 50% | the whole journey passes on a phone, logged out |
-| 75% | **freeze.** readme, film and judges file done |
+| 75% | **freeze.** readme, film and judges file done; `evidence/`, `CLAIMS.md` and the baseline table in the readme |
 | 90% | submitted · the rest is buffer |
 
 until the journey passes, the agent only works on the first step that isn't passing.
@@ -51,10 +55,11 @@ every build reply starts with one line: `step 3 · build · clock 48% · next: J
 | 5 · demo | `steps/5-demo.md` | first successful run, or "demo" |
 | 6 · readme + submit | `steps/6-submit.md` | from 50%; "readme" or "submit" |
 | 7 · postmortem | `steps/7-postmortem.md` | results are out, or "postmortem" |
+| research sprints | `steps/research.md` | a research or eval event (apart, benchmarks): read with steps 2, 5 and 6 |
 
 ## project files
 
-`AGENTS.md` (event spec) · `docs/BRIEF.md` (rules, prizes, disqualifiers) · `docs/PLAN.md` (north star, journey, clock: the human's) · `docs/STATE.md` (next, later, friction, limits) · `checks/journey.mjs` + `scripts/status.mjs` (progress) · `scripts/check-live.mjs` + `JUDGES.md` + `evidence/` (proof for judges) · `.pi/extensions/stay-on-course.ts`. templates for all of them are in `templates/`.
+`AGENTS.md` (event spec) · `docs/BRIEF.md` (rules, prizes, disqualifiers) · `docs/PLAN.md` (north star, journey, clock: the human's) · `docs/STATE.md` (next, later, friction, limits) · `checks/journey.mjs` + `scripts/status.mjs` (progress) · `scripts/check-live.mjs` + `JUDGES.md` + `evidence/` + `CLAIMS.md` (expected results, written before the run) (proof for judges) · `.pi/extensions/stay-on-course.ts`. templates for all of them are in `templates/`.
 
 ## shorthand
 

@@ -2,13 +2,13 @@
 
 > output: `docs/BRIEF.md` (from `templates/BRIEF.md`) and a phone-sized verdict. no ideas yet.
 
-**time is never a reason to recommend skipping.** triage reports the time left and fits the plan to it. the agent gives a time-based opinion on skipping only when the human asks for one ("should i skip?").
+**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 9 logged losses got 1 to 3 days of building, whatever the window, and the one win got 4 days of a 1-week event. so triage now states the share of the window you can really give. under 25%: recommend skip, unless shared code does most of the plumbing. 25 to 40%: say it's a stretch. the human still decides.
 
 read the official sources: the event page, the rules/terms, faq, judging, prizes, sponsor docs, and last edition's winners if there was one. gemini does the reading.
 
 ## 1. the facts
 
-- **window:** build start → deadline, converted to lagos time (WAT). note any "ends today at 8pm ET" style traps.
+- **window:** the event's opening → deadline, converted to lagos time (WAT), plus the day you'd really start building and what share of the window that leaves. note any "ends today at 8pm ET" style traps.
 - **disqualifiers:** every hard requirement becomes a checkbox. the usual ones:
   - live in a public store by the deadline (shipaton screens on a valid store url before anything else)
   - a specific chain or mainnet
@@ -21,6 +21,8 @@ read the official sources: the event page, the rules/terms, faq, judging, prizes
 - **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, and which form field it goes in. pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
 - **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties. (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)
 - **judges:** sponsor devrel, engineers, vcs, a panel of 15, a community vote?
+- **the judge map:** every named judge, their company, and what that company sells. a partner whose staff judge you is worth more than any other integration (fly.io hacksgiving: 5 of 6 judges from typesafe ai, box, pinecone, ollama and apify). when the brief winks at partners, it means "use them". note the community vote's weight and where the voters are (aholo: 30% community, six popularity awards).
+- **the example ideas:** if the host lists example projects, copy them. many teams will build them (apart epistemics: our idea was on their list).
 
 ## 2. what the sponsor wants more of
 
@@ -44,8 +46,10 @@ how well the event suits you. time and how many events you're in are not part of
 | the sponsor's core product is reachable in hour 1 (keys, sdk, faucet, access approval) | 2 · partly → 1 · no → 0 |
 | you have an edge: the lane (`lane.md`) and its core fit, something in `problems.md` fits, or domain knowledge (geology and mining, nigerian markets and cash habits, crypto communities, webtoon creators, pidgin) | 1 |
 | the judging rewards a working product over a pitch (demo, completeness, sponsor use weigh more than slides) | 1 |
+| the judges' or partners' own product can run live, from the user's input, in the payoff | 1 |
+| the share of the window you can give | over 40%, or shared code covers the plumbing → 2 · 25–40% → 1 · under 25% → 0 |
 
-**4–6 strong fit · 2–3 workable · 0–1 weak.**
+**6–9 strong fit · 4–5 workable · 0–3 weak.** a 0 on the window line is a skip recommendation (law 6).
 
 **hard stops** (only these): a disqualifier you can't meet at all, such as no store account, no mainnet funds, no api access or ineligible region. say so plainly; the human still decides.
 
@@ -64,7 +68,7 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 - **keep a calendar** in `results.md` → "upcoming": every event you're in or considering, with its window and deadline in WAT.
 - **long events get the early weeks**, so their last week is polish and a sprint can sit beside them.
 - **two deadlines within 3 days of each other: a head-to-head.** for each: reachable prizes from the prize map, hours to credible proof, outside approvals needed (store review, api access, wallet pairing), and which entry would slip. name the better bet and why; it gets the full clock, the other gets the late-start plan. if both have a verified hard stop, report both. the human decides, and can swap them.
-- short builds are normal: serial winners also build in 2–5 days and overlap events (`cases.md`). with little time, spend it on the hard part, live, and on evidence, not on breadth.
+- short builds only work with a head start: serial winners who build in 2–5 days carry a core across events (jenny's moneyowed fed six partner repos at one event). with no head start and under 25% of the window, law 6 says skip.
 
 ## 6. try the gate (15–60 minutes, before the verdict)
 
@@ -73,6 +77,7 @@ the hardest qualifying step and the riskiest sponsor call, for real: create the 
 ## 7. the verdict (one screen)
 
 - fit score and the single biggest risk
+- the share of the window you can give, and the judge map
 - deadline in WAT, time left, and which plan size from §5 applies
 - clashes with anything in the upcoming calendar
 - the disqualifier list, the gate you tried and what happened, and any hard stop

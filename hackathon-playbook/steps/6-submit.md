@@ -30,10 +30,11 @@ then, in this order:
 3. **three links at most:** try the example · ▶ the film (a thumbnail with a play button linking to youtube, not a "download" link) · judges start here
 4. **the hero:** a short loop of the payoff from the real app (below 2 mb as a loading budget; a useful first frame, alt text and a visible caption). if the key detail gets illegible at that size, use two close stills.
 5. **a caption that tells them what to try:** *"try the yellow chest in this room. one of its three drawers holds a key."*
-6. **three or four plain sentences:** what the sponsor made possible, the one deliberate decision that shows you know what you're doing (*"the furniture is generated ahead of time, so you can play without an account or api key"*), and the variety (levels, modes, sharing)
-7. **a second image only if it answers a different question** (rummage: the in-game "see how lux3d built this room" inspector, cropped so its labels read on a phone)
+6. **one measured result against a baseline, in plain words** (law 7): "with <sponsor>, 12 of 12 jobs done; the same model alone, 2 of 12." link the table below.
+7. **three or four plain sentences:** what the sponsor made possible, the one deliberate decision that shows you know what you're doing (*"the furniture is generated ahead of time, so you can play without an account or api key"*), and the variety (levels, modes, sharing)
+8. **a second image only if it answers a different question** (rummage: the in-game "see how lux3d built this room" inspector, cropped so its labels read on a phone)
 
-below the first screen: judges start here (90 seconds, no login) → how it works → built on <sponsor> (what it supplied, what we added) → proof table → run it (in `<details>`) → scope and limits (short; specifics linked).
+below the first screen: judges start here (90 seconds, no login) → **verify it yourself in 30 seconds** (one command or click and its expected output) → how it works → built on <sponsor> (every sponsor feature used, named as its docs name it) → the baseline table and proof table → **what's real and what's simulated** (a short honesty table: real, simulated, mocked, why) → run it (in `<details>`) → scope and limits (short; specifics linked).
 
 ### writing rules
 
@@ -87,9 +88,27 @@ the form is its own text, not the readme pasted (relative images, file links and
 
 - title and one line · description · repo, live url, video url
 - track, plus **every bounty and award from the prize map** it qualifies for, each with the field that proves it
+- **the criteria map:** one sentence per judging criterion pointing at its evidence ("tool use 30%: lux3d text-to-3d, part split and articulation, see the film at 0:42")
 - sponsor products used · known limits · deadline in WAT
 
-### 5. judge audit (one pass, a different model)
+### 5. self-judge, then the judge audit
+
+score each 0–2 before the audit. under 14 of 20: fix the lowest line first.
+
+| line | 2 means |
+|---|---|
+| hero moment | the judges' sponsor feature runs live from the user's own input |
+| sponsor depth | every feature the judges will expect is used and named |
+| baseline | a measured result against a baseline is on the first screen |
+| first 10 seconds | the film shows the product, not a logo |
+| the turn | the film shows something going wrong and handled |
+| try it | a stranger can try it in 30 seconds, signed out, on a phone |
+| honesty | real vs simulated stated plainly |
+| criteria map | each criterion has a line pointing to proof |
+| collision | nobody in the circle submitted the same thing |
+| community | posts went out during the build where the voters are |
+
+then the judge audit (one pass, a different model):
 
 as the sponsor's judge, criteria open: can i tell what the sponsor supplied, what the builder added, and how to check both? what's the easiest reason to reject or forget this? then refute: for each claim in `JUDGES.md`, try to show it's false by running its command. fix the top 3 findings. nothing else.
 
@@ -98,5 +117,6 @@ as the sponsor's judge, criteria open: can i tell what the sponsor supplied, wha
 ### 6. after submitting
 
 - draft an x post for the human to approve: the hero loop or film, one line, the sponsor tagged
+- when there's a community vote: draft posts for the event's own community, in its language, during the voting window, for the human to approve (aholo: 30% community vote and six popularity awards; rummage had one x post)
 - tag the commit `submitted`; **don't push to the submitted repo** until results are out (judges may check commit dates); keep the live url and backend up
 - note the results date in `docs/STATE.md` for step 7

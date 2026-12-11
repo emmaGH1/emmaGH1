@@ -34,10 +34,11 @@ each row has a check in `checks/journey.mjs`. `scripts/status.mjs` reads this ta
 
 ## clock
 
-`status` reads `start` and `deadline` (ISO with offset, e.g. 2026-11-17T09:00+01:00).
+`status` reads `opens`, `start` and `deadline` (ISO with offset, e.g. 2026-11-17T09:00+01:00). the clock runs from `opens`, the event's own start (law 6); `start` is when you began building.
 
 | mark | date and time | must be true |
 |---|---|---|
+| opens | | the event's own start; the clock runs from here |
 | start | | hardest gate and riskiest sponsor call tried |
 | deadline | | |
 | 10% | | idea picked, journey + checks approved |
