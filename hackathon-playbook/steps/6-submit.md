@@ -64,7 +64,7 @@ below the first screen: judges start here (90 seconds, no login) → **verify it
    6. at phone width, can it read the result and reach the main action?
    7. does the form preview answer the event's criteria on its own, with working public links?
 3. fix the first failure, recheck links. **a broken main path or a misleading claim blocks release whatever the score.**
-4. `node scripts/preflight.mjs`: the template readme, a video that's only a release download, claims written after the data, commits outside the window, dead or localhost links, unticked disqualifiers, relative links in the form and leaked keys all show as blocking lines. none may be left at freeze.
+4. `node scripts/preflight.mjs`: the template readme, a video that's only a release download, claims written after the data, commits outside the window, dead or localhost links, unticked disqualifiers, relative links in the form and leaked keys all show as blocking lines. none may be left at freeze. paste the output verbatim. a check is skipped only with a visible `<!-- preflight: skip <check> (why) -->` in the readme or brief, which shows on every run.
 
 ## the rest of the submission
 
