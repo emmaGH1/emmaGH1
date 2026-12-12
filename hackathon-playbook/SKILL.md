@@ -9,7 +9,7 @@ one goal: **place.** this file is loaded every session; open a step file only wh
 
 ## the rails (v6)
 
-the playbook is enforced by the machine, not by memory. `rails/` installs once for claude code, codex and pi (`node rails/install.mjs`). in a project with `.hack/state.json`:
+the playbook is enforced by the machine, not by memory. `rails/` installs once for claude code, codex, pi and antigravity (`node rails/install.mjs`). in a project with `.hack/state.json`:
 - **every prompt, compaction and provider switch** gets the current phase card injected (phase, clock, open gate, locked idea, the human's standing rules, what to do now). the card is the source of truth, not the chat summary.
 - **edits the phase doesn't allow are refused** (write tools, apply_patch, obvious shell writes); anything that slips through the shell is moved to `.hack/quarantine/`. app code waits for the plan gate, the film for the storyboard gate, and at 75% of the clock the app freezes on its own.
 - **gates open only on the human's literal reply.** the agent proposes with `node ~/.hackgate/hack.mjs gate <name> "<option>" …`; the human answers. "yeah go ahead" doesn't pass a gate. there is no approve command for agents.

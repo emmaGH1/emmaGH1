@@ -126,4 +126,20 @@ ok(/edits blocked: \d+/.test(hack("report")), "report counts what the rails did"
   const H = join(T, "home"); mkdirSync(H); const oldHome = process.env.HOME; process.env.HOME = H;
   r = say("hack https://example.com/y", H); process.env.HOME = oldHome;
   ok(!existsSync(join(H, ".hack")) && /could not start/.test(r.context || ""), "no event is started in the home folder"); }
+// --- antigravity adapter (payloads as its hooks docs describe them)
+{ const AGA = new URL("./adapters/antigravity.mjs", import.meta.url).pathname, P4 = join(T, "proj-ag"); mkdirSync(P4);
+  const ag = (o) => { const r = execFileSync("node", [AGA], { input: JSON.stringify({ conversationId: "c1", cwd: P4, workspacePaths: [P4], ...o }), encoding: "utf8", env: process.env }); return r ? JSON.parse(r) : null; };
+  let o = ag({ hookEventName: "PreInvocation", invocationNum: 0, lastUserInput: "https://dorahacks.io/hackathon/x /hackathon-playbook" });
+  ok(existsSync(join(P4, ".hack/state.json")) && /PHASE: TRIAGE/.test(o.injectSteps[0].systemMessage.systemMessage), "antigravity: the human's start message opens the event and injects the triage card");
+  ok(ag({ hookEventName: "PreInvocation", invocationNum: 2, lastUserInput: "https://dorahacks.io/hackathon/x /hackathon-playbook" }) === null, "antigravity: later model calls in the same turn inject nothing new");
+  o = ag({ hookEventName: "PreToolUse", toolCall: { name: "write_file", args: { Path: JSON.stringify(join(P4, "src/index.html")), Content: '"<h1>hi</h1>"' } } });
+  ok(o && o.decision === "deny", "antigravity: write_file into src/ during triage is denied");
+  ok(ag({ hookEventName: "PreToolUse", toolCall: { name: "write_file", args: { Path: join(P4, "docs/BRIEF.md") } } }) === null, "antigravity: docs/BRIEF.md is allowed (prints nothing, keeps the user's permission mode)");
+  o = ag({ hookEventName: "PreToolUse", toolCall: { name: "run_command", args: { CommandLine: "npx create-vite@latest app" } } });
+  ok(o && o.decision === "deny", "antigravity: a scaffolder in run_command is denied");
+  ag({ hookEventName: "PreToolUse", toolCall: { name: "run_command", args: { CommandLine: "ls" } } });
+  mkdirSync(join(P4, "app"), { recursive: true }); writeFileSync(join(P4, "app/main.js"), "x");
+  ag({ hookEventName: "PostToolUse", toolCall: { name: "run_command", args: { CommandLine: "ls" } } });
+  o = ag({ hookEventName: "PreInvocation", invocationNum: 1, lastUserInput: "" });
+  ok(!existsSync(join(P4, "app/main.js")) && o && /quarantine/.test(o.injectSteps[0].systemMessage.systemMessage), "antigravity: a shell-written file is quarantined and the note arrives before the next model call"); }
 console.log(fail ? `\n${fail} failed` : "\nall rails tests passed"); process.exit(fail ? 1 : 0);

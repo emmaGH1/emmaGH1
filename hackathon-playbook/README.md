@@ -16,7 +16,7 @@ v6 makes the machine hold the process:
 | "I have always said…" | `rule: <text>` puts a standing rule on every card |
 | mid-build "10x" and pivots | `replan <why>` reopens the plan, with its clock cost shown first; `jump <phase> <why>` is the logged escape hatch |
 | two entries at once | the triage card lists your other open entries |
-| each agent loaded the working tree | `rails/install.mjs` installs **one frozen version** for all three tools |
+| each agent loaded the working tree | `rails/install.mjs` installs **one frozen version** for all four tools (antigravity had no playbook at all) |
 
 `node ~/.hackgate/hack.mjs report` shows what the rails did in an entry. every postmortem starts there.
 
@@ -90,8 +90,8 @@ hackathon-playbook/
   rails/
     core.mjs  hack.mjs     ← the state, gates and phase rules; the agent's commands (no approve)
     cards/                 ← the phase cards injected into every prompt (triage · idea · plan · build · freeze · submitted)
-    adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension
-    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 66 tests with no model
+    adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension · adapters/antigravity.mjs ← antigravity hooks
+    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 72 tests with no model
   templates/
     AGENTS.md  BRIEF.md  PLAN.md  STATE.md
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
@@ -105,7 +105,7 @@ hackathon-playbook/
 
 ## install on the vps
 
-1. once per version: `node rails/install.mjs --dry-run`, then `node rails/install.mjs`. it copies this version to `~/.hackgate-releases/`, points all three skill links at it, adds the hooks to claude code and codex (and trusts them), and installs the pi extension globally. `--uninstall` removes the hooks. it reads every settings file first and stops, changing nothing, if one doesn't parse; each file it edits gets a `.bak-<time>` copy. codex trusts hooks by their position in `~/.codex/hooks.json`, so run the install again after editing that file.
+1. once per version: `node rails/install.mjs --dry-run`, then `node rails/install.mjs`. it copies this version to `~/.hackgate-releases/`, points all four skill links at it, adds the hooks to claude code and codex (and trusts them), installs the pi extension globally, and adds antigravity's hooks to `~/.gemini/config/hooks.json` and to each T3 antigravity profile (T3 gives antigravity a private home that skips your global hooks). `--uninstall` removes the hooks. it reads every settings file first and stops, changing nothing, if one doesn't parse; each file it edits gets a `.bak-<time>` copy. codex trusts hooks by their position in `~/.codex/hooks.json`, so run the install again after editing that file.
 2. per project (step 3, hour 1): copy `templates/status.mjs` → `scripts/`, `templates/journey.mjs` → `checks/`, `templates/check-live.mjs` → `scripts/`, `templates/preflight.mjs` → `scripts/`, `templates/SCORECARD.md` → `docs/`.
 3. start an event: a new T3 project folder (not the home folder), then type `hack <event link>`, or the link and the playbook skill in either order. the reply should be six short questions and what it's fetching, never a build idea.
 

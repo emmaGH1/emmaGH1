@@ -4,7 +4,7 @@
 //   node rails/install.mjs               install this version (a frozen copy, not the working tree)
 //   node rails/install.mjs --uninstall   remove the hooks and the pi extension (skill links are left as they are)
 // the hooks do nothing in folders without .hack/, so other projects are untouched.
-import { existsSync, readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, symlinkSync, lstatSync, readlinkSync, unlinkSync, renameSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, symlinkSync, lstatSync, readlinkSync, unlinkSync, renameSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -56,6 +56,10 @@ const CODEX_HOOKS = {
 const CH = process.env.CODEX_HOME || join(H, ".codex");
 const CLAUDE_SETTINGS = readJSON(join(H, ".claude/settings.json"), {});
 const CODEX_HOOKS_FILE = readJSON(join(CH, "hooks.json"), {});
+// antigravity: the global config, plus each T3 profile (T3 gives antigravity a private GEMINI_HOME that skips global hooks)
+const T3_AG = join(H, ".t3/userdata/providers/antigravity");
+const AG_DIRS = [join(H, ".gemini/config"), ...(existsSync(T3_AG) ? readdirSync(T3_AG).map((d) => join(T3_AG, d, "config")).filter((d) => existsSync(d)) : [])];
+const AG_FILES = AG_DIRS.map((d) => [join(d, "hooks.json"), readJSON(join(d, "hooks.json"), {})]);
 
 // 1. a frozen copy of this version, and ~/.hackgate pointing at its rails
 if (!UN) {
@@ -63,7 +67,7 @@ if (!UN) {
   act(`make ${REL} read-only (so an agent can't quietly patch the rails)`, () => execFileSync("chmod", ["-R", "a-w", REL]));
   act(`link ${LINK} → ${join(REL, "rails")}`, () => { try { unlinkSync(LINK); } catch {} symlinkSync(join(REL, "rails"), LINK); });
   // 2. every agent loads the same playbook version
-  for (const dir of [join(H, ".claude/skills"), join(H, ".codex/skills"), join(H, ".pi/agent/skills")]) {
+  for (const dir of [join(H, ".claude/skills"), join(H, ".codex/skills"), join(H, ".pi/agent/skills"), join(H, ".gemini/config/skills")]) {
     const l = join(dir, "hackathon-playbook");
     let was = "(none)"; try { was = lstatSync(l).isSymbolicLink() ? readlinkSync(l) : "(a real folder: moved aside)"; } catch {}
     act(`skill link ${l}: ${was} → ${REL}`, () => { mkdirSync(dir, { recursive: true }); try { const s = lstatSync(l); if (s.isSymbolicLink()) unlinkSync(l); else renameSync(l, l + ".before-rails-" + Date.now()); } catch {} symlinkSync(REL, l); });
@@ -100,6 +104,22 @@ if (!UN) {
   const f = join(H, ".pi/agent/extensions/hackathon-rails.ts");
   if (UN) act(`remove ${f}`, () => rmSync(f, { force: true }));
   else act(`write ${f}`, () => { mkdirSync(dirname(f), { recursive: true }); cpSync(join(RAILS, "adapters/pi.ts"), f); });
+}
+// 6. antigravity: a named hook in hooks.json (PreInvocation carries the human's message; PreToolUse denies)
+{
+  const AG = `node ${join(LINK, "adapters", "antigravity.mjs")}`;
+  const h = (timeout = 10) => ({ type: "command", command: AG, timeout });
+  const OURS = {
+    SessionStart: [h()],
+    PreInvocation: [h()],
+    PreToolUse: [{ matcher: "run_command|write_file|edit_file|.*write.*|.*edit.*|.*replace.*|.*create.*", hooks: [h()] }],
+    PostToolUse: [{ matcher: "run_command", hooks: [h(20)] }],
+  };
+  for (const [f, s] of AG_FILES) {
+    if (UN) { if (s["hackathon-rails"]) { delete s["hackathon-rails"]; act(`remove rails hooks from ${f}`, () => writeSafe(f, JSON.stringify(s, null, 2) + "\n")); } continue; }
+    s["hackathon-rails"] = OURS;
+    act(`add rails hooks in ${f}`, () => writeSafe(f, JSON.stringify(s, null, 2) + "\n"));
+  }
 }
 say(UN ? "rails removed." : `rails ${VERSION} (${rev}) installed. start an event by typing: hack <event link> (or the playbook skill with a link) in a new project folder.`);
 
