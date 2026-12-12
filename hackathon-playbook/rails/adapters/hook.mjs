@@ -28,6 +28,11 @@ try {
     const r = handle({ kind: "post_shell", cwd });
     if (r.context) out = { hookSpecificOutput: { hookEventName: name, additionalContext: r.context } };
   }
-} catch (e) { out = {}; }
+} catch (e) {
+  out = {};
+  try { const { appendFileSync, mkdirSync } = await import("node:fs"); const { join } = await import("node:path"); const { homedir } = await import("node:os");
+    const d = process.env.HACKGATE_STATE || join(homedir(), ".hackgate-state"); mkdirSync(d, { recursive: true });
+    appendFileSync(join(d, "errors.log"), `${new Date().toISOString()} ${e && e.stack || e}\n`); } catch {}
+}
 if (Object.keys(out).length) process.stdout.write(JSON.stringify(out));
 process.exit(0);

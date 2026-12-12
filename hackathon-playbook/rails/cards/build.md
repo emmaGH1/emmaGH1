@@ -6,6 +6,6 @@
 - the film is planned with the human (storyboard and voice approved) before anything is rendered. never start a film without them.
 - a new feature, idea or "10x" mid-build is a replan: tell the human the clock cost in one line and wait for "replan <why>".
 - commit every finished task; keep docs/STATE.md's next action current (any agent may pick this up after a switch).
-- never spend money, publish, post, submit or contact organizers without the human's explicit yes.
+- never spend money, publish, post, submit or contact organizers without the human's explicit yes. transfers and publishing commands are fenced until they reply "allow: <exactly what>".
 freeze comes on its own at 75% of the clock.
 depth: steps/3-build.md, steps/4-design.md, steps/5-demo.md.

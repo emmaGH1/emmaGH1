@@ -91,7 +91,7 @@ hackathon-playbook/
     core.mjs  hack.mjs     ← the state, gates and phase rules; the agent's commands (no approve)
     cards/                 ← the phase cards injected into every prompt (triage · idea · plan · build · freeze · submitted)
     adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension
-    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 40 tests with no model
+    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 52 tests with no model
   templates/
     AGENTS.md  BRIEF.md  PLAN.md  STATE.md
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts

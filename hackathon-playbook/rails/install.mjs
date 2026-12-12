@@ -46,7 +46,8 @@ const CODEX_HOOKS = {
 
 // 1. a frozen copy of this version, and ~/.hackgate pointing at its rails
 if (!UN) {
-  act(`copy ${BOOK} → ${REL}`, () => { mkdirSync(dirname(REL), { recursive: true }); rmSync(REL, { recursive: true, force: true }); cpSync(BOOK, REL, { recursive: true, filter: (s) => !/\/(node_modules|\.git)(\/|$)/.test(s) }); });
+  act(`copy ${BOOK} → ${REL}`, () => { mkdirSync(dirname(REL), { recursive: true }); try { execFileSync("chmod", ["-R", "u+w", REL]); } catch {} rmSync(REL, { recursive: true, force: true }); cpSync(BOOK, REL, { recursive: true, filter: (s) => !/\/(node_modules|\.git)(\/|$)/.test(s) }); });
+  act(`make ${REL} read-only (so an agent can't quietly patch the rails)`, () => execFileSync("chmod", ["-R", "a-w", REL]));
   act(`link ${LINK} → ${join(REL, "rails")}`, () => { try { unlinkSync(LINK); } catch {} symlinkSync(join(REL, "rails"), LINK); });
   // 2. every agent loads the same playbook version
   for (const dir of [join(H, ".claude/skills"), join(H, ".codex/skills"), join(H, ".pi/agent/skills")]) {

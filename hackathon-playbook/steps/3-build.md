@@ -5,7 +5,7 @@
 ## hour 1
 
 - repo with `AGENTS.md` (`templates/AGENTS.md`), `docs/BRIEF.md`, `docs/PLAN.md`, `docs/STATE.md`
-- copy into the project: `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/preflight.mjs` → `scripts/preflight.mjs`. the rails are installed globally; nothing to copy for them.
+- copy into the project (in the plan phase; after the plan gate `scripts/` measuring tools and `checks/` are locked): `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/preflight.mjs` → `scripts/preflight.mjs`. the rails are installed globally; nothing to copy for them.
 - fill the `opens`, `start` and `deadline` rows in `docs/PLAN.md` now: `status` and `preflight` both read them.
 - in the lane: copy `templates/core/` to `src/core/`; the sponsor's sdk goes in an adapter next to it
 - **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess". **a young language or sdk outside our stack** (gno, move, cairo): the gate includes writing, testing and deploying one tiny contract locally in hour 1, because agents' memory of young apis is out of date (gno's `cross(cur)` and `cur.Previous()` had changed).

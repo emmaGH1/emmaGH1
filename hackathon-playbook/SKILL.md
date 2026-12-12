@@ -16,7 +16,7 @@ the playbook is enforced by the machine, not by memory. `rails/` installs once f
 
 **starting an event:** the human types `hack <link>`, or the playbook skill with a link, in an empty project folder. that creates `.hack/` in triage; no build suggestion comes first.
 
-**the human's replies** (anything else is ordinary chat): `1` `2` `3` pick an option · `yes` / `no` · `more` (none of these) · `skip: <why>` (waive this gate, logged) · `rule: <text>` (a standing rule, shown on every card) · `replan <why>` (reopen the plan) · `unfreeze <why>` (2 hours of app fixes after the freeze) · `jump <phase> <why>` (go straight to a phase, logged as a waiver) · `note: <text>` · `status`.
+**the human's replies** (anything else is ordinary chat): `1` `2` `3` pick an option · `yes` / `no` · `more` (none of these) · `skip: <why>` (waive this gate, logged) · `rule: <text>` (a standing rule, shown on every card) · `allow: <what>` (one money/transfer/publishing action, 30 minutes) · `replan <why>` (reopen the plan) · `unfreeze <why>` (2 hours of app fixes after the freeze) · `jump <phase> <why>` (go straight to a phase, logged as a waiver) · `note: <text>` · `status`.
 
 `node ~/.hackgate/hack.mjs report` shows what the rails did: cards injected, edits blocked, gates, waivers. every postmortem starts with it.
 
