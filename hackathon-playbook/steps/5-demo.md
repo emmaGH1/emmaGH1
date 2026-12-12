@@ -19,7 +19,7 @@ write three lines in `docs/PLAN.md` under the proof frame:
 
 ## 3. the cut
 
-**the first 10 seconds show the product doing its hero moment.** no logo intro, no setup. the question can be asked over the product on screen. (devpost's judges' guide: if the app first appears after 10 seconds, cut.)
+**the first 10 seconds show the product doing its hero moment**, or a short cold open of the real situation it fixes that cuts straight into it. no logo intro, no title card, no abstract flourish. the question can be asked over the product on screen. (devpost's judges' guide: if the app first appears after 10 seconds, cut.)
 
 a 3-minute shape:
 
@@ -46,10 +46,13 @@ a 3-minute shape:
 ## 4. finish
 
 - **real product, honest labels.** the agent drives the real app (`templates/run-demo.ts`: playwright, `data-demo` marks, visible cursor, 4k stills). replays, staged shots and speed-ups are labelled where they first matter ("4x · edited recording").
-- **voice:** narration in the human's elevenlabs clone (draft in free local tts), word-synced captions, music cut to the reveal. assembled in hyperframes.
+- **plan with the human before cutting anything.** capturing raw footage is fine; picking beats, cutting clips or building a composition is not, until the human has shared references and approved a storyboard. the order: brief → their references (their milanote board, launch films they name) → `storyboard.html` with key frames as stills → their yes → music and voice → build → a 720p preview on a private page (full files play badly on their phone). films started without them were rejected or stopped (halte, offgrid).
+- **voice:** narrated, conversational, the problem told as a short story, not stated flatly. audition voices on elevenlabs: a directed stock voice often beats the clone (halte used orta, glask amy, bellpull lance blackwood); use eleven_v3 audio tags and real pauses, one line at a time placed on the timeline, never one long read. word-by-word captions, low and small, no dark plate. draft in free local tts.
+- **music:** the human picks it by ear from full tracks (their picks land; the agent's missed three times on halte). loud enough to feel, ducked under the voice, cuts on the beat.
+- **motion:** real footage first. premium means calm: opacity over movement, no bounce, no flying or scaling text, the camera discovers ui that's already there. no gradient grids, glow cards or mascots added for energy: they read as ai slop. assembled in hyperframes.
 - **the cold test** (a fresh agent, before the human sees it): play the decisive shot once, voice muted and editorial captions hidden. ask "what changed, and how could you tell?" if the answer has to quote the narrator, recut that shot.
 - **one approval:** the human watches the rough cut on their phone and says yes or what to change.
-- **record a rough one-take as soon as the journey passes**, upload it unlisted to youtube that day, then improve it and swap the link. a working app always has a video in the form.
+- **record a rough one-take as soon as the journey passes** (the real app, playwright, no edit) and hand it to the human to upload unlisted to youtube that day. it's a safety net, not the film: the film still waits for the storyboard. a working app always has a video in the form.
 - the event's real limit; export, upload to youtube (unlisted or public) even when the form doesn't ask, put the thumbnail link and the video at the top of the readme, keep the file in a github release as a backup only, and **check the link plays in a private window, signed out**. judges don't download release files.
 - **minimum** (last hour, or the film is blocked): the capture of the decisive moment, a voiceover, a title card with the question and an end card with the link. a working app always gets a video.
 

@@ -5,7 +5,8 @@
 ## hour 1
 
 - repo with `AGENTS.md` (`templates/AGENTS.md`), `docs/BRIEF.md`, `docs/PLAN.md`, `docs/STATE.md`
-- copy into the project: `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`. trust the project in pi.
+- copy into the project: `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/preflight.mjs` → `scripts/preflight.mjs`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`. trust the project in pi.
+- fill the `opens`, `start` and `deadline` rows in `docs/PLAN.md` now: `status` and `preflight` both read them.
 - in the lane: copy `templates/core/` to `src/core/`; the sponsor's sdk goes in an adapter next to it
 - **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess".
 - scaffold and deploy a live url. a page with the name on it is enough.
@@ -50,7 +51,7 @@ how it stays honest:
 3. touch the fewest files
 4. typecheck, lint, test, build; look at the real ui at phone width when visuals matter
 5. deploy, then `node scripts/status.mjs`
-6. update `docs/STATE.md` (next action, friction, limits) and commit
+6. update `docs/STATE.md` (next action, decisions, friction, limits, the handoff line) and commit, so any agent can pick up from here
 7. stop. one task per session; a fresh session reads the files, not a long history.
 
 ## when stuck or drifting

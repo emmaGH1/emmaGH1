@@ -42,9 +42,9 @@ each row has a check in `checks/journey.mjs`. `scripts/status.mjs` reads this ta
 | start | | hardest gate and riskiest sponsor call tried |
 | deadline | | |
 | 10% | | idea picked, journey + checks approved |
-| 25% | | the sponsor step passes in the deployed app |
-| 50% | | the whole journey passes on a phone |
-| 75% | | freeze: readme, film, judges file |
+| 25% | | the sponsor's best feature runs live from the user's own input in the deployed app |
+| 50% | | the whole journey passes on a phone, logged out; 3 real reactions |
+| 75% | | freeze: readme, film, judges file, evidence, CLAIMS.md; preflight has no blocking line |
 | 90% | | submitted |
 
 ## riskiest assumption

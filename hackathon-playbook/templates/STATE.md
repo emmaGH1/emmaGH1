@@ -10,6 +10,14 @@
 
 -
 
+## decisions taken without a reply (the 20-minute rule)
+
+- <time> · <the choice> · took: <the recommended option> · why · how to undo
+
+## handoff (for the next agent, if this session ends mid-task)
+
+- working on: <task and journey step> · last commit: <sha> · half-done: <what, where> · don't redo: <what's verified>
+
 ## proposed plan changes (waiting for the human's yes)
 
 - <old line> → <new line> · why:

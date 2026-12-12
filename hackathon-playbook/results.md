@@ -4,7 +4,9 @@
 
 | event | window | deadline (WAT) | fit score | status (considering / entered / skipped) |
 |---|---|---|---|---|
-| | | | | |
+| apart: rogue ai early warning and attribution (sprint) | dec 11 → dec 13, anywhere on earth | mon dec 14 12:59 | ? | considering (verify the dates and prizes at triage) |
+
+**active entries right now:** count them at every triage. more than one main entry at once is a red flag (law 6).
 
 ## past events
 
@@ -23,4 +25,23 @@
 | 2026-11 | builder.io agent-native | 2 wks | 3 | no | muscle memory, eighty, verbatim, apprentice, groundswell | real stakes, working ai, telegram + mcp | stakes; the judged feature must run |
 | 2026-11 | apart ai x epistemics (confidence audit) | ~3 days | <1 (5.5 hrs) | not in the reviewed top 25% | not checked | a finding (ours hit a ceiling: 1.0 for every model), not an example idea, our own grading, a real readme | `steps/research.md` |
 | 2026-11 | aholo 3d ai (rummage) | 31 days | ~2 | top 50, no prize | ai pop-up book (users' photos and kids' drawings become 3d live) | the sponsor generating live from the user's input; more of the stack; a community push for the 30% vote | law 6 (clock from event open); law 8 |
-| 2026-11 | fly.io hacksgiving (bramblemoor) | 7 days | ? | not in public results (winners emailed dec 1) | not public | the partner connectors whose staff judged (5 of 6 judges) | law 8: the judge map |
+| 2026-11 | fly.io hacksgiving (bramblemoor, renamed bellpull) | 7 days | ~9 hrs (commits nov 29 21:07 → nov 30 06:01) | not in public results (winners emailed dec 1) | not public | the partner connectors whose staff judged (5 of 6 judges) | law 8: the judge map |
+| 2026-11 | dev3pack global (solana) · baton | 27 → 29 nov | ~0.7 (17 hrs) | #185 of 551 · #39 nigeria · product 6.1 (clarity 7.5, impact 5.5, demo 4.5) | cashdiff (tr); ng: sayso, payon | a named person in a named place with money at stake (gig workers' cover in india, nigerian pos cash, turkish apartment dues); the top 20 had 1 dev tool against ~15 everyday-money apps | an ai judge report scored: the place and the local need, user demand or building in public, an adoption path. **this rubric asked for a region; most don't** (step 2 §0.5). hypothesis: dev-infra ideas lose "impact" on consumer-judged events |
+| 2026-11 | firebase #buildhybridai | nov 11 → nov 30 | 0 | skipped | — | — | hard stop: on-device ai needs a flagship phone or 16 gb ram to prove and film; we have neither (step 1 hard stops) |
+
+### logged by the v5 review (dec 12): placings still to fill at step 7
+
+days built = first to last commit in the repo. placings left blank were not checked; fill them in, don't guess.
+
+| date | event | entry | days built | placed |
+|---|---|---|---|---|
+| 2026-11 | hermes agent | hermes-offgrid | ~0.5 (11 hrs) | |
+| 2026-11 | near hackathon | worldworks · subsidized-state (two entries, same deadline) | 2.5 · 0.6 | |
+| 2026-11 | tari builder contest | semvi | ~1.3 | |
+| 2026-11 | kane cli / testmu #2 | clause | 8 | |
+| 2026-11 | qorechain build before q-day (nov 4 → dec 2) | halte | 6 of a 28-day window (21%) | |
+| 2026-11 | cerebras / openclaw | speedy-santa | ~0.1 (2 hrs) | |
+| 2026-11 | even realities heads up (nov 23 → 29) | glask | ~0.2 (5 hrs) | |
+| 2026-12 | x layer tapeout | etch | ~1 | |
+
+**the load (nov 11 → 30):** 11 entries in 20 days: hermes-offgrid, worldworks, subsidized-state, clause, semvi, rummage, halte, speedy-santa, baton, glask, bramblemoor. only clause (8 days) and halte (6 days) got more than 3. that's why law 6 caps main entries at one at a time.

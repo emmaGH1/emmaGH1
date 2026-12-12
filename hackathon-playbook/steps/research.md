@@ -14,5 +14,5 @@ what lost (apart ai x epistemics, nov 2026): started 5.5 hours before the deadli
 6. **gold labels from an official or outside source**, never from a model. do the expert judgement yourself, or say plainly what a model graded and check a sample by hand.
 7. **write for the automated screen.** apart's automated review picks which projects a human ever reads. the finding and its number in the abstract's first two sentences, one clear figure on page 1 or 2, the template's section headings exactly.
 8. **ship the data properly:** jsonl or csv in the format the track asks for, a data card, a canary string if asked, and a repo readme that describes the study (never a template).
-9. **an example idea needs your own twist** (nigerian languages, local data, a local institution), or pick another.
+9. **an example idea needs a twist nobody else has**: data only you can reach, a control others skip, a harder test set. or pick another. a language or regional twist only when the track asks for it (no forced local angle).
 10. **the clock still runs from the event's opening.** a 48-hour sprint gets day one for the pilot and the claims, not the last morning.

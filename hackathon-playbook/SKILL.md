@@ -1,6 +1,6 @@
 ---
 name: hackathon-playbook
-description: emmanuel's hackathon playbook (v5). use when deciding whether to enter a hackathon, picking an idea, building, checking progress, writing the readme, demoing, submitting or reviewing a result, or when the human says "triage", "idea", "status", "checkpoint", "readme", "demo", "submit", "postmortem", "away mode" or "note:".
+description: emmanuel's hackathon playbook (v5). use when deciding whether to enter a hackathon, picking an idea, building, checking progress, writing the readme, demoing, submitting or reviewing a result, or when the human says "triage", "idea", "status", "checkpoint", "readme", "demo", "preflight", "submit", "postmortem", "away mode" or "note:".
 ---
 
 # hackathon playbook v5
@@ -15,7 +15,7 @@ one goal: **place.** this file is loaded every session; open a step file only wh
 4. **the repo measures progress, not the agent.** progress is `node scripts/status.mjs`: every journey step has an approved check run on the live url. no percentages, no "almost done".
 5. **the readme is the product page.** judges read the readme, not the code. it opens on what the reader gets to do, shows it, and lets them try exactly that.
 
-6. **commit or skip.** enter only when you can give the build at least 40% of the event's window, or when shared code you already have does most of the plumbing. a 2-day build in a month-long event is a skip, not an entry (rummage: about 2 of 31 days; apart epistemics: 5.5 hours).
+6. **commit or skip.** enter only when you can give the build at least 40% of the event's window, or when shared code you already have does most of the plumbing. a 2-day build in a month-long event is a skip, not an entry (rummage: about 2 of 31 days; apart epistemics: 5.5 hours). **one main entry at a time**; a second only as a late-start sprint the human picks over a head-to-head (step 1 §5). nov 11–30: 11 entries in 20 days, 9 of them built in under 3 days.
 7. **beat a baseline in public.** the readme's first screen carries one measured result against a baseline: with the sponsor vs without, your tool vs the model alone, before vs after. the expected answers are written in `CLAIMS.md` before the run. no baseline, no finding.
 8. **build for the judges in the room.** list every judge and partner company in triage. the sponsor feature those judges care about most runs live, from the user's own input, in the first 30 seconds of the film (aholo's winner made 3d from the user's own photo; rummage pre-generated everything. at fly.io, 5 of 6 judges came from partners bramblemoor didn't use).
 
@@ -30,8 +30,8 @@ the clock runs from **the event's opening** to the deadline; marks are percentag
 | hour 1 of the build | brief written, judge map done, sponsor tooling installed, live url up, hardest qualifying step and riskiest sponsor call tried for real |
 | 10% | idea picked; journey and checks approved (`--approve`) |
 | 25% | the sponsor's best feature runs live, from the user's own input, in the deployed app |
-| 50% | the whole journey passes on a phone, logged out |
-| 75% | **freeze.** readme, film and judges file done; `evidence/`, `CLAIMS.md` and the baseline table in the readme |
+| 50% | the whole journey passes on a phone, logged out; 3 real reactions from people who'd use it (step 2 §0.5) |
+| 75% | **freeze.** readme, film and judges file done; `evidence/`, `CLAIMS.md` and the baseline table in the readme; `node scripts/preflight.mjs` has no blocking line |
 | 90% | submitted · the rest is buffer |
 
 until the journey passes, the agent only works on the first step that isn't passing.
@@ -43,6 +43,7 @@ every build reply starts with one line: `step 3 · build · clock 48% · next: J
 1. **enter** (end of step 1) · 2. **which idea** (end of step 2) · 3. **submit** (end of step 6)
 - **plan changes:** the agent proposes one exact change (old line, new line, why); the human says yes; then `node scripts/status.mjs --approve "<why>"`. agents never edit `docs/PLAN.md` or approved checks.
 - never spend money, submit, publish, post or contact organizers without the human's explicit yes.
+- **slow replies:** the human works from a phone and may not see a question for hours. on a blocking choice that is reversible (an idea detail, a design call, a scope cut), wait 20 minutes, then take the recommended option, log it in `docs/STATE.md` → decisions, and keep going. the three decisions above, money, publishing and anything irreversible always wait.
 
 ## steps
 
@@ -59,13 +60,16 @@ every build reply starts with one line: `step 3 · build · clock 48% · next: J
 
 ## project files
 
-`AGENTS.md` (event spec) · `docs/BRIEF.md` (rules, prizes, disqualifiers) · `docs/PLAN.md` (north star, journey, clock: the human's) · `docs/STATE.md` (next, later, friction, limits) · `checks/journey.mjs` + `scripts/status.mjs` (progress) · `scripts/check-live.mjs` + `JUDGES.md` + `evidence/` + `CLAIMS.md` (expected results, written before the run) (proof for judges) · `.pi/extensions/stay-on-course.ts`. templates for all of them are in `templates/`.
+`AGENTS.md` (event spec) · `docs/BRIEF.md` (rules, prizes, disqualifiers) · `docs/PLAN.md` (north star, journey, clock: the human's) · `docs/STATE.md` (next, later, decisions, friction, limits) · `checks/journey.mjs` + `scripts/status.mjs` (progress) · `scripts/preflight.mjs` (the submission rules, checked) · `scripts/check-live.mjs` + `JUDGES.md` + `evidence/` + `CLAIMS.md` (expected results, written before the run) (proof for judges) · `.pi/extensions/stay-on-course.ts`. templates for all of them are in `templates/`.
+
+**any agent can pick up the work.** a session can end mid-task (quota, crash, a model swap). so `docs/STATE.md` always says the next action, and every finished task is committed. on a quota or login error, switch to the same model on another provider, or the next model in the human's routing notes, and carry on from `docs/STATE.md`; never shrink the plan because one provider is out.
 
 ## shorthand
 
 - `status`: run `node scripts/status.mjs` and paste its output **verbatim**. never summarise it.
+- `preflight`: run `node scripts/preflight.mjs` and paste its output verbatim; fix blocking lines first.
 - `note: <what happened>`: append a row to `problems.md`; reply "saved", nothing else.
 - `away mode`: lock idea, journey, cut list, allowed integrations, deploy yes/no and the stop condition in `docs/STATE.md`. no new features, idea changes, spending or submitting while away; after two materially different failed attempts, stop and write down the blocker.
-- `triage <link>` · `idea` · `checkpoint` · `readme` · `demo` · `submit` · `postmortem`
+- `triage <link>` · `idea` · `checkpoint` · `readme` · `demo` · `submit` · `postmortem` · `preflight`
 
 the human works from a phone: short, scannable replies. github is the source of truth.

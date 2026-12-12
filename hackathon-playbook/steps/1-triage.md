@@ -2,7 +2,7 @@
 
 > output: `docs/BRIEF.md` (from `templates/BRIEF.md`) and a phone-sized verdict. no ideas yet.
 
-**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 9 logged losses got 1 to 3 days of building, whatever the window, and the one win got 4 days of a 1-week event. so triage now states the share of the window you can really give. under 25%: recommend skip, unless shared code does most of the plumbing. 25 to 40%: say it's a stretch. the human still decides.
+**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 9 logged losses got 1 to 3 days of building, whatever the window, and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage now states the share of the window you can really give. under 25%: recommend skip, unless shared code does most of the plumbing. 25 to 40%: say it's a stretch. the human still decides.
 
 read the official sources: the event page, the rules/terms, faq, judging, prizes, sponsor docs, and last edition's winners if there was one. gemini does the reading.
 
@@ -44,14 +44,14 @@ how well the event suits you. time and how many events you're in are not part of
 |---|---|
 | paid prize slots | 5+ → 2 · 2–4 → 1 · 1 → 0 |
 | the sponsor's core product is reachable in hour 1 (keys, sdk, faucet, access approval) | 2 · partly → 1 · no → 0 |
-| you have an edge: the lane (`lane.md`) and its core fit, something in `problems.md` fits, or domain knowledge (geology and mining, nigerian markets and cash habits, crypto communities, webtoon creators, pidgin) | 1 |
+| you have an edge: the lane (`lane.md`) and its core fit, something in `problems.md` fits, or domain knowledge (geology and mining, everyday money and cash habits, crypto communities, webtoon creators) | 1 |
 | the judging rewards a working product over a pitch (demo, completeness, sponsor use weigh more than slides) | 1 |
 | the judges' or partners' own product can run live, from the user's input, in the payoff | 1 |
 | the share of the window you can give | over 40%, or shared code covers the plumbing → 2 · 25–40% → 1 · under 25% → 0 |
 
 **6–9 strong fit · 4–5 workable · 0–3 weak.** a 0 on the window line is a skip recommendation (law 6).
 
-**hard stops** (only these): a disqualifier you can't meet at all, such as no store account, no mainnet funds, no api access or ineligible region. say so plainly; the human still decides.
+**hard stops** (only these): a disqualifier you can't meet at all, such as no store account, no mainnet funds, no api access, ineligible region, or **hardware we don't have**. the human has an android phone (not a flagship) and a 4-cpu, 8 gb cloud vps with no gpu and no pc: on-device ai, local models, gpu work, a specific headset or a desktop-only tool is a likely hard stop unless an emulator or simulator is allowed (firebase #buildhybridai was skipped for this). say so plainly; the human still decides.
 
 ## 5. time left and clashes
 
@@ -66,6 +66,7 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 **clashes:**
 
 - **keep a calendar** in `results.md` → "upcoming": every event you're in or considering, with its window and deadline in WAT.
+- **count active entries.** one main entry at a time (law 6). a new event while one is running is a head-to-head, even when the deadlines are weeks apart: it takes days from the running one.
 - **long events get the early weeks**, so their last week is polish and a sprint can sit beside them.
 - **two deadlines within 3 days of each other: a head-to-head.** for each: reachable prizes from the prize map, hours to credible proof, outside approvals needed (store review, api access, wallet pairing), and which entry would slip. name the better bet and why; it gets the full clock, the other gets the late-start plan. if both have a verified hard stop, report both. the human decides, and can swap them.
 - short builds only work with a head start: serial winners who build in 2–5 days carry a core across events (jenny's moneyowed fed six partner repos at one event). with no head start and under 25% of the window, law 6 says skip.
@@ -79,7 +80,7 @@ the hardest qualifying step and the riskiest sponsor call, for real: create the 
 - fit score and the single biggest risk
 - the share of the window you can give, and the judge map
 - deadline in WAT, time left, and which plan size from §5 applies
-- clashes with anything in the upcoming calendar
+- clashes with anything in the upcoming calendar, and how many entries are active
 - the disqualifier list, the gate you tried and what happened, and any hard stop
 - the main prize and the extras from the prize map
 - what the sponsor wants, in one sentence

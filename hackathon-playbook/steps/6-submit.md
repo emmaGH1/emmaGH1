@@ -64,12 +64,13 @@ below the first screen: judges start here (90 seconds, no login) → **verify it
    6. at phone width, can it read the result and reach the main action?
    7. does the form preview answer the event's criteria on its own, with working public links?
 3. fix the first failure, recheck links. **a broken main path or a misleading claim blocks release whatever the score.**
+4. `node scripts/preflight.mjs`: the template readme, a video that's only a release download, claims written after the data, commits outside the window, dead or localhost links, unticked disqualifiers, relative links in the form and leaked keys all show as blocking lines. none may be left at freeze.
 
 ## the rest of the submission
 
 ### 1. disqualifier check
 
-tick every line in `docs/BRIEF.md` with evidence: the store url opens, the mainnet transaction link works, the video is inside the limit, the repo is public, the team is listed, the commits are inside the window.
+tick every line in `docs/BRIEF.md` with evidence: the store url opens, the mainnet transaction link works, the video is inside the limit, the repo is public, the team is listed, the commits are inside the window. then run `node scripts/preflight.mjs` once more; it re-checks what a script can.
 
 ### 2. judges file and proof
 

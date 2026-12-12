@@ -24,6 +24,15 @@ an agent can't see real people; the human can. ideas start from what they've not
 3. **none fit:** ask the human 3 quick questions written for this event's theme, one line or a voice note each (payments: "who around you lost money or time on a payment this month?" · a game or 3d jam: "what game or toy did you love, and what would you make if 3d models were free?" · dev tools: "what wasted your time in your last build?"). save useful answers to `problems.md`.
 4. nothing real comes up: go to the sponsor angles. such an idea is marked **agent-only**; it can still win, but say so.
 
+## 0.5 the rubric (5 minutes)
+
+every event scores something different. copy the event's scoring criteria into `docs/BRIEF.md` (the judging rubric, the faq, and what past winners had in common) and turn each criterion into a yes/no question an idea must answer. dev3pack's ai judge scored "serves a specific region and explains the local need"; another event rewards technical depth or developer tools instead. don't carry one event's taste into the next: a local or regional angle only when this rubric or its past winners show it scores. the human finds a forced local angle cringe.
+
+two questions hold for every event:
+
+- **who loses what without it?** name the person and the cost. "a key might get lost" is weaker than "a family's money is stuck".
+- **who wants it?** 3 real reactions (replies, dms, a post) before the 50% mark, shown in the readme and film. building in public counts. the human has no testers on call, so the agent drafts the post and the human sends it.
+
 ## 1. eight one-liners, then three
 
 write 8 singularity lines quickly, from these angles (overlap is fine):
@@ -32,7 +41,7 @@ write 8 singularity lines quickly, from these angles (overlap is fine):
 2. **a person with real stakes** the sponsor tech helps (eighty: medicaid work-hours proof)
 3. **the sponsor's newest or least-shown feature** doing a real job
 4. **what the sponsor's own developers need:** guardrails, testing, observability (leash)
-5. **a world the human knows:** nigerian traders and cash habits, crypto communities, geology and mining, webtoon creators
+5. **a world the human knows:** traders and cash habits, crypto communities, geology and mining, webtoon creators. plain, universal framing; a regional angle only when §0.5 shows the rubric scores it
 6. **the lane** (`lane.md`), only for money, payments and agent events
 7. **a mechanic that's fun on its own** (game and creative events: rummage's opening drawers)
 
@@ -46,7 +55,7 @@ pick the best 3. for each, add:
 - **the baseline:** "without <sponsor or our tool>, ___. with it, ___." and how it gets measured (jenny's moneyowed-nvidia: with the tools 12 of 12 jobs done, the same model alone 2 of 12).
 - **the turn:** the moment in the film where something goes wrong and the product handles it: an attack, bad input, an outage, a cheater (enoch's clasp: the app turns hostile and is shut down four ways).
 
-## 2. score each finalist 0–2 (out of 14)
+## 2. score each finalist 0–2 (out of 16)
 
 | test | 2 means |
 |---|---|
@@ -57,6 +66,7 @@ pick the best 3. for each, add:
 | buildable | the one journey passes its checks by the 50% mark |
 | hero | the judges' sponsor feature runs live from the user's own input in the first 30 seconds |
 | baseline | there's a measurable with-vs-without result a judge can rerun |
+| rubric | yes to every scored criterion from §0.5 |
 
 0 on **sponsor**, **gate** or **real** is out. ties go to the idea built on something the human noticed.
 

@@ -93,6 +93,26 @@ jenny's aegis-skills ships okx's official agent skills in `.agents/skills/`; kes
 - **submission answers in the repo:** brokro's `SUBMISSION.md` keeps the form answers version-controlled.
 - **many prize slots, many losses:** tim's 20 wins over a year include 2nds, 3rds, tracks and categories. the realistic target is about 1 in 5.
 
+## the load (added dec 12, from our own commit history)
+
+v5's first draft counted 9 logged losses. the repos show more entries than the log did: **11 entries between nov 11 and nov 30**, often two or three at once.
+
+| entry | event | first → last commit | built |
+|---|---|---|---|
+| hermes-offgrid | hermes agent | nov 11 | 11 hrs |
+| worldworks | near | nov 12 → 14 | 2.5 days |
+| subsidized-state | near (same deadline as worldworks) | nov 14 | 14 hrs |
+| clause | kane cli #2 | nov 18 → 26 | 8 days |
+| rummage | aholo (31-day window) | nov 18 → 19 | 26 hrs of commits |
+| semvi | tari | nov 20 → 21 | 1.3 days |
+| halte | qorechain (28-day window) | nov 21 → 27 | 6 days |
+| speedy-santa | cerebras / openclaw | nov 22 → 23 | 2 hrs |
+| baton | dev3pack solana | nov 28 → 29 | 17 hrs · #185 of 551 |
+| glask | even realities (7-day window) | nov 29 | 5 hrs |
+| bramblemoor | fly.io (7-day window) | nov 29 → 30 | 9 hrs |
+
+9 of 11 got under 3 days. this isn't starting late on one event; it's spreading the same days across many. serial winners overlap events too, but they carry one core between them (jenny's moneyowed, mrnetwork's truvian variants) so a 2-day entry starts on working code. we started a new product each time. → law 6: one main entry at a time, shared code or skip.
+
 ## what v5 added (dec 11): four winning repos, read closely
 
 - **jenny, moneyowed-nvidia:** one product (moneyowed) split into six repos for one event, one per partner use case, each naming the partner's own use case numbers. opens on a cost-per-completed-job table: nemotron with moneyowed's tools 12/12 at $0.006 a job, the same model alone 2/12. then dollars: the rules engine recovers $11,500 of $11,500 owed, the best model alone $8,000 with a $200 wrong claim. answers written before any run; every transcript in `evidence/`; one command reruns it. → law 7, one entry many tracks.
