@@ -93,6 +93,31 @@ jenny's aegis-skills ships okx's official agent skills in `.agents/skills/`; kes
 - **submission answers in the repo:** brokro's `SUBMISSION.md` keeps the form answers version-controlled.
 - **many prize slots, many losses:** tim's 20 wins over a year include 2nds, 3rds, tracks and categories. the realistic target is about 1 in 5.
 
+## two losses read again (dec 12)
+
+### city-money vs kanmani · monad metropolis, cleanverse bounty
+
+the cleanverse award was one prize, $2,000, and kanmani took it ([monad's winners post](https://x.com/monad/status/2120551113610953111)).
+
+| | city-money (ours) | kanmani (won) |
+|---|---|---|
+| built | 10 hours, oct 13 17:19 → oct 14 03:00 utc, in a 6-week window | ~4 weeks, 330 commits from sep 16 |
+| network | monad **testnet** | monad **mainnet** |
+| world | a made-up neighbourhood, merchant and program; test identities at level 70 and level 1 | real: read all 10,418 agents in monad's registry |
+| result | a checkout that works, capped by a shared test allowance | a finding: 123 of 198 payment claims point at transactions that don't exist |
+| cleanverse | real cvi/cva on testnet, well proven (issue, pay, rejected transfer) | cleanverse identity on the real network |
+
+city-money's proof table was good. what it proved was a demo. the judges of a "best integration" bounty picked the entry that used the integration on the real network, with real data and a result nobody had seen. → law 3 (mainnet when the chain is live), law 6 (10 hours of a 6-week window).
+
+### strip vs eighty · builder.io agent-native
+
+- **the judged feature never ran for a judge.** builder.io's ai drafting was the point of the event. strip's state file, written the night before the deadline: "no builder.io/provider/model request or connection was made". it waited on "an approved connected test account" that only the human could give. → step 3: what the judged feature needs from the human is asked in hour 1.
+- **judges had to do setup.** the readme's live demo said "sign up with your own account… ai requires your own approved builder.io/provider connection". → step 6: no sign-up, no key of their own.
+- **the readme opened on the template.** its first lines were "# builderio hack / created in t3 code", the same mistake the apart repo made a week later. → `preflight` blocks it.
+- **effort went where it was safe.** 98 tests, serverless sync tuned from minutes to 1–5 seconds, a region move from virginia to frankfurt, two deploy scripts. all real, none of it judged. the board would have shown J2 (the ai drafts the strip) red the whole time.
+- **the readme hedged up front.** "verification boundary… no humour or physical-phone acceptance is claimed" sat above the fold. honesty goes where it matters (step 6), not as a disclaimer on the first screen.
+- **what won:** eighty (2nd and best use): a real person's stakes (medicaid work-hours proof), telegram voice notes, and the same actions across web, telegram and claude via mcp. the ai ran.
+
 ## the load (added dec 12, from our own commit history)
 
 v5's first draft counted 9 logged losses. the repos show more entries than the log did: **11 entries between nov 11 and nov 30**, often two or three at once.

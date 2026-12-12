@@ -20,9 +20,9 @@
 | 2026-09 | aws agents for humans | 5 wks | 2 | no | — | — | enter fewer, start early |
 | 2026-09 | revenuecat shipaton | 2 months | 2 | no (screened out) | 58 store-live apps | a store listing | disqualifiers first |
 | 2026-10 | bnb hack: tokenized stocks | ~4 wks | 2 | no | moi, 4lpha, redeye, tare, firstshare | the co-host's wallet and agent studio | build what the co-host wants |
-| 2026-10 | monad metropolis (cleanverse) | 6 wks | 2 | no | kanmani | 8 weeks, mainnet, real registry data | long event = long work |
+| 2026-10 | monad metropolis (cleanverse) · city-money | 6 wks (sep 1 → oct 13) | ~0.4 (10 hrs, oct 13 17:19 → oct 14 03:00 utc) | no | kanmani ($2,000, the only cleanverse award) | ~4 weeks of work, **mainnet**, real data (10,418 registry agents), a finding | law 3: mainnet when the chain is live; long event = long work |
 | 2026-10 | moonpay paybox ch. 1 | 36 hrs | 2 | no | — | — | a plugin the user installs for their own money |
-| 2026-11 | builder.io agent-native | 2 wks | 3 | no | muscle memory, eighty, verbatim, apprentice, groundswell | real stakes, working ai, telegram + mcp | stakes; the judged feature must run |
+| 2026-11 | builder.io agent-native · strip | 2 wks | ~2 (nov 8 → 10) | no | muscle memory, eighty, verbatim, apprentice, groundswell | real stakes, working ai, telegram + mcp | stakes; the judged feature must run for a judge with no sign-up or key |
 | 2026-11 | apart ai x epistemics (confidence audit) | ~3 days | <1 (5.5 hrs) | not in the reviewed top 25% | not checked | a finding (ours hit a ceiling: 1.0 for every model), not an example idea, our own grading, a real readme | `steps/research.md` |
 | 2026-11 | aholo 3d ai (rummage) | 31 days | ~2 | top 50, no prize | ai pop-up book (users' photos and kids' drawings become 3d live) | the sponsor generating live from the user's input; more of the stack; a community push for the 30% vote | law 6 (clock from event open); law 8 |
 | 2026-11 | fly.io hacksgiving (bramblemoor, renamed bellpull) | 7 days | ~9 hrs (commits nov 29 21:07 → nov 30 06:01) | not in public results (winners emailed dec 1) | not public | the partner connectors whose staff judged (5 of 6 judges) | law 8: the judge map |

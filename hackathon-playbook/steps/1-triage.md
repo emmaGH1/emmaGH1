@@ -18,6 +18,7 @@ read the official sources: the event page, the rules/terms, faq, judging, prizes
   - repo public or private (some research sprints forbid public until a safety review), team listed, eligibility, region
   - **publishing rules:** whether a public repo, video or post is allowed before judging or review ends (apart rogue ai: private repo, nothing published until the infohazard review)
   - a required developer-experience or feedback report
+- **mainnet:** is the sponsor's chain or product live on mainnet? do the rules require mainnet, allow testnet, or say nothing? what does one real run cost? say nothing = plan for mainnet (law 3). the human approves the small real-money budget.
 - **judging:** criteria with weights, tie-breaks, special awards. copy them word for word.
 - **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, which form field it goes in, whether it pays cash or credits, and the payout terms (tax withheld, transfer method, kyc). pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
 - **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties. (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)

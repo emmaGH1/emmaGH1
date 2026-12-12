@@ -10,7 +10,7 @@ a reader who has never seen it should, without reading code:
 
 1. in **10 seconds**, know what they'd get to do and why it's worth doing
 2. in **30 seconds**, explain in their own words what the sponsor's product does in it
-3. **try exactly what they saw**: a link to a specific, repeatable example (rummage: the seeded room with the yellow chest)
+3. **try exactly what they saw**: a link to a specific, repeatable example (rummage: the seeded room with the yellow chest), with no sign-up and no key of their own (strip asked judges to sign up and connect their own ai)
 4. tell what was generated, hand-built, precomputed or staged, where it matters
 5. check the hardest claim without reading source code
 

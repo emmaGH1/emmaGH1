@@ -11,7 +11,7 @@ one goal: **place.** this file is loaded every session; open a step file only wh
 
 1. **qualify before you impress.** most losses happened before a judge understood the entry (no store link, the judged feature didn't run, the named wallet unused). try the hardest qualifying step and the riskiest sponsor call for real, in hour 1.
 2. **one action, two payoffs.** the idea is one user action whose result also gives the sponsor what it wants: *"when they ___, they get ___, and <sponsor> gets ___."* (roux: friends tap once, get a fair restaurant; flynet gets diners at blackbird.)
-3. **the sponsor does the job, visibly.** turn off the sponsor call: a promised result must disappear. show what it supplied where the payoff happens, the way that fits the product.
+3. **the sponsor does the job, visibly, for real.** turn off the sponsor call: a promised result must disappear. show what it supplied where the payoff happens. **on mainnet when the sponsor's chain is live there:** testnet to build, mainnet to submit, unless the rules say testnet (city-money lost on testnet with a made-up neighbourhood; kanmani won the same bounty on mainnet with real registry data). the judged feature runs for a judge with no sign-up and no key of their own (strip's ai never ran for a judge).
 4. **the repo measures progress, not the agent.** progress is `node scripts/status.mjs`: every journey step has an approved check run on the live url. no percentages, no "almost done".
 5. **the readme is the product page.** judges read the readme, not the code. it opens on what the reader gets to do, shows it, and lets them try exactly that.
 
@@ -30,7 +30,7 @@ the clock runs from **the event's opening** to the deadline; marks are percentag
 | hour 1 of the build | brief written, judge map done, sponsor tooling installed, live url up, hardest qualifying step and riskiest sponsor call tried for real |
 | 10% | idea picked; journey and checks approved (`--approve`) |
 | 25% | the sponsor's best feature runs live, from the user's own input, in the deployed app |
-| 50% | the whole journey passes on a phone, logged out; 3 real reactions from people who'd use it (step 2 §0.5) |
+| 50% | the whole journey passes on a phone, logged out, on mainnet when the chain is live; 3 real reactions from people who'd use it (step 2 §0.5) |
 | 75% | **freeze.** readme, film and judges file done; `evidence/`, `CLAIMS.md` and the baseline table in the readme; `node scripts/preflight.mjs` has no blocking line |
 | 90% | submitted · the rest is buffer |
 

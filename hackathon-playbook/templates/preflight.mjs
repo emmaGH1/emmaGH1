@@ -15,7 +15,7 @@
 // skipping a check on purpose (shown on every run, never silent): put a comment in README.md or
 // docs/BRIEF.md, e.g.  <!-- preflight: skip video (the rules ask for no film) -->
 // check names: readme video try baseline plain-words honesty verify claims evidence judges window
-//              links public disqualifiers criteria submission secrets
+//              links public disqualifiers criteria submission mainnet judge-setup secrets
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -415,6 +415,35 @@ if (SUB) {
   }
 }
 
+// ---------- 10b. mainnet, and no setup for judges ----------
+
+{
+  // law 3: on mainnet when the sponsor's chain is live there (city-money lost on testnet to kanmani on mainnet)
+  const RN = "law 3: mainnet when the chain is live";
+  const text = noComments((README ?? "") + "\n" + (SUB ?? ""));
+  const brief = BRIEF_FILE ? noComments(read(BRIEF_FILE)) : "";
+  const testnetHits = [...new Set((text.match(/\b(testnet|devnet|sepolia|holesky|amoy|fuji|goerli)\b|https?:\/\/(?:testnet|sepolia|devnet|explorer\.testnet|[\w.-]*testnet[\w.-]*)\.[^\s)"'>]+/gi) ?? []).map((x) => x.toLowerCase().replace(/^https?:\/\/([^/]+).*$/, "$1")))];
+  const mainnetHits = /\bmainnet\b/i.test(text);
+  const testnetAllowed = /\b(testnet|devnet)\b[^\n]{0,80}\b(allowed|accepted|ok|fine|required|only)\b|\b(allowed|accepted|required|only)\b[^\n]{0,40}\b(testnet|devnet)\b|mainnet[^\n]{0,30}\bnot (live|available|launched)\b/i.test(brief);
+  const onchain = testnetHits.length || mainnetHits || /\b(on-?chain|smart contract|wallet|tx hash|explorer)\b/i.test(text);
+  if (!onchain) {
+    // not an on-chain entry: nothing to say
+  } else if (testnetHits.length && !mainnetHits && !testnetAllowed) {
+    warn("mainnet", RN, `the proof is on ${testnetHits.slice(0, 3).join(", ")}, with no mainnet run`, "if the chain is live on mainnet, move the journey there (testnet to build, mainnet to submit); if the rules say testnet, write that in docs/BRIEF.md (e.g. \"testnet allowed\")");
+  } else if (testnetHits.length && !mainnetHits && testnetAllowed) {
+    pass("mainnet", RN, "testnet proof, and the brief says testnet is allowed or mainnet isn't live");
+  } else if (mainnetHits) {
+    pass("mainnet", RN, "the readme or form shows a mainnet run");
+  }
+
+  // step 6: a judge never signs up, connects an account or brings an api key to see the judged feature (strip)
+  const RJ = "step 6: try it in 30 seconds, signed out";
+  const screenText = README ? noComments(firstScreen(README)) : "";
+  const setup = screenText.match(/\b(sign ?up|create an account|log ?in with|your own (?:api )?key|bring your own|add (?:a|your) (?:provider )?key|connect your (?:own )?(?:account|wallet))\b/gi);
+  if (setup) warn("judge-setup", RJ, `the first screen asks the judge to: ${[...new Set(setup.map((x) => x.toLowerCase()))].join(", ")}`, "give judges a no-login demo path with your own capped key (strip's judges had to sign up and bring their own ai)");
+  else if (README) pass("judge-setup", RJ, "the first screen asks for no sign-up, account or key");
+}
+
 // ---------- 11. secrets ----------
 
 const RK = "AGENTS.md: never commit a key";
@@ -550,7 +579,7 @@ async function network() {
 
 // ---------- output ----------
 
-const ORDER = ["readme", "video", "try", "baseline", "plain-words", "honesty", "verify", "claims", "evidence", "judges", "window", "links", "public", "disqualifiers", "submission", "criteria", "secrets"];
+const ORDER = ["readme", "video", "try", "judge-setup", "baseline", "plain-words", "honesty", "verify", "claims", "evidence", "judges", "window", "links", "public", "disqualifiers", "submission", "criteria", "mainnet", "secrets"];
 
 network()
   .catch((e) => warn("links", RL, `link check crashed: ${String(e?.message ?? e).slice(0, 80)}`, "rerun"))

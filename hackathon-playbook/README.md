@@ -17,6 +17,7 @@ the post-mortems of rummage (aholo, top 50), bramblemoor (fly.io) and the apart 
 | any number of entries at once | **one main entry at a time** (law 6): 11 entries in nov 11–30, 9 built in under 3 days (`cases.md` → the load) |
 | film: the human approves a rough cut | the human approves **references and a storyboard before anything is cut**; their voice, music and motion rules in step 5 |
 | — | hardware hard stop in triage; a 20-minute default for slow replies; a handoff line in `STATE.md` so any agent resumes after a quota cut |
+| "mainnet when the event allows it and the cost is small" | **law 3: mainnet when the chain is live** (testnet to build, mainnet to submit); the judged feature runs with no sign-up or key for the judge; city-money and strip read again in `cases.md`; `preflight` warns on testnet-only proof and on judge setup |
 
 ---
 

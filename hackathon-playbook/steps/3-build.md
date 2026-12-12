@@ -11,6 +11,7 @@
 - **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess".
 - scaffold and deploy a live url. a page with the name on it is enough.
 - **the gate and the hard part, for real:** the hardest qualifying step from triage, and the riskiest sponsor call live: one auth, one transaction, one api response. check access, speed, output quality and that the activity is credited to this entry (right network, inside the window, under our project or address). with money, set a test budget and make every test return it (jenny: $8 budget, $1 in and out of aave). save the raw output in `evidence/`.
+- **anything the judged feature needs from the human** (an account approval, a provider key, a wallet, a funded address): ask in hour 1, in one message. until it's done it's the top line of `docs/STATE.md`, not a note in the evidence. strip's ai drafting waited days for "an approved connected test account" and never ran for a judge.
 - start the **friction log** in `docs/STATE.md`.
 
 ## honest progress
@@ -62,7 +63,8 @@ how it stays honest:
 
 ## proof
 
-- mainnet or production when the event allows it and the cost is small.
+- **mainnet when the chain is live there** (law 3). build and test on testnet; move the journey to mainnet before 50%, with a test budget the human approves and every test returning its money where it can. testnet only when the rules require it or mainnet isn't live, and then the brief says so (`preflight` warns on testnet proof otherwise).
+- **no setup for judges:** the judged feature runs with no sign-up and no key of theirs. use a demo path on your own capped key, or a seeded account whose login is in the form.
 - **one direct proof per scored claim:** raw output in `evidence/` and a row in `JUDGES.md`; claims a judge can re-run without an account go in `scripts/check-live.mjs`.
 - count only what the evidence supports. label cached or sample results. keep your own test runs separate from real use.
 
