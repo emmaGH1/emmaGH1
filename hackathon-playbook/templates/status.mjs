@@ -6,7 +6,7 @@
 //   node scripts/status.mjs --approve "why" record the current plan + checks as approved (the human's call only)
 //
 // it reads:
-//   docs/PLAN.md         the journey table (| J1 | step | done means | sponsor |) and the clock (start, deadline)
+//   docs/PLAN.md         the journey table (| J1 | step | done means | sponsor |) and the clock (opens, start, deadline)
 //   checks/journey.mjs   one check per journey id (templates/journey.mjs). a step with no check is a failure, never a pass.
 //   docs/approved.json   the fingerprint of PLAN.md + checks/ when the human approved them
 // it writes evidence/status/latest.json and a dated copy, so every board can be traced to a run.
@@ -31,7 +31,7 @@ const asJson = args.includes("--json");
 // ---------- reading the plan ----------
 
 function readPlan() {
-  if (!existsSync(PLAN)) return { steps: [], start: null, deadline: null };
+  if (!existsSync(PLAN)) return { steps: [], opens: null, start: null, deadline: null };
   const md = readFileSync(PLAN, "utf8");
   const steps = [];
   for (const line of md.split("\n")) {
@@ -50,7 +50,7 @@ function readPlan() {
     const d = new Date(m[1]);
     return Number.isNaN(d.getTime()) ? null : d;
   };
-  return { steps, start: when("start"), deadline: when("deadline") };
+  return { steps, opens: when("opens"), start: when("start"), deadline: when("deadline") };
 }
 
 // ---------- fingerprint (tamper-evident, not tamper-proof) ----------
@@ -174,8 +174,13 @@ async function run() {
   // ---------- the clock ----------
   const now = new Date();
   let clock = { line: "Clock unknown (add start and deadline rows to the clock table in docs/PLAN.md)", pct: null, red: [] };
-  if (plan.start && plan.deadline && plan.deadline > plan.start) {
-    const pct = Math.max(0, Math.round(((now - plan.start) / (plan.deadline - plan.start)) * 100));
+  // v5: the clock runs from the event's opening (law 6); falls back to the build start if `opens` is missing
+  const clockStart = plan.opens ?? plan.start;
+  if (clockStart && plan.deadline && plan.deadline > clockStart) {
+    const pct = Math.max(0, Math.round(((now - clockStart) / (plan.deadline - clockStart)) * 100));
+    const lateStart = plan.opens && plan.start
+      ? Math.round(((plan.start - plan.opens) / (plan.deadline - plan.opens)) * 100)
+      : null;
     const sponsorSteps = results.filter((r) => r.sponsor);
     const sponsorGreen = sponsorSteps.length > 0 && sponsorSteps.every((r) => r.state === "pass");
     const allGreen = results.length > 0 && results.every((r) => r.state === "pass");
@@ -185,7 +190,11 @@ async function run() {
     const marks = [];
     if (pct < 25) marks.push(sponsorGreen ? "25% sponsor milestone already green" : "25% mark: sponsor step must pass");
     else if (pct < 50) marks.push(allGreen ? "50% mark already green" : "50% mark: whole journey must pass");
-    clock = { line: `Clock ${pct}% elapsed · ${red.length ? red.join(" · ") : marks[0] ?? (allGreen ? "journey green" : "")}`, pct, red };
+    // law 6: a late start is a warning, not a verdict. under 25% of the window left at build start, say so
+    const leftAtStart = lateStart === null ? null : 100 - lateStart;
+    if (leftAtStart !== null && leftAtStart < 25) marks.unshift(`late start: ${leftAtStart}% of the window was left at build start (law 6: the fit must be sharper)`);
+    const basis = plan.opens ? "event clock" : "build clock (add an opens row)";
+    clock = { line: `Clock ${pct}% elapsed (${basis}) · ${red.length ? red.join(" · ") : marks[0] ?? (allGreen ? "journey green" : "")}`, pct, red };
   }
 
   const approval = approvalState();

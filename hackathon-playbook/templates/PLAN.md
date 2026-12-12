@@ -34,16 +34,17 @@ each row has a check in `checks/journey.mjs`. `scripts/status.mjs` reads this ta
 
 ## clock
 
-`status` reads `start` and `deadline` (ISO with offset, e.g. 2026-11-17T09:00+01:00).
+`status` reads `opens`, `start` and `deadline` (ISO with offset, e.g. 2026-11-17T09:00+01:00). the clock runs from `opens`, the event's own start (law 6); `start` is when you began building.
 
 | mark | date and time | must be true |
 |---|---|---|
+| opens | | the event's own start; the clock runs from here |
 | start | | hardest gate and riskiest sponsor call tried |
 | deadline | | |
 | 10% | | idea picked, journey + checks approved |
-| 25% | | the sponsor step passes in the deployed app |
-| 50% | | the whole journey passes on a phone |
-| 75% | | freeze: readme, film, judges file |
+| 25% | | the sponsor's best feature runs live from the user's own input in the deployed app |
+| 50% | | the whole journey passes on a phone, logged out; 3 real reactions |
+| 75% | | freeze: readme, film, judges file, evidence, CLAIMS.md; preflight has no blocking line |
 | 90% | | submitted |
 
 ## riskiest assumption
