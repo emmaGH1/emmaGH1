@@ -118,9 +118,9 @@ city-money's proof table was good. what it proved was a demo. the judges of a "b
 - **the readme hedged up front.** "verification boundary… no humour or physical-phone acceptance is claimed" sat above the fold. honesty goes where it matters (step 6), not as a disclaimer on the first screen.
 - **what won:** eighty (2nd and best use): a real person's stakes (medicaid work-hours proof), telegram voice notes, and the same actions across web, telegram and claude via mcp. the ai ran.
 
-### worldworks and subsidized-state · near hackathon (results pending, dec 12)
+### worldworks and subsidized-state · near hackathon (didn't place; winners announced dec 4)
 
-no winners were published when we checked, so this is judged against the official track prompts, not winners. hypotheses, not rules, until results are out (step 7).
+the 39 track winners are in an x thread agents can't read, so this is judged against the official track prompts until the winners are compared. the track-prompt lesson rests on the prompt itself; the rest stay hypotheses until then (step 7).
 
 - **worldworks (games): built for a different track than the one entered.** the games prompt asked for "npcs with wallets, player-owned markets, economies that evolve" and named nep-245, social login, intents and agent npcs. worldworks was a single-player routing puzzle with simulated customers and none of those tools; its strongest piece (chain signatures to sepolia) wasn't asked for. the readme's first image said "mock build · simulated test". 17% of the window. → triage: the track prompts are the rubric (evidence: the prompt itself).
 - **subsidized-state (thesis): excellent evidence, narrow question.** fully reproducible (standard-library python, archival-node verify, a curl beside every number). but the investor judges asked for "the long-term case", and it measured one sink (0.32%) with no position or horizon. its own readme named three entries that already compared intents fees with issuance. started on the last day (4% of the window). hypotheses: a thesis needs a position (what to own or avoid, over what horizon, the number that flips it); a readme that names who did it first needs a new angle.
