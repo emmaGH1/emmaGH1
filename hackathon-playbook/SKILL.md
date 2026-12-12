@@ -1,11 +1,24 @@
 ---
 name: hackathon-playbook
-description: emmanuel's hackathon playbook (v5). use when deciding whether to enter a hackathon, picking an idea, building, checking progress, writing the readme, demoing, submitting or reviewing a result, or when the human says "triage", "idea", "status", "checkpoint", "readme", "demo", "preflight", "submit", "postmortem", "away mode" or "note:".
+description: emmanuel's hackathon playbook (v6, on rails). use when deciding whether to enter a hackathon, picking an idea, building, checking progress, writing the readme, demoing, submitting or reviewing a result, or when the human says "triage", "idea", "status", "checkpoint", "readme", "demo", "preflight", "submit", "postmortem", "away mode" or "note:".
 ---
 
-# hackathon playbook v5
+# hackathon playbook v6
 
 one goal: **place.** this file is loaded every session; open a step file only when you reach it.
+
+## the rails (v6)
+
+the playbook is enforced by the machine, not by memory. `rails/` installs once for claude code, codex and pi (`node rails/install.mjs`). in a project with `.hack/state.json`:
+- **every prompt, compaction and provider switch** gets the current phase card injected (phase, clock, open gate, locked idea, the human's standing rules, what to do now). the card is the source of truth, not the chat summary.
+- **edits the phase doesn't allow are refused** (write tools, apply_patch, obvious shell writes); anything that slips through the shell is moved to `.hack/quarantine/`. app code waits for the plan gate, the film for the storyboard gate, and at 75% of the clock the app freezes on its own.
+- **gates open only on the human's literal reply.** the agent proposes with `node ~/.hackgate/hack.mjs gate <name> "<option>" …`; the human answers. "yeah go ahead" doesn't pass a gate. there is no approve command for agents.
+
+**starting an event:** the human types `hack <link>`, or the playbook skill with a link, in an empty project folder. that creates `.hack/` in triage; no build suggestion comes first.
+
+**the human's replies** (anything else is ordinary chat): `1` `2` `3` pick an option · `yes` / `no` · `more` (none of these) · `skip: <why>` (waive this gate, logged) · `rule: <text>` (a standing rule, shown on every card) · `replan <why>` (reopen the plan) · `unfreeze <why>` (2 hours of app fixes after the freeze) · `jump <phase> <why>` (go straight to a phase, logged as a waiver) · `note: <text>` · `status`.
+
+`node ~/.hackgate/hack.mjs report` shows what the rails did: cards injected, edits blocked, gates, waivers. every postmortem starts with it.
 
 ## the eight laws
 
@@ -28,7 +41,7 @@ the clock runs from **the event's opening** to the deadline; marks are percentag
 | mark | must be true (measured by `status`) |
 |---|---|
 | hour 1 of the build | brief written, judge map done, sponsor tooling installed, live url up, hardest qualifying step and riskiest sponsor call tried for real |
-| 10% | idea picked; journey and checks approved (`--approve`) |
+| 10% | idea picked at the idea gate; journey and checks approved at the plan gate |
 | 25% | the sponsor's best feature runs live, from the user's own input, in the deployed app |
 | 50% | the whole journey passes on a phone, logged out, on mainnet when the chain is live; 3 real reactions from people who'd use it (step 2 §0.5) |
 | 75% | **freeze.** readme, film and judges file done; `evidence/`, `CLAIMS.md` and the baseline table in the readme; `node scripts/preflight.mjs` has no blocking line |
@@ -41,7 +54,7 @@ every build reply starts with one line: `step 3 · build · clock 48% · next: J
 ## the human decides (three things, plus approvals)
 
 1. **enter** (end of step 1) · 2. **which idea** (end of step 2) · 3. **submit** (end of step 6)
-- **plan changes:** the agent proposes one exact change (old line, new line, why); the human says yes; then `node scripts/status.mjs --approve "<why>"`. agents never edit `docs/PLAN.md` or approved checks.
+- **plan changes:** after the plan gate, `docs/PLAN.md` and `checks/` are locked by the rails. a change needs the human's `replan <why>`; the agent says what it costs on the clock first. a new feature or "10x" mid-build is a replan.
 - never spend money, submit, publish, post or contact organizers without the human's explicit yes.
 - **slow replies:** the human works from a phone and may not see a question for hours. on a blocking choice that is reversible (an idea detail, a design call, a scope cut), wait 20 minutes, then take the recommended option, log it in `docs/STATE.md` → decisions, and keep going. the three decisions above, money, publishing and anything irreversible always wait.
 
@@ -60,7 +73,7 @@ every build reply starts with one line: `step 3 · build · clock 48% · next: J
 
 ## project files
 
-`AGENTS.md` (event spec) · `docs/BRIEF.md` (rules, prizes, disqualifiers) · `docs/PLAN.md` (north star, journey, clock: the human's) · `docs/STATE.md` (next, later, decisions, friction, limits) · `checks/journey.mjs` + `scripts/status.mjs` (progress) · `scripts/preflight.mjs` (the submission rules, checked) · `scripts/check-live.mjs` + `JUDGES.md` + `evidence/` + `CLAIMS.md` (expected results, written before the run) (proof for judges) · `.pi/extensions/stay-on-course.ts`. templates for all of them are in `templates/`.
+`AGENTS.md` (event spec) · `docs/BRIEF.md` (rules, prizes, disqualifiers) · `docs/PLAN.md` (north star, journey, clock: the human's) · `docs/STATE.md` (next, later, decisions, friction, limits) · `checks/journey.mjs` + `scripts/status.mjs` (progress) · `scripts/preflight.mjs` (the submission rules, checked) · `scripts/check-live.mjs` + `JUDGES.md` + `evidence/` + `CLAIMS.md` (expected results, written before the run) (proof for judges) · `.hack/` (the rails' state and log: never edit by hand). templates for all of them are in `templates/`.
 
 **any agent can pick up the work.** a session can end mid-task (quota, crash, a model swap). so `docs/STATE.md` always says the next action, and every finished task is committed. on a quota or login error, switch to the same model on another provider, or the next model in the human's routing notes, and carry on from `docs/STATE.md`; never shrink the plan because one provider is out.
 

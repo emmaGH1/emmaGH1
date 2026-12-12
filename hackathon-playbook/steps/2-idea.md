@@ -94,7 +94,7 @@ send the human, phone-sized: per finalist the singularity line · score · winne
 1. `docs/PLAN.md` from `templates/PLAN.md`: the north star (the singularity line, the cut list), the journey table (J1…J5 with "done means: what a judge sees" and the sponsor step marked), the clock with start and deadline.
 2. `checks/journey.mjs` from `templates/journey.mjs`: one check per step, run at phone width against the live url. the sponsor step ties the sponsor's real response to a fresh input. add a fail-closed row (`J3!`): with the sponsor blocked, the app must not show success.
 3. **prove the checks bite:** run `node scripts/status.mjs` against the landing-page deploy. every step must fail. a check that passes now is worthless; rewrite it.
-4. send the human the journey table and the status board. on their yes: `node scripts/status.mjs --approve "idea approved"`, and commit.
+4. propose the plan gate (`hack.mjs gate plan "approve: …"`) with the journey table and the status board. the human's `yes` passes it; commit.
 
 ## one entry, many tracks (jenny's pattern)
 

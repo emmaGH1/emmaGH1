@@ -1,4 +1,24 @@
-# hackathon playbook v5: read this first
+# hackathon playbook v6: read this first
+
+## what changed in v6 (dec 12): the playbook is on rails
+
+we read every transcript of 18 entries (nov 7 – dec 8). the playbook's advice was mostly right; it just wasn't there when it mattered. three tools had three different playbooks (claude had none until nov 22). each provider switch dropped it (builder.io changed provider 16 times). the pi extension never loaded under T3, and "go ahead" in chat counted as approval. the full evidence is in `/data/workspace/playbook-forensics/SYNTHESIS.md` on the vps.
+
+v6 makes the machine hold the process:
+
+| before | v6 |
+|---|---|
+| paste link + skill → the agent suggests a build | `hack <link>` (or the skill with a link) creates `.hack/` in **triage**: six questions to you, the rules and form read verbatim, the gate tried, then an enter/skip card |
+| the skill is in the first message, lost after compaction or a provider switch | the **phase card** is injected into every prompt, compaction and switch, in claude, codex and pi alike (verified on this vps) |
+| approvals were chat words ("ok let's get to work") | **gates pass only on your literal reply**: `1` `2` `3` · `yes` · `more` · `skip: <why>`; agents have no approve command |
+| app code could start any time | app code is **refused** until the plan gate; obvious shell writes are refused, and anything that slips through goes to `.hack/quarantine/` |
+| films and polish ate 30–50% of the clock | the film waits for **your storyboard gate**; at 75% the app **freezes on its own**; fixes need `unfreeze <why>` |
+| "I have always said…" | `rule: <text>` puts a standing rule on every card |
+| mid-build "10x" and pivots | `replan <why>` reopens the plan, with its clock cost shown first; `jump <phase> <why>` is the logged escape hatch |
+| two entries at once | the triage card lists your other open entries |
+| each agent loaded the working tree | `rails/install.mjs` installs **one frozen version** for all three tools |
+
+`node ~/.hackgate/hack.mjs report` shows what the rails did in an entry. every postmortem starts there.
 
 ## what changed in v5 (dec 11)
 
@@ -67,6 +87,11 @@ hackathon-playbook/
   steps/
     1-triage.md  2-idea.md  3-build.md  4-design.md
     5-demo.md  6-submit.md  7-postmortem.md  research.md
+  rails/
+    core.mjs  hack.mjs     ← the state, gates and phase rules; the agent's commands (no approve)
+    cards/                 ← the phase cards injected into every prompt (triage · idea · plan · build · freeze · submitted)
+    adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension
+    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 40 tests with no model
   templates/
     AGENTS.md  BRIEF.md  PLAN.md  STATE.md
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
@@ -74,15 +99,15 @@ hackathon-playbook/
     preflight.mjs          ← the submission rules, checked before freeze and before submitting
     SCORECARD.md           ← predicted score per criterion against past winners; the missing column is the build list
     claude/keep-going.mjs  ← stop hook: keeps the agent on the next red step while STATE.md says run: working
-    pi/stay-on-course.ts   ← pi extension: north star in every prompt, measured board under every reply
+    pi/stay-on-course.ts   ← v4's pi extension (never loaded under T3; replaced by rails/)
     core/                  ← reusable parts: guard.ts, evidence.ts, telegram.ts
 ```
 
 ## install on the vps
 
-1. on this vps, pi and codex link to this folder in `/data/workspace/emmaGH1`, so `git pull` there updates both.
-2. per project (step 3, hour 1): copy `templates/status.mjs` → `scripts/`, `templates/journey.mjs` → `checks/`, `templates/check-live.mjs` → `scripts/`, `templates/preflight.mjs` → `scripts/`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`, and trust the project in pi. with claude code, copy `templates/claude/keep-going.mjs` → `.claude/hooks/` (the settings line is at the top of the file) and `templates/SCORECARD.md` → `docs/`.
-3. start a fresh pi session: `/hackathon-playbook`, then `triage <event link>`. it should come back with a prize map, the gate it tried and a plan size. type `status` (or `/status` in pi) any time for the measured board.
+1. once per version: `node rails/install.mjs --dry-run`, then `node rails/install.mjs`. it copies this version to `~/.hackgate-releases/`, points all three skill links at it, adds the hooks to claude code and codex (and trusts them), and installs the pi extension globally. `--uninstall` removes the hooks.
+2. per project (step 3, hour 1): copy `templates/status.mjs` → `scripts/`, `templates/journey.mjs` → `checks/`, `templates/check-live.mjs` → `scripts/`, `templates/preflight.mjs` → `scripts/`, `templates/SCORECARD.md` → `docs/`.
+3. start an event: a new T3 project folder, then type `hack <event link>`. the reply should be six short questions and what it's fetching, never a build idea.
 
 ## how to use it
 

@@ -5,7 +5,7 @@
 ## hour 1
 
 - repo with `AGENTS.md` (`templates/AGENTS.md`), `docs/BRIEF.md`, `docs/PLAN.md`, `docs/STATE.md`
-- copy into the project: `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/preflight.mjs` → `scripts/preflight.mjs`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`. trust the project in pi.
+- copy into the project: `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/preflight.mjs` → `scripts/preflight.mjs`. the rails are installed globally; nothing to copy for them.
 - fill the `opens`, `start` and `deadline` rows in `docs/PLAN.md` now: `status` and `preflight` both read them.
 - in the lane: copy `templates/core/` to `src/core/`; the sponsor's sdk goes in an adapter next to it
 - **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess". **a young language or sdk outside our stack** (gno, move, cairo): the gate includes writing, testing and deploying one tiny contract locally in hour 1, because agents' memory of young apis is out of date (gno's `cross(cur)` and `cur.Previous()` had changed).
@@ -75,4 +75,4 @@ how it stays honest:
 - reduce scope, not quality. "build passed" is never proof a ui works.
 - next.js apps: typescript + tailwind + real shadcn/ui components; verify imports.
 - **parallel lanes after a frozen contract.** enoch's second commit freezes the wire contract every lane shares (types, routes, money as integers); two agent lanes then build against it. at most 2 lanes, folder ownership in `AGENTS.md`, and only after phase 0 passed.
-- **keep going between check-ins:** `templates/claude/keep-going.mjs` is a stop hook that keeps a claude code session on the first red journey step while `docs/STATE.md` says `run: working` (tim runs agents around the clock this way). it stops itself after a set number of rounds and never covers money, publishing or plan changes.
+- **keep going between check-ins** (optional, claude only): `templates/claude/keep-going.mjs` is a stop hook that keeps a claude code session on the first red journey step while `docs/STATE.md` says `run: working` (tim runs agents around the clock this way). it stops itself after a set number of rounds and never covers money, publishing or plan changes.

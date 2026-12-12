@@ -8,7 +8,7 @@
 
 ## north star and journey
 
-live in `docs/PLAN.md` (the human's). the stay-on-course extension puts them, with the last progress board, into every prompt. don't copy them here.
+live in `docs/PLAN.md` (the human's). the rails put the phase card (clock, gate, locked idea, standing rules) into every prompt. don't copy them here.
 
 ## the rubric, mapped to what proves it
 

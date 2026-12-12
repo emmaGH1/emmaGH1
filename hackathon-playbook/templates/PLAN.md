@@ -1,6 +1,6 @@
 # plan: <name>
 
-> the human's. agents never edit this file: they propose one exact change (old line, new line, why), the human says yes, then `node scripts/status.mjs --approve "<why>"`.
+> the human's. the agent drafts it in the plan phase; after the human passes the plan gate the rails lock it. changes need the human's `replan <why>`.
 
 ## north star
 

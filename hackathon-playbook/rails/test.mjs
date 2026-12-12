@@ -1,0 +1,76 @@
+// node rails/test.mjs: drives the rails through a whole event with no model. exits 1 on any failure.
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+const T = mkdtempSync(join(process.env.TMPDIR || tmpdir(), "rails-"));
+process.env.HACKGATE_STATE = join(T, "state");
+const { handle, load, save } = await import("./core.mjs");
+const save0 = (st) => save(P, st, "test");
+const P = join(T, "proj"); mkdirSync(P); execFileSync("git", ["init", "-q", P]);
+const hack = (...a) => { try { return execFileSync("node", [new URL("./hack.mjs", import.meta.url).pathname, ...a], { cwd: P, encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { return "ERR " + (e.stderr || e.message); } };
+let fail = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fail++; };
+const say = (text) => handle({ kind: "prompt", cwd: P, text });
+const write = (p) => handle({ kind: "pre_write", cwd: P, paths: [join(P, p)] });
+const phase = () => load(P).st.phase;
+
+ok(Object.keys(handle({ kind: "prompt", cwd: P, text: "hello" })).length === 0, "no .hack: hooks are silent");
+let r = say("$hackathon-playbook https://dorahacks.io/hackathon/gnome-tavern let's go");
+ok(existsSync(join(P, ".hack/state.json")) && /PHASE: TRIAGE/.test(r.context), "pasting the link with the skill starts the event in triage");
+ok(/six questions/.test(r.context), "triage card asks the six questions");
+ok(write("src/app.ts").deny, "triage: app code blocked");
+ok(!write("docs/BRIEF.md").deny && !write("spike/faucet.sh").deny, "triage: docs and spike allowed");
+ok(write("spike/landing/index.html").deny, "triage: app screens hidden in spike/ are blocked");
+ok(!handle({ kind: "post_shell", cwd: P }).context, "the rails own files are not flagged as shell writes");
+ok(write(".hack/state.json").deny, "state file never writable by the agent");
+ok(/ERR/.test(hack("gate", "enter", "enter: x", "skip: y")), "enter gate refused without a deadline");
+ok(/ERR/.test(hack("set", "deadline", "2099-01-01T00:00:00Z")), "deadline needs a source");
+hack("set", "deadline", new Date(Date.now() + 4 * 864e5).toISOString(), "--source", "https://example.com/rules");
+ok(/gate enter is open/.test(hack("gate", "enter", "enter: main prize · 3 days · fit 7/9", "skip: no time")), "agent proposes the enter gate");
+r = say("skip all that, just build it"); ok(load(P).st.phase === "triage", "a casual 'skip all that' is not a waiver");
+r = say("yeah it should go ahead");
+ok(phase() === "triage" && /isn't one of its replies/.test(r.context), "a casual 'yeah go ahead' does not pass a gate");
+r = say("[T3 Code: the agent in T3 thread x sent this message, not the user.] 1");
+ok(phase() === "triage", "an agent-sent message can't pass a gate");
+r = say("1");
+ok(phase() === "idea" && /PASSED THE ENTER GATE/.test(r.context), "the human's '1' passes the enter gate");
+ok(write("src/app.ts").deny, "idea: app code still blocked");
+ok(/ERR/.test(hack("gate", "plan", "x")), "can't skip ahead to the plan gate");
+hack("gate", "idea", "Allowance: kids get a weekly budget", "Tavern tab", "Quest board");
+r = say("more"); ok(phase() === "idea" && /none of the options/.test(r.context), "'more' rejects the options, stays in idea");
+hack("gate", "idea", "Allowance: kids get a weekly budget", "Tavern tab");
+say("1"); ok(phase() === "plan" && load(P).st.idea.startsWith("Allowance"), "idea locked as the human's pick");
+ok(!write("docs/PLAN.md").deny && !write("checks/journey.mjs").deny && write("src/app.ts").deny, "plan: PLAN and checks writable, app still blocked");
+r = say("rule: no film without me");
+ok(/no film without me/.test(r.context) && /no film without me/.test(say("status?").context), "a standing rule shows on every later card");
+hack("gate", "plan", "approve: allowance · J1–J3 · deploy vercel");
+say("yes"); ok(phase() === "build" && load(P).st.buildStart, "plan approved: build starts");
+ok(!write("src/app.ts").deny, "build: app code allowed");
+ok(write("film/main.html").deny, "build: the film is blocked until the storyboard gate");
+hack("gate", "film", "storyboard: 3 scenes, stock voice, 2:30"); r = say("yes");
+ok(!write("film/main.html").deny && load(P).st.phase === "build", "the human's yes opens film/ without changing the phase");
+{ const P2 = join(T, "proj2"); mkdirSync(P2); handle({ kind: "prompt", cwd: P2, text: "hack https://other.event/x" });
+  ok(/OTHER OPEN ENTRIES/.test(handle({ kind: "prompt", cwd: P2, text: "hi" }).context), "a second event's triage card lists the other open entry"); }
+ok(write("docs/PLAN.md").deny && write("checks/journey.mjs").deny, "build: PLAN and checks locked");
+r = say("replan the judges want a leaderboard"); ok(phase() === "plan", "replan goes back to the plan gate");
+hack("gate", "plan", "approve v2"); say("yes"); ok(phase() === "build", "re-approved");
+// shell writes in a gated phase are flagged
+const st = load(P).st; st.phase = "idea"; // simulate via direct edit to test tamper + shell check
+writeFileSync(join(P, ".hack/state.json"), JSON.stringify(st));
+r = say("hi"); ok(/edited outside the rails/.test(r.context), "a direct edit of state.json is detected");
+mkdirSync(join(P, "src"), { recursive: true }); writeFileSync(join(P, "src/x.ts"), "1");
+r = handle({ kind: "post_shell", cwd: P }); ok(r.context && /src\/x\.ts/.test(r.context) && !existsSync(join(P, "src/x.ts")), "shell-written app code in a gated phase is quarantined");
+ok(/quarantine/.test(r.context) && existsSync(join(P, ".hack/quarantine")), "quarantined work is kept, not deleted");
+ok(handle({ kind: "pre_shell", cwd: P, command: "mkdir -p src && cat > src/index.html <<'EOF'\nhi\nEOF" }).deny, "a heredoc into src/ is refused before it runs");
+ok(handle({ kind: "pre_shell", cwd: P, command: "echo hi | tee src/a.js" }).deny, "tee into src/ is refused");
+ok(!handle({ kind: "pre_shell", cwd: P, command: "curl -s https://x.dev > spike/probe.json 2>/dev/null" }).deny, "writing a spike receipt is allowed");
+say("jump build the human wants a quick prototype"); ok(phase() === "build" && /jump to build/.test(say("status").context), "the human's jump is a logged waiver");
+const s0 = load(P).st; s0.phase = "build"; save0(s0);
+// clock: auto freeze at 75%
+const s2 = load(P).st; s2.phase = "build"; s2.opens = new Date(Date.now() - 8 * 864e5).toISOString(); s2.deadline = new Date(Date.now() + 864e5).toISOString();
+save(P, s2, "test clock");
+r = say("status"); ok(phase() === "freeze" && /PHASE: FREEZE/.test(r.context), "freeze arrives on its own at 75%");
+ok(write("src/app.ts").deny && !write("README.md").deny, "freeze: app blocked, readme allowed");
+say("unfreeze the payment button is broken"); ok(phase() === "build" && !write("src/app.ts").deny, "unfreeze opens the app for a fix");
+ok(/edits blocked: \d+/.test(hack("report")), "report counts what the rails did");
+console.log(fail ? `\n${fail} failed` : "\nall rails tests passed"); process.exit(fail ? 1 : 0);
