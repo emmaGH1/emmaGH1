@@ -14,7 +14,7 @@
 
 | entry | event and window | when built | what we lacked | what won, or what the bar was |
 |---|---|---|---|---|
-| **strip** | builder.io agent-native · 2 weeks (oct 27 – nov 9) · usefulness and execution 40% | nov 8–10, the final weekend | low stakes (a comic of release notes). the judged ai drafting was "blocked on an approved connected test account" at submission. 17 docs in `docs/` | **eighty** (jennycruzy, 12x winner): 2nd and best use of agent-native. people on medicaid prove 80 hours of work a month from their phone: a telegram voice note or pay stub photo, "do my month", a proof packet. web, telegram and claude via mcp share the same actions. 1st: muscle memory |
+| **strip** | builder.io agent-native · 2 weeks (oct 27 – nov 9) · usefulness and execution 40% | nov 8–10, the final weekend | low stakes (a comic of release notes). the judged ai drafting was "blocked on an approved connected test account" at submission. 17 docs in `docs/` | **eighty** (jenny): best use of agent-native and a top-5 cash prize (all five within 0.2 points). people on medicaid prove 80 hours of work a month from their phone: a telegram voice note or pay stub photo, "do my month", a proof packet. web, telegram and claude via mcp share the same actions. 1st: muscle memory |
 | **city-money** | monad metropolis · 6 weeks (sep 1 – oct 13) · judges verify what was built in the window | oct 13–14, the last day | testnet, a fictional neighbourhood and merchant | **kanmani** (1st, cleanverse bounty): 330 commits from sep 16, monad mainnet, 1,009 tests, read all 10,418 agents in monad's registry and found 123 of 198 payment claims point at missing transactions |
 | **normandy** | binance agent os mini · 7 days · track a paid 53 places | sep 8 only, while also building sloth, apilot, directorops, calliope and orville | the agentic wallet was never paired; it used binance's public price api. a travel flow that was a fixture | **leash** (track a winner): guardrails over 316 binance mcp tools, claude code hooks, 217 tests. peers in the same track: rove catalogued 81 agent os tools; deltr placed real mainnet orders through the agentic wallet |
 | **mnemo** | creative minds jam #1 · 4 weeks | the longest effort, adapted from an earlier x layer project | ran on localhost; agent verdicts cached; 20 comments written for the demo; its own feed rather than where fans already talk | reported winner of the moderation track (unconfirmed): **keeper**, a telegram community steward that remembers members, flags spam for review and sends welcomes and digests on its own |
@@ -60,11 +60,11 @@ kestrel's `CLAUDE.md` opens with the event, the deadline in UTC and the one-line
 - **invariants**: zero mock data, bigint everywhere, simulate before every write
 - **how the judges read it**: the event's ai crawler fetches `/` and every internal link, so the landing page is server-rendered with no wallet gate, and there's an `/llms.txt`
 
-then it's built in 2–3 big staged prompts or slash commands (`/kickoff`, `/verify-onchain`, `/audit-fundable`), with the sponsor's live mcp server in `.mcp.json`. truvian's `CLAUDE.md` keeps a "verified facts" list and "open unknowns: do not invent endpoints".
+the sponsor's live mcp server and official skills sit in the repo. (correction, dec 12: slash commands appear in only 2 of his repos, 5–11 lines each: checkpoints the agent reruns, not prompts that build the app.) truvian's `CLAUDE.md` keeps a "verified facts" list and "open unknowns: do not invent endpoints".
 
 ### 2. evidence a judge can re-run (jenny, enoch)
 
-- jenny has an `evidence/` folder in 7 of her 13 recent repos; enoch has one in clarilot, cadence and runva. they hold raw json from real runs: deposits, loans, transactions, evaluations.
+- jenny has an `evidence/` folder in 22 of her 54 repos since aug; enoch has one in clarilot, cadence and runva. they hold raw json from real runs: deposits, loans, transactions, evaluations.
 - unhuntable's `JUDGES.md`: "every claim, where it lives in the code, the test that checks it, and the command that shows it". one command (`node tools/check-live.mjs`, no install, no account, no money) prints pass/fail for 15 live claims and ends "15 of 15 passed".
 
 ### 3. the hard part first, with real money (jenny)
@@ -91,7 +91,30 @@ jenny's aegis-skills ships okx's official agent skills in `.agents/skills/`; kes
 - **a judge path with no wallet:** animr's "judges, start here: a 2-minute guided tour".
 - **a video link in the readme** (enoch about 54%, mrnetwork about 41%, us 17%); mrnetwork keeps a `video/` folder in most repos.
 - **submission answers in the repo:** brokro's `SUBMISSION.md` keeps the form answers version-controlled.
-- **many prize slots, many losses:** tim's 20 wins over a year include 2nds, 3rds, tracks and categories. the realistic target is about 1 in 5.
+- **many prize slots, many losses:** tim's profile claims 22 placings in a year, including 2nds, 3rds, tracks and categories; one first in our window is verified. see "the four, measured" for real hit rates.
+
+## the four, measured (dec 12)
+
+four opus agents read every repo jenny, tim, enoch and mrnetwork created from aug 1 to dec 12, and checked results against winners pages where they exist. many events announce only on x, which agents can't read, so a lot of results stayed unknown. win counts on profiles are the builders' own and include tracks and categories.
+
+| | entries since aug 1 | per week | verified placings | verified firsts | near | what their wins have in common |
+|---|---|---|---|---|---|---|
+| jenny | ~45 | ~3 | 2 (redeye 3rd at bnb tokenized stocks; eighty best use + top 5 at builder.io) | 0 | unhuntable: no | the co-host's newest product doing a real person's job, shown in one scene |
+| tim | ~75 | ~4 | 1 (scrutineer, hack apertus track 1b); ~13 self-reported | 1 | unstuck: no | small rooms judged on depth; the brief answered word for word; a finding as the title |
+| enoch | 27 | ~1.4 | 2 (a 3rd at backblaze; a leaderboard slot at algorand x402) | 0 | backstop: no | rooms judged on the sponsor's own infrastructure; keys or real money at stake |
+| mrnetwork | ~58 | ~3 | 3, ~$1,600 (a 2nd in a small track; a "best use of" bonus; a social prize) | 0 | incorpr: no | thin side prizes, each the literal brief of that slot |
+| us | ~25 | ~1.8 | 1 (roux) | 1 | no | a consumer product built for the sponsor's business |
+
+what this says:
+
+- **nobody here is a machine that wins.** verified hit rates run from about 4% (jenny) to 8% (enoch); most results are unknown or self-reported (tim's ~17% is his own count). all four lost near. enoch and mrnetwork lost builder.io, where jenny's eighty placed. mrnetwork and tim missed the bnb tokenized-stocks round where jenny took 3rd and our stockup missed.
+- **the room decides more than polish.** each of them applies the same polish to wins and losses. enoch wins infrastructure rooms and loses product rooms; tim wins small depth rooms and loses mass ones; mrnetwork wins thin side slots and loses crowded tracks. → law 8, triage §1.5.
+- **none of them shares app code between events.** they reuse a method: a starter repo (enoch's identical toolchain in 11–13 repos), an agent kit (an event CLAUDE.md with the rubric, verified constants and invariants; the sponsor's mcp and skills), a readme skeleton, an evidence shape, and a video toolkit (mrnetwork's in 10–13 repos).
+- **phase 0 before code.** jenny's private notes gate app code behind real account calls with hard stops; enoch's first real commit burns down the riskiest sponsor call; tim's build order opens with a live probe. → step 3, phase 0.
+- **what each does that the others don't:** jenny gets the sponsor to fix its own tool and puts that in the one-liner; tim predicts his score per criterion against named past winners before building and works the cheapest raise (`templates/SCORECARD.md`); enoch builds the attack into the product (break → repair → prove, a security lab judges can try); mrnetwork builds for the ai judge (server-rendered pages, `/llms.txt`, rescoring on the event's own scorer, simulated judge panels).
+- **where we're already ahead:** a verified first; a written post-mortem loop (none of them shows one, and mrnetwork sent the same template into five big-track losses); and the idea type that wins crowded rooms.
+
+full studies, with every link: `/data/workspace/rivals/` on the vps (kept out of this public repo).
 
 ## two losses read again (dec 12)
 
@@ -116,7 +139,7 @@ city-money's proof table was good. what it proved was a demo. the judges of a "b
 - **the readme opened on the template.** its first lines were "# builderio hack / created in t3 code", the same mistake the apart repo made a week later. → `preflight` blocks it.
 - **effort went where it was safe.** 98 tests, serverless sync tuned from minutes to 1–5 seconds, a region move from virginia to frankfurt, two deploy scripts. all real, none of it judged. the board would have shown J2 (the ai drafts the strip) red the whole time.
 - **the readme hedged up front.** "verification boundary… no humour or physical-phone acceptance is claimed" sat above the fold. honesty goes where it matters (step 6), not as a disclaimer on the first screen.
-- **what won:** eighty (2nd and best use): a real person's stakes (medicaid work-hours proof), telegram voice notes, and the same actions across web, telegram and claude via mcp. the ai ran.
+- **what won:** eighty (best use and top 5, jenny): a real person's stakes (medicaid work-hours proof), telegram voice notes, and the same actions across web, telegram and claude via mcp. the ai ran.
 
 ### worldworks and subsidized-state · near hackathon (didn't place; 39 track winners announced dec 4)
 
@@ -150,7 +173,7 @@ v5's first draft counted 9 logged losses. the repos show more entries than the l
 | glask | even realities (7-day window) | nov 29 | 5 hrs |
 | bramblemoor | fly.io (7-day window) | nov 29 → 30 | 9 hrs |
 
-9 of 11 got under 3 days. this isn't starting late on one event; it's spreading the same days across many. serial winners overlap events too, but they carry one core between them (jenny's moneyowed, mrnetwork's truvian variants) so a 2-day entry starts on working code. we started a new product each time. → law 6: one main entry at a time, shared code or skip.
+9 of 11 got under 3 days. this isn't starting late on one event; it's spreading the same days across many. the rivals enter as often or more (1.4 to 3 entries a week), and none of them shares app code between events (dec 12 study). what they reuse is a method: a starter repo, an agent kit, a readme skeleton, an evidence shape. → law 6: an entry gets focused days with nothing else open.
 
 ## what v5 added (dec 11): four winning repos, read closely
 

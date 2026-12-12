@@ -190,10 +190,9 @@ async function run() {
     const marks = [];
     if (pct < 25) marks.push(sponsorGreen ? "25% sponsor milestone already green" : "25% mark: sponsor step must pass");
     else if (pct < 50) marks.push(allGreen ? "50% mark already green" : "50% mark: whole journey must pass");
-    // law 6 judges the share left at build start, not the share gone: under 25% left is a skip call, 25-40% a stretch
+    // law 6: a late start is a warning, not a verdict. under 25% of the window left at build start, say so
     const leftAtStart = lateStart === null ? null : 100 - lateStart;
-    if (leftAtStart !== null && leftAtStart < 25) red.push(`only ${leftAtStart}% of the window was left at build start (law 6: commit or skip)`);
-    else if (leftAtStart !== null && leftAtStart < 40) marks.unshift(`stretch: ${leftAtStart}% of the window was left at build start (law 6)`);
+    if (leftAtStart !== null && leftAtStart < 25) marks.unshift(`late start: ${leftAtStart}% of the window was left at build start (law 6: the fit must be sharper)`);
     const basis = plan.opens ? "event clock" : "build clock (add an opens row)";
     clock = { line: `Clock ${pct}% elapsed (${basis}) · ${red.length ? red.join(" · ") : marks[0] ?? (allGreen ? "journey green" : "")}`, pct, red };
   }

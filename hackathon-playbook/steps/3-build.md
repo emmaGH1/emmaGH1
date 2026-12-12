@@ -11,6 +11,7 @@
 - **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess". **a young language or sdk outside our stack** (gno, move, cairo): the gate includes writing, testing and deploying one tiny contract locally in hour 1, because agents' memory of young apis is out of date (gno's `cross(cur)` and `cur.Previous()` had changed).
 - **re-read the rules page at every checkpoint.** rules change mid-event (gnome tavern added a mainnet requirement 18 days in). a changed rule is a plan change for the human.
 - scaffold and deploy a live url. a page with the name on it is enough.
+- **phase 0, then a hard stop.** no app code until the sponsor's core has run on our own account and money (jenny's notes: "phase 0: verification" with hard-stop gates; ditto put $1 into aave and back out before planning; enoch's first real commit burns down the riskiest sponsor call). if it fails, the human picks between a different primitive and a different idea before anything else is built.
 - **the gate and the hard part, for real:** the hardest qualifying step from triage, and the riskiest sponsor call live: one auth, one transaction, one api response. check access, speed, output quality and that the activity is credited to this entry (right network, inside the window, under our project or address). with money, set a test budget and make every test return it (jenny: $8 budget, $1 in and out of aave). save the raw output in `evidence/`.
 - **anything the judged feature needs from the human** (an account approval, a provider key, a wallet, a funded address): ask in hour 1, in one message. until it's done it's the top line of `docs/STATE.md`, not a note in the evidence. strip's ai drafting waited days for "an approved connected test account" and never ran for a judge.
 - start the **friction log** in `docs/STATE.md`.
@@ -60,7 +61,7 @@ how it stays honest:
 
 - **two materially different failed attempts at one blocker:** stop. report the blocker, two honest options and a recommendation. the human approves any change to the journey.
 - **never** mock, stub, cache or swap the sponsor's product to make a check pass, and never edit a check to make it pass. a labelled fallback is fine for a flaky optional dependency, never for the core action.
-- found a real bug in the sponsor's sdk or docs? draft an issue or small upstream pull request for the human to send (jenny's trueup: the sponsor merged one during the event).
+- found a real bug in the sponsor's sdk or docs? draft an issue or small upstream pull request for the human to send. if the sponsor fixes it, it goes in the one-liner (jenny's witness, in the sponsor's own showcase: "the kane team fixed 3 kane bugs we reported").
 
 ## proof
 
@@ -73,4 +74,5 @@ how it stays honest:
 
 - reduce scope, not quality. "build passed" is never proof a ui works.
 - next.js apps: typescript + tailwind + real shadcn/ui components; verify imports.
-- parallel lanes only on events of a week or more, only after 25% is green, at most 2, with folder ownership in `AGENTS.md`.
+- **parallel lanes after a frozen contract.** enoch's second commit freezes the wire contract every lane shares (types, routes, money as integers); two agent lanes then build against it. at most 2 lanes, folder ownership in `AGENTS.md`, and only after phase 0 passed.
+- **keep going between check-ins:** `templates/claude/keep-going.mjs` is a stop hook that keeps a claude code session on the first red journey step while `docs/STATE.md` says `run: working` (tim runs agents around the clock this way). it stops itself after a set number of rounds and never covers money, publishing or plan changes.

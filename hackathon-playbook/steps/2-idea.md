@@ -83,6 +83,8 @@ search this event's gallery and past editions (devpost, dorahacks; research host
 1. **cold test (no humans needed):** give a fresh agent with no project context only each finalist's gallery card (name + one line + the proof-frame sketch). ask: "what would you try first, and what do you expect to happen?" a correct guess means the promise lands; a wrong one means rewrite the line.
 2. **one critique:** a different model plays the sponsor's judge over the top 3: "would i publish this in our winners post? what would make me forget it?"
 
+**the predicted scorecard** (`templates/SCORECARD.md`, tim's habit): for each finalist, score it per criterion against the closest past winner, with a "missing" column. the missing column is the build list.
+
 send the human, phone-sized: per finalist the singularity line · score · winners-post lines · what the human noticed behind it (or "agent-only") · a recommendation with the trade-off.
 
 **STOP:** the human picks.

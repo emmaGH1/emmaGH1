@@ -2,7 +2,7 @@
 
 > output: `docs/BRIEF.md` (from `templates/BRIEF.md`) and a phone-sized verdict. no ideas yet.
 
-**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 11 logged losses got 1 to 3 days of building, whatever the window (mnemo got ~18 and still lost, so time alone doesn't win), and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage now states the share of the window you can really give. under 25%: recommend skip, unless shared code does most of the plumbing. 25 to 40%: say it's a stretch. the human still decides.
+**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 11 logged losses got 1 to 3 days of building, whatever the window (mnemo got ~18 and still lost, so time alone doesn't win), and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage states the focused days you can give with nothing else open (2–4 is the target) and the share of the window left (under 25% is a warning: the fit must be sharper). the human still decides.
 
 read the official sources: the event page, the rules/terms, faq, judging, prizes, sponsor docs, and last edition's winners if there was one. read them yourself, or hand them to the reading model in the human's routing notes.
 
@@ -23,17 +23,28 @@ read the official sources: the event page, the rules/terms, faq, judging, prizes
 - **judging:** criteria with weights, tie-breaks, special awards. copy them word for word.
 - **the track prompts are the rubric.** copy every track's prompt, its headline ask and its "lean on" or suggested-tools list. the entry builds the headline mechanic and uses at least two of the named tools, or picks another track. (near games asked for npcs with wallets, player markets and nep-245; worldworks shipped a single-player puzzle with none of them.)
 - **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, which form field it goes in, whether it pays cash or credits, and the payout terms (tax withheld, transfer method, kyc). a **retention prize** paid later on real usage gets its own row: what counts as usage (own funded wallets usually don't) and for how long. pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
-- **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties. (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)
+- **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties, **bonus and social prizes** (two of mrnetwork's three verified placings were a single "best use of" bonus and a social-posting prize). (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)
 - **judges:** sponsor devrel, engineers, vcs, a panel of 15, a community vote? unnamed ("the core team")? map the team's areas instead (the vm, auth, the sdk or mcp, partners) and build for the one closest to the entry.
 - **the judge map:** every named judge, their company, and what that company sells. a partner whose staff judge you is worth more than any other integration (fly.io hacksgiving: 5 of 6 judges from typesafe ai, box, pinecone, ollama and apify). when the brief winks at partners, it means "use them". note the community vote's weight and where the voters are (aholo: 30% community, six popularity awards).
 - **the example ideas:** if the host lists example projects, copy them. many teams will build them (apart epistemics: our idea was on their list).
+
+## 1.5 the room (5 minutes)
+
+the rivals' wins and losses split by the room, not by polish (`cases.md` → the four, measured). write four lines:
+
+- **size:** expected entries (last edition, the registration count). small rooms (under ~100) reward depth; mass rooms (700+) reward a product people feel.
+- **who judges:** sponsor engineers · investors · a community vote · an ai screen first (near: claude code and codex screened every entry).
+- **judged on:** the sponsor's tech built deep (infrastructure) or a product a person feels (stakes, a scene).
+- **the match:** our entry type fits this room, or change the idea type before step 2. an infrastructure idea in a product room is the most common way the four rivals lose.
+
+when an ai screens first: a server-rendered landing page with no wallet gate, `/llms.txt`, the rubric's words in the readme's headings, and if the host publishes its scorer, run it before submitting (mrnetwork reran kestrel on the event's scorer).
 
 ## 2. what the sponsor wants more of
 
 write one sentence. find it in the co-host, the special awards, the tie-break, the newest feature in the changelog, the launch blog post, the example apps, gaps in their docs and the complaints that repeat in their discord. mark what's published (rules, awards) apart from what's inferred (blogs, discord).
 
 - "binance web3 wallet wants apps built on its wallet api" (stockup missed this)
-- "builder.io wants to show agent-native's shared actions across the ui, chat and mcp" (eighty hit this and took 2nd plus best use)
+- "builder.io wants to show agent-native's shared actions across the ui, chat and mcp" (eighty hit this and took best use plus a top-5 prize)
 - "flynet wants diners sent to blackbird restaurants" (roux hit this and won)
 
 ## 3. the bar
@@ -51,7 +62,7 @@ how well the event suits you. time and how many events you're in are not part of
 | you have an edge: the lane (`lane.md`) and its core fit, something in `problems.md` fits, or domain knowledge (geology and mining, everyday money and cash habits, crypto communities, webtoon creators) | 1 |
 | the judging rewards a working product over a pitch (demo, completeness, sponsor use weigh more than slides) | 1 |
 | the judges' or partners' own product can run live, from the user's input, in the payoff | 1 |
-| the share of the window you can give | over 40%, or shared code covers the plumbing → 2 · 25–40% → 1 · under 25% → 0 |
+| focused days you can give before the deadline, nothing else open | 3+ → 2 · 2 → 1 · under 2 → 0 (under 25% of the window left: say so as a warning) |
 
 **6–9 strong fit · 4–5 workable · 0–3 weak.** a 0 on the window line is a skip recommendation (law 6).
 
@@ -73,7 +84,7 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 - **count active entries.** one main entry at a time (law 6). a new event while one is running is a head-to-head, even when the deadlines are weeks apart: it takes days from the running one.
 - **long events get the early weeks**, so their last week is polish and a sprint can sit beside them.
 - **two deadlines within 3 days of each other: a head-to-head.** for each: reachable prizes from the prize map, hours to credible proof, outside approvals needed (store review, api access, wallet pairing), and which entry would slip. name the better bet and why; it gets the full clock, the other gets the late-start plan. if both have a verified hard stop, report both. the human decides, and can swap them.
-- short builds only work with a head start: serial winners who build in 2–5 days carry a core across events (jenny's moneyowed fed six partner repos at one event). with no head start and under 25% of the window, law 6 says skip.
+- short builds work with a method, not shared code: the rivals build each entry fresh in 2–4 focused days from a starter repo and an agent kit (enoch placed 3rd with a 32-hour build in a 6-week window). with no method ready and under 25% of the window, law 6 says skip.
 
 ## 6. try the gate (15–60 minutes, before the verdict)
 

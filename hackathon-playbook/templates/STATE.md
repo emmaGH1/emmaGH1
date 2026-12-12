@@ -2,6 +2,10 @@
 
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
+run: stop
+
+> `run: working` lets the keep-going hook keep the agent on the next red step between check-ins; `run: stop` ends it. a `blocked: <what>` line also stops it.
+
 ## next action
 
 - <the first journey step that isn't passing, and the next concrete move on it>
@@ -9,6 +13,11 @@
 ## later (parked: moves no journey step yet)
 
 -
+
+## strategy log (mrnetwork's habit)
+
+- <date> · organizer said (discord, x, faq): "<quote>" · what it changes
+- <date> · rival scan: <entry> · <what it does> · our wedge
 
 ## decisions taken without a reply (the 20-minute rule)
 

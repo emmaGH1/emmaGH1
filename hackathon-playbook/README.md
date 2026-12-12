@@ -17,6 +17,8 @@ the post-mortems of rummage (aholo, top 50), bramblemoor (fly.io) and the apart 
 | any number of entries at once | **one main entry at a time** (law 6): 11 entries in nov 11–30, 9 built in under 3 days (`cases.md` → the load) |
 | film: the human approves a rough cut | the human approves **references and a storyboard before anything is cut**; their voice, music and motion rules in step 5 |
 | — | hardware hard stop in triage; a 20-minute default for slow replies; a handoff line in `STATE.md` so any agent resumes after a quota cut |
+| one main entry at a time, share-of-window thresholds | **law 6: 2–4 focused days, nothing else open; a late start is a warning.** **law 8: pick the room** (size, who judges, infrastructure or product). from measuring jenny, tim, enoch and mrnetwork: verified hit rates of ~4–8%, all four lost near, the room decides more than polish (`cases.md` → the four, measured) |
+| — | phase 0 before app code; a predicted scorecard per finalist (`templates/SCORECARD.md`); frozen contract then 2 lanes; side and bonus prizes as named slots; a strategy log; `templates/claude/keep-going.mjs` keeps the agent on the next red step between phone check-ins |
 | "mainnet when the event allows it and the cost is small" | **law 3: mainnet when the chain is live** (testnet to build, mainnet to submit); the judged feature runs with no sign-up or key for the judge; city-money and strip read again in `cases.md`; `preflight` warns on testnet-only proof and on judge setup |
 
 ---
@@ -70,6 +72,8 @@ hackathon-playbook/
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
     status.mjs  journey.mjs ← the honest progress board and its checks
     preflight.mjs          ← the submission rules, checked before freeze and before submitting
+    SCORECARD.md           ← predicted score per criterion against past winners; the missing column is the build list
+    claude/keep-going.mjs  ← stop hook: keeps the agent on the next red step while STATE.md says run: working
     pi/stay-on-course.ts   ← pi extension: north star in every prompt, measured board under every reply
     core/                  ← reusable parts: guard.ts, evidence.ts, telegram.ts
 ```
@@ -77,7 +81,7 @@ hackathon-playbook/
 ## install on the vps
 
 1. on this vps, pi and codex link to this folder in `/data/workspace/emmaGH1`, so `git pull` there updates both.
-2. per project (step 3, hour 1): copy `templates/status.mjs` → `scripts/`, `templates/journey.mjs` → `checks/`, `templates/check-live.mjs` → `scripts/`, `templates/preflight.mjs` → `scripts/`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`, and trust the project in pi.
+2. per project (step 3, hour 1): copy `templates/status.mjs` → `scripts/`, `templates/journey.mjs` → `checks/`, `templates/check-live.mjs` → `scripts/`, `templates/preflight.mjs` → `scripts/`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`, and trust the project in pi. with claude code, copy `templates/claude/keep-going.mjs` → `.claude/hooks/` (the settings line is at the top of the file) and `templates/SCORECARD.md` → `docs/`.
 3. start a fresh pi session: `/hackathon-playbook`, then `triage <event link>`. it should come back with a prize map, the gate it tried and a plan size. type `status` (or `/status` in pi) any time for the measured board.
 
 ## how to use it
