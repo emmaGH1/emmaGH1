@@ -20,6 +20,7 @@ read the official sources: the event page, the rules/terms, faq, judging, prizes
   - a required developer-experience or feedback report
 - **mainnet:** is the sponsor's chain or product live on mainnet? do the rules require mainnet, allow testnet, or say nothing? what does one real run cost? say nothing = plan for mainnet (law 3). the human approves the small real-money budget.
 - **judging:** criteria with weights, tie-breaks, special awards. copy them word for word.
+- **the track prompts are the rubric.** copy every track's prompt, its headline ask and its "lean on" or suggested-tools list. the entry builds the headline mechanic and uses at least two of the named tools, or picks another track. (near games asked for npcs with wallets, player markets and nep-245; worldworks shipped a single-player puzzle with none of them.)
 - **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, which form field it goes in, whether it pays cash or credits, and the payout terms (tax withheld, transfer method, kyc). pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
 - **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties. (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)
 - **judges:** sponsor devrel, engineers, vcs, a panel of 15, a community vote?

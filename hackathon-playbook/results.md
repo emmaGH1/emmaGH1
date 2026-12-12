@@ -36,7 +36,7 @@ days built = first to last commit in the repo. placings left blank were not chec
 | date | event | entry | days built | placed |
 |---|---|---|---|---|
 | 2026-11 | hermes agent | hermes-offgrid | ~0.5 (11 hrs) | |
-| 2026-11 | near hackathon | worldworks · subsidized-state (two entries, same deadline) | 2.5 · 0.6 | |
+| 2026-11 | near hackathon (nov 1 → 14, ~2,450 entries, 13 tracks) | worldworks (games) · subsidized-state (thesis) | 2.5 (17% of the window) · 0.6 (4%) | results pending (loops.house/near-hackathon/winners, checked dec 12) |
 | 2026-11 | tari builder contest | semvi | ~1.3 | |
 | 2026-11 | kane cli / testmu #2 | clause | 8 | |
 | 2026-11 | qorechain build before q-day (nov 4 → dec 2) | halte | 6 of a 28-day window (21%) | |

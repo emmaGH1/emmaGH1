@@ -2,7 +2,7 @@
 
 a loss teaches nothing until it's compared with what won.
 
-1. **find the winners.** the event page, the sponsor's x account, the gallery. open the top 3 and every winner in your track or bounty.
+1. **find the winners.** the event page, the sponsor's x account, the gallery. open the top 3 and every winner in your track or bounty. **no published result, no loss:** write "results pending" with the page's link and the date you checked, and keep its lessons as hypotheses until the winners are out (near, dec 12: "results pending").
 2. **add a row to `results.md`:** date, event, window, days built, placed, winner, what they had that we didn't, rule to change.
 3. **check the known losing patterns** (`cases.md`):
    - sponsor core not live, or a different tool used where the sponsor's was expected

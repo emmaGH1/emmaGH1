@@ -68,7 +68,7 @@ pick the best 3. for each, add:
 | buildable | the one journey passes its checks by the 50% mark |
 | hero | the judges' sponsor feature runs live from the user's own input in the first 30 seconds |
 | baseline | there's a measurable with-vs-without result a judge can rerun |
-| rubric | yes to every scored criterion from §0.5 |
+| rubric | yes to every scored criterion from §0.5, and the track prompt's headline mechanic plus two of its named tools |
 
 0 on **sponsor**, **gate** or **real** is out. ties go to the idea built on something the human noticed.
 

@@ -28,7 +28,7 @@ then, in this order:
 1. **the banner:** a slim designed header, the wordmark over a real frame of the product (not a big logo competing with it)
 2. **one line:** the promise in plain words
 3. **three links at most:** try the example · ▶ the film (a thumbnail with a play button linking to youtube, not a "download" link) · judges start here
-4. **the hero:** a short loop of the payoff from the real app (below 2 mb as a loading budget; a useful first frame, alt text and a visible caption). if the key detail gets illegible at that size, use two close stills.
+4. **the hero:** a short loop of the payoff from the real app, never a mock or simulated frame (worldworks opened on "mock build · simulated test") (below 2 mb as a loading budget; a useful first frame, alt text and a visible caption). if the key detail gets illegible at that size, use two close stills.
 5. **a caption that tells them what to try:** *"try the yellow chest in this room. one of its three drawers holds a key."*
 6. **one measured result against a baseline, in plain words** (law 7): "with <sponsor>, 12 of 12 jobs done; the same model alone, 2 of 12." link the table below.
 7. **three or four plain sentences:** what the sponsor made possible, the one deliberate decision that shows you know what you're doing (*"the furniture is generated ahead of time, so you can play without an account or api key"*), and the variety (levels, modes, sharing)
