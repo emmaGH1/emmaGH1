@@ -34,4 +34,4 @@ special awards / bounties we qualify for:
 
 ## triage score
 
-fit <n>/6 · biggest risk: · clashes: · human's decision: enter / skip
+fit <n>/9 · biggest risk: · clashes: · human's decision: enter / skip

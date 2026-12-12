@@ -1,5 +1,7 @@
 # step 2: idea (60–90 minutes; 30 in a sprint)
 
+> in a sprint: the 3 finalists get the gate, proof, baseline and turn only; collision check 5 minutes; no cold test.
+
 > output: `docs/PLAN.md` (from `templates/PLAN.md`) with the journey, and `checks/journey.mjs`. the human picks one idea and approves its checks.
 
 the ideas that won (roux, eighty, kanmani, leash) were ones a sponsor's judge wanted straight away. an idea is judged on the singularity, the sponsor and proof first; freshness only breaks ties.
@@ -21,7 +23,7 @@ an agent can't see real people; the human can. ideas start from what they've not
 
 1. read `problems.md` and `lane.md`. pick the notes that **fit this event**; don't force a money note onto a 3d jam.
 2. **some fit:** at least 2 of the ideas build on them.
-3. **none fit:** ask the human 3 quick questions written for this event's theme, one line or a voice note each (payments: "who around you lost money or time on a payment this month?" · a game or 3d jam: "what game or toy did you love, and what would you make if 3d models were free?" · dev tools: "what wasted your time in your last build?"). save useful answers to `problems.md`.
+3. **none fit:** ask the human 3 quick questions written for this event's theme, one line or a voice note each (payments: "who around you lost money or time on a payment this month?" · a game or 3d jam: "what game or toy did you love, and what would you make if 3d models were free?" · dev tools: "what wasted your time in your last build?"). save useful answers to `problems.md`. send the questions in one message and carry on with the sponsor angles while you wait.
 4. nothing real comes up: go to the sponsor angles. such an idea is marked **agent-only**; it can still win, but say so.
 
 ## 0.5 the rubric (5 minutes)
@@ -72,7 +74,7 @@ pick the best 3. for each, add:
 
 ## 3. collision check (10 minutes, top 2 only)
 
-search this event's gallery and past editions (devpost, dorahacks), github and x, the host's own list of example ideas, and the last month of repos from jenny, tim, enoch and mrnetwork (they enter the same events). on a close match, name the wedge in one line or drop it. list earlier waves' winners; the pick must not clone them. the list goes in `AGENTS.md` → don't clone.
+search this event's gallery and past editions (devpost, dorahacks; research hosts: the host's past project pages and github repos dated inside the window), github and x, the host's own list of example ideas, and the last month of repos from jenny, tim, enoch and mrnetwork (they enter the same events). on a close match, name the wedge in one line or drop it. list earlier waves' winners; the pick must not clone them. the list goes in `AGENTS.md` → don't clone.
 
 ## 4. the cold test, then one critique
 

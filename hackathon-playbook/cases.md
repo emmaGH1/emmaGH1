@@ -1,4 +1,4 @@
-# cases: why v3 says what it says
+# cases: why the playbook says what it says
 
 > the evidence behind the laws. read once per new event. dates are 2026. "built" means first to last commit in the repo.
 
@@ -31,7 +31,7 @@
 4. **claims a judge couldn't check** (v4 law 4 and step 6): none of the 9 repos has an `evidence/` folder, a judges file or one command that re-checks the live claims. stockup had 17 probe and verify scripts in `scripts/` but nothing pointed a judge at them.
 5. **a missed disqualifier** (v4 law 1, qualify first): coby.
 
-**correction (nov 17):** v3 first said the main pattern was starting late. the serial winners' own repos say otherwise. they also build in 2–5 days and overlap several events (below). 7 of 8 losses were built in 1–3 days, but so were most wins. time isn't what separates us; what's built in that time is.
+**correction (nov 17):** v3 first said the main pattern was starting late. the serial winners' own repos say otherwise. they also build in 2–5 days and overlap several events (below). 7 of 8 losses were built in 1–3 days, but so were most wins. time isn't what separates us; what's built in that time is. **v5 adds:** time doesn't win by itself (mnemo got ~18 days and lost), but under a quarter of the window rarely leaves room for the work that does (law 6, and the load below).
 
 ## what serial winners do (from their repos, nov 2026)
 

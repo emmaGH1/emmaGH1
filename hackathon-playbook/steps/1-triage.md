@@ -2,9 +2,9 @@
 
 > output: `docs/BRIEF.md` (from `templates/BRIEF.md`) and a phone-sized verdict. no ideas yet.
 
-**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 9 logged losses got 1 to 3 days of building, whatever the window, and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage now states the share of the window you can really give. under 25%: recommend skip, unless shared code does most of the plumbing. 25 to 40%: say it's a stretch. the human still decides.
+**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 11 logged losses got 1 to 3 days of building, whatever the window (mnemo got ~18 and still lost, so time alone doesn't win), and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage now states the share of the window you can really give. under 25%: recommend skip, unless shared code does most of the plumbing. 25 to 40%: say it's a stretch. the human still decides.
 
-read the official sources: the event page, the rules/terms, faq, judging, prizes, sponsor docs, and last edition's winners if there was one. gemini does the reading.
+read the official sources: the event page, the rules/terms, faq, judging, prizes, sponsor docs, and last edition's winners if there was one. read them yourself, or hand them to the reading model in the human's routing notes.
 
 ## 1. the facts
 
@@ -15,10 +15,11 @@ read the official sources: the event page, the rules/terms, faq, judging, prizes
   - the sponsor sdk must do "a real job" (builder.io)
   - work must be built inside the window; judges check commit history (monad metropolis)
   - video length, host, and whether only the first n minutes get watched
-  - public repo, team listed, eligibility, region
+  - repo public or private (some research sprints forbid public until a safety review), team listed, eligibility, region
+  - **publishing rules:** whether a public repo, video or post is allowed before judging or review ends (apart rogue ai: private repo, nothing published until the infohazard review)
   - a required developer-experience or feedback report
 - **judging:** criteria with weights, tie-breaks, special awards. copy them word for word.
-- **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, and which form field it goes in. pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
+- **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, which form field it goes in, whether it pays cash or credits, and the payout terms (tax withheld, transfer method, kyc). pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
 - **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties. (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)
 - **judges:** sponsor devrel, engineers, vcs, a panel of 15, a community vote?
 - **the judge map:** every named judge, their company, and what that company sells. a partner whose staff judge you is worth more than any other integration (fly.io hacksgiving: 5 of 6 judges from typesafe ai, box, pinecone, ollama and apify). when the brief winks at partners, it means "use them". note the community vote's weight and where the voters are (aholo: 30% community, six popularity awards).
@@ -34,7 +35,7 @@ write one sentence. find it in the co-host, the special awards, the tie-break, t
 
 ## 3. the bar
 
-if enoch, tim, mrnetwork or jenny (or anyone with a long winning record) usually enter this kind of event, expect: mainnet or production use, a 2-minute video, a "judges start here" path with no wallet, real numbers in the first paragraph, and a deep sponsor integration. the plan must beat that, not match it.
+first, find this host's repeat winners from its last three results pages and read one winning entry in full (apart: yaroslav rogoza, 1st in oct, 2nd in nov). the names below are for build hackathons. if enoch, tim, mrnetwork or jenny (or anyone with a long winning record) usually enter this kind of event, expect: mainnet or production use, a 2-minute video, a "judges start here" path with no wallet, real numbers in the first paragraph, and a deep sponsor integration. the plan must beat that, not match it.
 
 ## 4. the fit score
 
@@ -61,7 +62,7 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 |---|---|
 | more than 2 weeks | the full plan; work daily from week one, so the last week is polish |
 | 3 days to 2 weeks | one journey, no lanes, the voiced film (step 5) |
-| under 3 days | late-start mode: the sponsor's core call in hour 1, one journey, no landing page beyond a header, the film, or the minimum video if it’s blocked, freeze at 75% no matter what |
+| under 3 days | late-start mode: the sponsor's core call in hour 1, one journey, no landing page beyond a header, the film when the event asks for one (or the minimum video if it’s blocked), freeze at 75% no matter what |
 
 **clashes:**
 
@@ -74,6 +75,8 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 ## 6. try the gate (15–60 minutes, before the verdict)
 
 the hardest qualifying step and the riskiest sponsor call, for real: create the store listing draft, get the api key and make one call, pair the wallet, open the submission form and read every field. write what happened in `docs/BRIEF.md`. a gate you can't pass is a hard stop; a gate that's slow (store review, access approval) starts now.
+
+a gate that needs an account, an agreement or a sign-up: ask the human in one line before signing up, and put "gate not tried: needs your yes for <x>" in the verdict.
 
 ## 7. the verdict (one screen)
 

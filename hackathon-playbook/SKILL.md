@@ -15,7 +15,7 @@ one goal: **place.** this file is loaded every session; open a step file only wh
 4. **the repo measures progress, not the agent.** progress is `node scripts/status.mjs`: every journey step has an approved check run on the live url. no percentages, no "almost done".
 5. **the readme is the product page.** judges read the readme, not the code. it opens on what the reader gets to do, shows it, and lets them try exactly that.
 
-6. **commit or skip.** enter only when you can give the build at least 40% of the event's window, or when shared code you already have does most of the plumbing. a 2-day build in a month-long event is a skip, not an entry (rummage: about 2 of 31 days; apart epistemics: 5.5 hours). **one main entry at a time**; a second only as a late-start sprint the human picks over a head-to-head (step 1 §5). nov 11–30: 11 entries in 20 days, 9 of them built in under 3 days.
+6. **commit or skip.** under 25% of the window to give: skip, unless shared code you already have does most of the plumbing. 25–40%: a stretch. over 40%: enter. the share you can give = the hours you'll really work before the deadline (minus sleep and other events) ÷ the window's hours. the human decides. a 2-day build in a month-long event is a skip, not an entry (rummage: about 2 of 31 days; apart epistemics: 5.5 hours). **one main entry at a time**; a second only as a late-start sprint the human picks over a head-to-head (step 1 §5). nov 11–30: 11 entries in 20 days, 9 of them built in under 3 days.
 7. **beat a baseline in public.** the readme's first screen carries one measured result against a baseline: with the sponsor vs without, your tool vs the model alone, before vs after. the expected answers are written in `CLAIMS.md` before the run. no baseline, no finding.
 8. **build for the judges in the room.** list every judge and partner company in triage. the sponsor feature those judges care about most runs live, from the user's own input, in the first 30 seconds of the film (aholo's winner made 3d from the user's own photo; rummage pre-generated everything. at fly.io, 5 of 6 judges came from partners bramblemoor didn't use).
 
@@ -23,7 +23,7 @@ never fabricate: no invented users, metrics, transactions, "live" states or ai r
 
 ## the clock
 
-the clock runs from **the event's opening** to the deadline; marks are percentages of it. a late start shows up as a late clock, not a fresh one. (v4 ran it from build start, so starting with 2 days left in a month-long event still read as "hour 1, on time".)
+the clock runs from **the event's opening** to the deadline; marks are percentages of it. no opening time published? use 00:00 utc on the opening date and say so (the strict clock). research sprints use the marks in `steps/research.md`. a late start shows up as a late clock, not a fresh one. (v4 ran it from build start, so starting with 2 days left in a month-long event still read as "hour 1, on time".)
 
 | mark | must be true (measured by `status`) |
 |---|---|

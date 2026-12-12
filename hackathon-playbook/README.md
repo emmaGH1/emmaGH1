@@ -55,7 +55,7 @@ hour 1: the gate and the riskiest sponsor call for real. by 10%: the journey and
 
 ```
 hackathon-playbook/
-  SKILL.md          ← core, always loaded: five laws, the clock, the decisions
+  SKILL.md          ← core, always loaded: eight laws, the clock, the decisions
   README.md         ← this file (for you, not the agent)
   cases.md          ← the evidence: the win, 8 losses, what serial winners do
   results.md        ← one row per event, filled in after results
