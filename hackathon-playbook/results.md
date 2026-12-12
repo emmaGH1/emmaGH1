@@ -4,7 +4,8 @@
 
 | event | window | deadline (WAT) | fit score | status (considering / entered / skipped) |
 |---|---|---|---|---|
-| apart: rogue ai early warning and attribution (sprint) | dec 11 → dec 13, anywhere on earth | mon dec 14 12:59 | ? | considering (verify the dates and prizes at triage) |
+| apart: rogue ai early warning and attribution (sprint) | dec 11 → dec 13, anywhere on earth | mon dec 14 12:59 | 7/9 | triaged dec 12: enter as a stretch (`/data/workspace/apart-rogue-ai/`) |
+| gnome tavern (gno.land, dorahacks) | nov 23 → dec 18 | fri dec 18 02:00 (free mainnet gnot only if screened by wed dec 16 02:00) | 6/9 | triaged dec 12: skip recommended, clock at 78% and clashes with apart (`/data/workspace/gnoland-tavern/`) |
 
 **active entries right now:** count them at every triage. more than one main entry at once is a red flag (law 6).
 

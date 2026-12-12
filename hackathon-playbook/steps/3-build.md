@@ -8,7 +8,8 @@
 - copy into the project: `templates/status.mjs` → `scripts/status.mjs`, `templates/journey.mjs` → `checks/journey.mjs`, `templates/check-live.mjs` → `scripts/check-live.mjs`, `templates/preflight.mjs` → `scripts/preflight.mjs`, `templates/pi/stay-on-course.ts` → `.pi/extensions/`. trust the project in pi.
 - fill the `opens`, `start` and `deadline` rows in `docs/PLAN.md` now: `status` and `preflight` both read them.
 - in the lane: copy `templates/core/` to `src/core/`; the sponsor's sdk goes in an adapter next to it
-- **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess".
+- **install the sponsor's own agent tooling**: their official skills (`.agents/skills/`), mcp server (`.mcp.json`), `llms.txt` or docs. verify every address, endpoint and sdk version live and write it in `AGENTS.md` with the date: "verified · do not guess". **a young language or sdk outside our stack** (gno, move, cairo): the gate includes writing, testing and deploying one tiny contract locally in hour 1, because agents' memory of young apis is out of date (gno's `cross(cur)` and `cur.Previous()` had changed).
+- **re-read the rules page at every checkpoint.** rules change mid-event (gnome tavern added a mainnet requirement 18 days in). a changed rule is a plan change for the human.
 - scaffold and deploy a live url. a page with the name on it is enough.
 - **the gate and the hard part, for real:** the hardest qualifying step from triage, and the riskiest sponsor call live: one auth, one transaction, one api response. check access, speed, output quality and that the activity is credited to this entry (right network, inside the window, under our project or address). with money, set a test budget and make every test return it (jenny: $8 budget, $1 in and out of aave). save the raw output in `evidence/`.
 - **anything the judged feature needs from the human** (an account approval, a provider key, a wallet, a funded address): ask in hour 1, in one message. until it's done it's the top line of `docs/STATE.md`, not a note in the evidence. strip's ai drafting waited days for "an approved connected test account" and never ran for a judge.
@@ -64,7 +65,7 @@ how it stays honest:
 ## proof
 
 - **mainnet when the chain is live there** (law 3). build and test on testnet; move the journey to mainnet before 50%, with a test budget the human approves and every test returning its money where it can. testnet only when the rules require it or mainnet isn't live, and then the brief says so (`preflight` warns on testnet proof otherwise).
-- **no setup for judges:** the judged feature runs with no sign-up and no key of theirs. use a demo path on your own capped key, or a seeded account whose login is in the form.
+- **no setup for judges:** the judged feature runs with no sign-up and no key of theirs. use a demo path on your own capped key, or a seeded account whose login is in the form. on chains with a built-in page renderer (gno.land's gnoweb), reads are free for judges; writes go through a server key whose cap the chain itself enforces.
 - **one direct proof per scored claim:** raw output in `evidence/` and a row in `JUDGES.md`; claims a judge can re-run without an account go in `scripts/check-live.mjs`.
 - count only what the evidence supports. label cached or sample results. keep your own test runs separate from real use.
 

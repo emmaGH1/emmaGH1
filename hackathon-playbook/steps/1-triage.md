@@ -18,12 +18,13 @@ read the official sources: the event page, the rules/terms, faq, judging, prizes
   - repo public or private (some research sprints forbid public until a safety review), team listed, eligibility, region
   - **publishing rules:** whether a public repo, video or post is allowed before judging or review ends (apart rogue ai: private repo, nothing published until the infohazard review)
   - a required developer-experience or feedback report
-- **mainnet:** is the sponsor's chain or product live on mainnet? do the rules require mainnet, allow testnet, or say nothing? what does one real run cost? say nothing = plan for mainnet (law 3). the human approves the small real-money budget.
+  - a ban on mass-generated or templated entries (gnome tavern screens for them)
+- **mainnet:** is the sponsor's chain or product live on mainnet? how do you get the token (a sponsor grant, an exchange, a faucet)? **a sponsor grant with a screening cutoff is a second deadline**, often days before the real one (gnome tavern: free mainnet gnot only for builds screened 2 days early). the cost is usually trivial; access to the funds is the gate. do the rules require mainnet, allow testnet, or say nothing? what does one real run cost? say nothing = plan for mainnet (law 3). the human approves the small real-money budget.
 - **judging:** criteria with weights, tie-breaks, special awards. copy them word for word.
 - **the track prompts are the rubric.** copy every track's prompt, its headline ask and its "lean on" or suggested-tools list. the entry builds the headline mechanic and uses at least two of the named tools, or picks another track. (near games asked for npcs with wallets, player markets and nep-245; worldworks shipped a single-player puzzle with none of them.)
-- **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, which form field it goes in, whether it pays cash or credits, and the payout terms (tax withheld, transfer method, kyc). pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
+- **the prize map:** one row per host, co-host and special award: what it judges, weights, who's eligible, what proof it needs, which form field it goes in, whether it pays cash or credits, and the payout terms (tax withheld, transfer method, kyc). a **retention prize** paid later on real usage gets its own row: what counts as usage (own funded wallets usually don't) and for how long. pick one main prize plus the extras that fit the same build. (stockup's own notes named the wallet bounty; the build used another wallet.)
 - **prize slots:** count every paid place: ranked places, honorable mentions, track prizes, bounties. (binance agent os track a paid 53 places; shipaton named 58 winning apps; a single bounty pays one.)
-- **judges:** sponsor devrel, engineers, vcs, a panel of 15, a community vote?
+- **judges:** sponsor devrel, engineers, vcs, a panel of 15, a community vote? unnamed ("the core team")? map the team's areas instead (the vm, auth, the sdk or mcp, partners) and build for the one closest to the entry.
 - **the judge map:** every named judge, their company, and what that company sells. a partner whose staff judge you is worth more than any other integration (fly.io hacksgiving: 5 of 6 judges from typesafe ai, box, pinecone, ollama and apify). when the brief winks at partners, it means "use them". note the community vote's weight and where the voters are (aholo: 30% community, six popularity awards).
 - **the example ideas:** if the host lists example projects, copy them. many teams will build them (apart epistemics: our idea was on their list).
 
@@ -64,7 +65,7 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 |---|---|
 | more than 2 weeks | the full plan; work daily from week one, so the last week is polish |
 | 3 days to 2 weeks | one journey, no lanes, the voiced film (step 5) |
-| under 3 days | late-start mode: the sponsor's core call in hour 1, one journey, no landing page beyond a header, the film when the event asks for one (or the minimum video if it’s blocked), freeze at 75% no matter what |
+| under 3 days, **or the clock already past 50%** | late-start mode: the sponsor's core call in hour 1, one journey, no landing page beyond a header, the film when the event asks for one (or the minimum video if it’s blocked), freeze at 75% no matter what |
 
 **clashes:**
 
