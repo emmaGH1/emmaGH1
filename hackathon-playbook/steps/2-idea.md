@@ -15,7 +15,9 @@ the ideas that won (roux, eighty, kanmani, leash) were ones a sponsor's judge wa
 - roux: when friends each tap once, they get a fair restaurant near the middle, and flynet gets diners sent to blackbird.
 - rummage: when a player opens a drawer to hide or seek, they get the game, and lux3d gets its articulated furniture used as something you play with.
 
-if you can't fill in both halves, it isn't an idea yet. the line becomes the north star in `docs/PLAN.md`; features neither half needs go on the cut list.
+if you can't fill in both halves, it isn't an idea yet.
+
+**the guarantee line.** most near winners named something the system enforces, in plain words: "payment is released only when the delivery passes", "everyone is paid or nothing moves", "can't default". add one to each finalist: "<what> can't / only when / automatically <what>". the demo's turn (step 5) is that guarantee holding under attack. the line becomes the north star in `docs/PLAN.md`; features neither half needs go on the cut list.
 
 ## 0. what the human has seen (5 minutes)
 

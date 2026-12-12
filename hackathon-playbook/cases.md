@@ -118,13 +118,19 @@ city-money's proof table was good. what it proved was a demo. the judges of a "b
 - **the readme hedged up front.** "verification boundary… no humour or physical-phone acceptance is claimed" sat above the fold. honesty goes where it matters (step 6), not as a disclaimer on the first screen.
 - **what won:** eighty (2nd and best use): a real person's stakes (medicaid work-hours proof), telegram voice notes, and the same actions across web, telegram and claude via mcp. the ai ran.
 
-### worldworks and subsidized-state · near hackathon (didn't place; winners announced dec 4)
+### worldworks and subsidized-state · near hackathon (didn't place; 39 track winners announced dec 4)
 
-the 39 track winners are in an x thread agents can't read, so this is judged against the official track prompts until the winners are compared. the track-prompt lesson rests on the prompt itself; the rest stay hypotheses until then (step 7).
+source: [@ilblackdragon's thread](https://x.com/ilblackdragon/status/2128944680113144094), read from the human's screenshots.
 
-- **worldworks (games): built for a different track than the one entered.** the games prompt asked for "npcs with wallets, player-owned markets, economies that evolve" and named nep-245, social login, intents and agent npcs. worldworks was a single-player routing puzzle with simulated customers and none of those tools; its strongest piece (chain signatures to sepolia) wasn't asked for. the readme's first image said "mock build · simulated test". 17% of the window. → triage: the track prompts are the rubric (evidence: the prompt itself).
-- **subsidized-state (thesis): excellent evidence, narrow question.** fully reproducible (standard-library python, archival-node verify, a curl beside every number). but the investor judges asked for "the long-term case", and it measured one sink (0.32%) with no position or horizon. its own readme named three entries that already compared intents fees with issuance. started on the last day (4% of the window). hypotheses: a thesis needs a position (what to own or avoid, over what horizon, the number that flips it); a readme that names who did it first needs a new angle.
-- **both:** under law 6 both were skips (17% and 4%). under "one main entry at a time" they'd have been one entry in several tracks, which near allowed.
+**games: what won.** bitty beasts (an ai tamagotchi: a cat nft that owns itself and pays for its own thinking) · kinlings (a shared valley where each creature is a real near account) · dragon link (a pocket dragon with a real economy: hatch, link with a friend, beat the boss together). all three put the track prompt's headline on screen: creatures that are accounts with their own money, played with other people. worldworks was a single-player routing puzzle with simulated customers. → triage: the track prompts are the rubric (now with the winners as evidence).
+
+**investment thesis: what won.** three engines, one token (a long-term thesis, 21 charts anyone can rebuild with one command) · hold near (a hold rating to 2029: the intents business is resilient, the holders' claim on it is still small) · near hub (a thesis that tests itself: 19 claims with pass marks and the sql behind every chart). subsidized-state matched #1 and #3 on reproducibility and lost on scope: one measurement (0.32%), no rating, no horizon. → research.md: a thesis takes a position.
+
+**across all 39 winners: a guarantee in the one-liner.** about two thirds state something the system enforces, in plain words: "payment is released only when the delivery passes" (kavren) · "everyone is paid or nothing moves" (nomad) · "an options market that can't default" (warrant) · "a cancelled event means an automatic refund" (tixpact) · "abandoned crews still get paid" (berthright) · "no withdrawal can be signed until the seal is broken" (bearer). → step 2: the guarantee line.
+
+**our lane won, repeatedly.** pursestrings (an on-chain spending policy for ai agents, proven by two agent-run businesses), veto (every agent payment needs a second signer), keel (an ai treasury agent inside the company's rules), kavren and arras (escrow for agent work). "agents that move money safely, with receipts" took places in four tracks. 10kobo (1st, real world: usdc to naira at any nigerian bank) shows a local angle wins when it is the product, not decoration.
+
+**both entries:** 17% and 4% of the window (law 6).
 
 ## the load (added dec 12, from our own commit history)
 
