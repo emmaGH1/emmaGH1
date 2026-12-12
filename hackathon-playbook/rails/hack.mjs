@@ -24,6 +24,15 @@ if (cmd === "gate") {
   if (name === "enter") {
     if (!st.deadline || !st.opens) die("set the official deadline and opening time first (hack.mjs set deadline|opens <ISO UTC> --source <url>). no opening time published? use 00:00 UTC on the opening date and say so.");
     if (!existsSync(join(root, "docs/BRIEF.md"))) die("write docs/BRIEF.md first: rules and form fields verbatim, disqualifiers, prize map, judges, the room.");
+    { // the enter gate needs the human's six answers and the disqualifiers on paper, not just in chat
+      const brief = readFileSync(join(root, "docs/BRIEF.md"), "utf8");
+      const section = (h) => { const m = brief.match(new RegExp(`^##\\s*${h}[^\\n]*\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, "im")); return m ? m[1].replace(/<!--[\s\S]*?-->/g, "").trim() : ""; };
+      // a line counts when it has the answer, not just the template's label: text after the colon, and no <placeholder>
+      const filled = (txt, needColonText = true) => txt.split("\n").filter((l) => /^\s*(?:[-*]|\d+[.)])\s*\S/.test(l) && !/<[^>]+>/.test(l) && (!needColonText || !l.includes(":") || /:\s*\S/.test(l.slice(l.indexOf(":")))));
+      const answers = section("the human's answers");
+      if (filled(answers).length < 6) die("docs/BRIEF.md needs '## the human's answers': all six triage answers from the human, one per line (hours, accounts, open entries, money, team, decided). ask them if you don't have them.");
+      if (!filled(section("disqualifiers"), false).length) die("docs/BRIEF.md needs '## disqualifiers' filled from the rules (submission count, payout limits, repo/video rules, required posts). write 'none found in <rules url>' if there are none.");
+    }
     const src = (st.facts || []).filter((f) => f.field === "deadline").pop()?.source;
     options = options.map((o, i) => (i === 0 ? `${o} · deadline ${st.deadline} (${src})` : o));
   }

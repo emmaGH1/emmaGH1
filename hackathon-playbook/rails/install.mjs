@@ -22,7 +22,15 @@ const HOOK = `node ${join(LINK, "adapters", "hook.mjs")}`;
 const say = (m) => console.log((DRY ? "[dry-run] " : "") + m);
 const act = (m, f) => { say(m); if (!DRY) f(); };
 
-const readJSON = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } };
+// a settings file that exists but doesn't parse stops the install: never overwrite what we can't read
+const readJSON = (f, d) => {
+  if (!existsSync(f)) return d;
+  const t = readFileSync(f, "utf8"); if (!t.trim()) return d;
+  try { return JSON.parse(t); } catch (e) { console.error(`stop: ${f} is not valid JSON (${e.message}). fix it by hand, then run the install again. nothing was changed there.`); process.exit(1); }
+};
+const STAMP = new Date().toISOString().replace(/[:.]/g, "-");
+const backup = (f) => { if (existsSync(f)) { cpSync(f, `${f}.bak-${STAMP}`); say(`backup ${f}.bak-${STAMP}`); } };
+const writeSafe = (f, text) => { mkdirSync(dirname(f), { recursive: true }); backup(f); writeFileSync(f + ".tmp", text); renameSync(f + ".tmp", f); };
 const isOurs = (h) => JSON.stringify(h).includes(".hackgate/adapters/hook.mjs");
 function mergeHooks(hooks, add) {
   hooks = hooks || {};
@@ -44,9 +52,14 @@ const CODEX_HOOKS = {
   PostToolUse: [{ matcher: "Bash|shell|exec_command", hooks: cmd(20) }],
 };
 
+// 0. read every file we will merge into before changing anything: a file we can't parse stops the install here
+const CH = process.env.CODEX_HOME || join(H, ".codex");
+const CLAUDE_SETTINGS = readJSON(join(H, ".claude/settings.json"), {});
+const CODEX_HOOKS_FILE = readJSON(join(CH, "hooks.json"), {});
+
 // 1. a frozen copy of this version, and ~/.hackgate pointing at its rails
 if (!UN) {
-  act(`copy ${BOOK} → ${REL}`, () => { mkdirSync(dirname(REL), { recursive: true }); try { execFileSync("chmod", ["-R", "u+w", REL]); } catch {} rmSync(REL, { recursive: true, force: true }); cpSync(BOOK, REL, { recursive: true, filter: (s) => !/\/(node_modules|\.git)(\/|$)/.test(s) }); });
+  act(`copy ${BOOK} → ${REL}`, () => { mkdirSync(dirname(REL), { recursive: true }); if (existsSync(REL)) execFileSync("chmod", ["-R", "u+w", REL]); rmSync(REL, { recursive: true, force: true }); cpSync(BOOK, REL, { recursive: true, filter: (s) => !/\/(node_modules|\.git)(\/|$)/.test(s) }); });
   act(`make ${REL} read-only (so an agent can't quietly patch the rails)`, () => execFileSync("chmod", ["-R", "a-w", REL]));
   act(`link ${LINK} → ${join(REL, "rails")}`, () => { try { unlinkSync(LINK); } catch {} symlinkSync(join(REL, "rails"), LINK); });
   // 2. every agent loads the same playbook version
@@ -59,26 +72,26 @@ if (!UN) {
 
 // 3. claude code: hooks in ~/.claude/settings.json
 {
-  const f = join(H, ".claude/settings.json"); const s = readJSON(f, {});
+  const f = join(H, ".claude/settings.json"); const s = CLAUDE_SETTINGS;
   s.hooks = mergeHooks(s.hooks, UN ? null : CLAUDE_HOOKS); if (!Object.keys(s.hooks).length) delete s.hooks;
-  act(`${UN ? "remove" : "add"} rails hooks in ${f}`, () => writeFileSync(f, JSON.stringify(s, null, 2) + "\n"));
+  act(`${UN ? "remove" : "add"} rails hooks in ${f}`, () => writeSafe(f, JSON.stringify(s, null, 2) + "\n"));
 }
 
 // 4. codex: hooks in ~/.codex/hooks.json, trusted by hash in config.toml
-const CH = process.env.CODEX_HOME || join(H, ".codex");
 {
-  const f = join(CH, "hooks.json"); const s = readJSON(f, {});
+  const f = join(CH, "hooks.json"); const s = CODEX_HOOKS_FILE;
   s.hooks = mergeHooks(s.hooks, UN ? null : CODEX_HOOKS); if (!Object.keys(s.hooks).length) delete s.hooks;
-  act(`${UN ? "remove" : "add"} rails hooks in ${f}`, () => writeFileSync(f, JSON.stringify(s, null, 2) + "\n"));
+  act(`${UN ? "remove" : "add"} rails hooks in ${f}`, () => writeSafe(f, JSON.stringify(s, null, 2) + "\n"));
   const cfg = join(CH, "config.toml");
   const strip = (t) => t.replace(/\n?# >>> hackathon rails[\s\S]*?# <<< hackathon rails\n?/g, "\n");
-  if (UN) act(`remove rails hook trust from ${cfg}`, () => writeFileSync(cfg, strip(readFileSync(cfg, "utf8"))));
+  const cfgText = () => (existsSync(cfg) ? readFileSync(cfg, "utf8") : "");
+  if (UN) { if (existsSync(cfg)) act(`remove rails hook trust from ${cfg}`, () => writeSafe(cfg, strip(cfgText()))); }
   else if (!DRY) {
-    const hooks = await codexHookList(CH);
+    let hooks = []; try { hooks = await codexHookList(CH); } catch (e) { say(`could not read codex hook hashes (${e.message}); codex will ask once to trust the rails hooks.`); }
     const ours = hooks.filter((h) => h.command === HOOK && h.sourcePath === f);
     const block = `# >>> hackathon rails (written by rails/install.mjs; trusts only the rails hooks)\n` + ours.map((h) => `[hooks.state."${h.key}"]\ntrusted_hash = "${h.currentHash}"\n`).join("\n") + `# <<< hackathon rails\n`;
-    writeFileSync(cfg, strip(readFileSync(cfg, "utf8")).replace(/\s*$/, "\n\n") + block);
-    say(`trusted ${ours.length} rails hooks in ${cfg}`);
+    writeSafe(cfg, strip(cfgText()).replace(/\s*$/, "\n\n") + block);
+    say(`trusted ${ours.length} rails hooks in ${cfg}${ours.length < 4 ? " (expected 4: codex will ask to trust the rest; run the install again)" : ""}. codex trusts hooks by position, so run this install again after any edit to ${f}.`);
   } else say(`trust the rails hooks in ${cfg} (hashes read from codex app-server hooks/list)`);
 }
 

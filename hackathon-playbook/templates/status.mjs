@@ -14,7 +14,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const ROOT = resolve(process.env.STATUS_ROOT ?? process.cwd());
@@ -83,8 +83,22 @@ function git(...a) {
   }
 }
 
+// with the rails installed (.hack/state.json), the plan gate in the rails is the one approval: the human typed "approve" to it.
+function railsState() {
+  const spots = [ROOT];
+  try { spots.push(dirname(execFileSync("git", ["-C", ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).trim())); } catch {}
+  for (const d of spots) { const f = join(d, ".hack/state.json"); if (existsSync(f)) { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return { phase: "?" }; } } }
+  return null;
+}
 function approvalState() {
   const fp = fingerprint();
+  const rails = railsState();
+  if (rails) {
+    const plan = (rails.history || []).filter((h) => /^gate plan/.test(h.why || "")).pop();
+    return ["build", "freeze", "submitted"].includes(rails.phase)
+      ? { ok: true, line: `✓ plan approved at the rails' plan gate${plan ? ` (${plan.at.slice(0, 16)})` : ""}`, fp }
+      : { ok: false, line: `⚠ plan not approved yet (rails phase: ${String(rails.phase).toUpperCase()})`, fp };
+  }
   if (!existsSync(APPROVED)) return { ok: false, line: "⚠ plan + checks never approved", fp };
   const a = JSON.parse(readFileSync(APPROVED, "utf8"));
   const count = existsSync(APPROVALS_LOG) ? readFileSync(APPROVALS_LOG, "utf8").trim().split("\n").length : 1;
@@ -99,6 +113,7 @@ function approvalState() {
 }
 
 if (args[0] === "--approve") {
+  if (railsState()) { console.error("this project runs on the rails: the plan is approved when the human types \"approve\" at the plan gate (node ~/.hackgate/hack.mjs gate plan …). --approve is off."); process.exit(2); }
   const note = args.slice(1).join(" ") || "(no note)";
   const entry = { fingerprint: fingerprint(), at: new Date().toISOString(), commit: git("rev-parse", "HEAD") || null, note };
   mkdirSync(join(ROOT, "docs"), { recursive: true });

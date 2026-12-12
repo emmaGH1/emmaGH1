@@ -27,15 +27,19 @@ const now = () => new Date().toISOString();
 
 // ---------- finding and saving state ----------
 export function findRoot(cwd) {
-  let d = resolve(cwd || process.cwd());
+  const start = resolve(cwd || process.cwd());
+  let top = null, main = null;
+  try { top = git(start, ["rev-parse", "--show-toplevel"]); main = dirname(git(start, ["rev-parse", "--path-format=absolute", "--git-common-dir"])); } catch {}
+  // a T3 worktree uses the main checkout's state, never a stale copy of its own
+  if (main && top && main !== top && existsSync(join(main, ".hack", "state.json"))) return main;
+  // walk up, but never past the git top level or the home folder (an event in a parent folder doesn't govern other projects)
+  const stop = top || homedir();
+  let d = start;
   for (;;) {
     if (existsSync(join(d, ".hack", "state.json"))) return d;
+    if (d === stop || d === homedir()) break;
     const up = dirname(d); if (up === d) break; d = up;
   }
-  try { // T3 worktrees: share the main checkout's state
-    const main = dirname(git(cwd, ["rev-parse", "--path-format=absolute", "--git-common-dir"]));
-    if (existsSync(join(main, ".hack", "state.json"))) return main;
-  } catch {}
   return null;
 }
 
@@ -74,11 +78,12 @@ export function log(root, o) {
 }
 
 export function create(root, url, title) {
+  if ([homedir(), dirname(homedir()), "/"].includes(resolve(root))) throw new Error("not in the home folder: open a project folder for the event");
   try { git(root, ["rev-parse", "--git-dir"]); } catch { try { git(root, ["init", "-q"]); } catch {} }
   const st = { v: 1, rails: VERSION, event: { url, title: title || null }, phase: "triage", created: now(),
     opens: null, deadline: null, buildStart: null, freezeAt: null, gate: null, idea: null, decisions: [], rules: [], waivers: [], allow: null,
     history: [{ at: now(), phase: "triage" }] };
-  try { const gi = join(root, ".gitignore"); const cur = existsSync(gi) ? readFileSync(gi, "utf8") : ""; if (!/^\.hack\/log\.jsonl$/m.test(cur)) appendFileSync(gi, (cur && !cur.endsWith("\n") ? "\n" : "") + ".hack/log.jsonl\n.hack/quarantine/\n"); } catch {}
+  try { const gi = join(root, ".gitignore"); const cur = existsSync(gi) ? readFileSync(gi, "utf8") : ""; if (!/^\.hack\/?$/m.test(cur)) appendFileSync(gi, (cur && !cur.endsWith("\n") ? "\n" : "") + ".hack/\n"); } catch {}
   st.allowedDirty = dirtyViolations(root, root, st);
   save(root, st, "created by the human: " + url);
   return st;
@@ -117,13 +122,13 @@ const ALWAYS = [/^docs\/(?!PLAN\.md$)/, /^\.hack\/proposal/, /^notes\//, /^resea
 const BY_PHASE = {
   triage: [/^spike\//],
   idea: [/^spike\//],
-  plan: [/^spike\//, /^docs\/PLAN\.md$/, /^checks\//, /^scripts\//],
+  plan: [/^spike\//, /^docs\/PLAN\.md$/, /^checks\//, /^scripts\//, /^(package\.json|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|playwright\.config\.\w+)$/],
   build: [/.*/],
-  freeze: [/^README/i, /^film\//, /^video\//, /^media\//, /^evidence\//, /^CLAIMS\.md$/, /^JUDGES\.md$/, /^public\/(og|press|media)/],
+  freeze: [/^README/i, /^film\//, /^video\//, /^media\//, /^evidence\//, /^CLAIMS\.md$/, /^JUDGES\.md$/, /^AGENTS\.md$/, /^LICENSE/i, /^\.env\.example$/, /^public\/(og|press|media)/],
   submitted: [/^docs\/postmortem/],
 };
 const UI_FILE = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx)$/i;
-const FILM = /^(film|video|remotion|hyperframes)\/|\.(mp4|mov|webm|mkv)$/i;
+const FILM = /(^|\/)(film|films|video|videos|remotion|hyperframes|promo|trailer|teaser)\/|\.(mp4|mov|webm|mkv)$/i;
 const NEVER = [/^\.hack\/(state\.json|log\.jsonl)$/];
 const LOCKED_AFTER_PLAN = [/^docs\/PLAN\.md$/, /^checks\//, /^scripts\/(status|preflight|check-live)\.mjs$/];
 
@@ -171,6 +176,7 @@ export function shellTargets(command) {
   return out.filter((p) => !/^\/dev\//.test(p) && !/^&\d$/.test(p) && !p.startsWith("$") && !/^-/.test(p));
 }
 
+const SCAFFOLD = /\b(npx\s+(-y\s+)?create-|npm\s+(create|init)\s|pnpm\s+(create|dlx\s+create-)|yarn\s+create|bun\s+create|cargo\s+(new|init)|django-admin\s+startproject|rails\s+new|flutter\s+create|expo\s+init|degit)\b/i;
 // commands that spend money, move value or publish: they wait for the human's "allow: <what>"
 const FENCE = /\b(cast\s+send|cast\s+publish|forge\s+create\b[^;&|]*--broadcast|forge\s+script\b[^;&|]*--broadcast|solana\s+transfer|spl-token\s+transfer|near\s+(send|tokens|call\b[^;&|]*--deposit)|gnokey\s+maketx\s+send|sui\s+client\s+(transfer|pay)|aptos\s+account\s+transfer|npm\s+publish|cargo\s+publish|gh\s+repo\s+(create|edit)\b[^;&|]*(--public|visibility\s+public)|gh\s+release\s+create|gh\s+gist\s+create\b[^;&|]*--public|twurl|xurl|tweet)\b/i;
 
@@ -198,16 +204,20 @@ export function dirtyViolations(root, base, st) {
   return out.split("\n").filter(Boolean).map((l) => l.slice(3).replace(/^"|"$/g, "").split(" -> ").pop())
     .filter((p) => !/(^|\/)\.hack\//.test(p) && !canWrite(root, st, join(top, p), top, base).ok);
 }
-function shellViolations(root, base, st) {
-  const seen = new Set(st.allowedDirty || []);
-  return dirtyViolations(root, base, st).filter((p) => !seen.has(p));
-}
 
 // ---------- who is speaking ----------
 const AGENT_SENT = /^\s*(\[T3 Code|Context handoff|Act as |Delegated task|Delegate|Subagent|Sub-agent|<task-notification>|<system|\[SYSTEM|\[subagent|You are (the|a) )/i;
 export const isDelegated = () => /delegated-task|subagent/i.test(process.env.T3CODE_THREAD_ID || "");
 export const isHumanText = (t) => !isDelegated() && !AGENT_SENT.test(String(t || ""));
-const START = /(?:^|\s)(?:hack|\$hackathon-playbook|\/hackathon-playbook|\/skill:hackathon-playbook)\s+(https?:\/\/\S+)/i;
+// starts an event: "hack <url>" as the whole message's start, or the skill invoked anywhere with a link anywhere
+// (the human's habit is "<link> /hackathon-playbook" as well as the other order)
+const SKILL = /(^|\s)(\$hackathon-playbook|\/hackathon-playbook|\/skill:hackathon-playbook)(\s|$)/i;
+export function startUrl(text) {
+  const t = String(text || "").trim(), url = (t.match(/https?:\/\/[^\s<>")\]]+/) || [])[0];
+  if (!url) return null;
+  if (/^hack\s+https?:\/\//i.test(t) || SKILL.test(t)) return url;
+  return null;
+}
 
 // ---------- the human's replies ----------
 // returns { handled: bool, note: string for the agent }
@@ -235,15 +245,21 @@ export function humanSays(root, st, text) {
   }
   if (!st.gate) return { handled: false };
   const g = st.gate;
-  if ((m = t.match(/^skip:\s*(.+)$/is))) { st.waivers.push({ at: now(), gate: g.name, why: m[1] }); return pass(root, st, g, { choice: "skipped", text: "waived: " + m[1] }); }
+  if (g.name === "enter") {
+    if (low === "enter") return pass(root, st, g, { choice: "enter", text: g.options[0] });
+    if (low === "skip" || (m = t.match(/^skip:\s*(.+)$/is))) return pass(root, st, g, { choice: "skip", text: "skip: " + (m ? m[1] : g.options[1] || "") });
+    return { handled: false, note: `the enter gate is open and the human's message isn't one of its replies ("enter" or "skip"), so nothing was decided. answer what they said, then show the gate card again.` };
+  }
+  if ((m = t.match(/^waive:\s*(.+)$/is))) { st.waivers.push({ at: now(), gate: g.name, why: m[1] }); return pass(root, st, g, { choice: "waived", text: "waived: " + m[1] }); }
   if (["more", "none", "no"].includes(low)) {
     st.decisions.push({ at: now(), gate: g.name, choice: low, options: g.options }); st.gate = null; save(root, st, `gate ${g.name}: ${low}`);
     return { handled: true, note: `the human answered "${low}" at the ${g.name} gate: none of the options. ask one short question about why if it isn't obvious, then propose new options with the gate command.` };
   }
   const opts = g.options || [];
   let pick = null;
-  if (/^\d$/.test(low) && opts[+low - 1]) pick = { choice: low, text: opts[+low - 1] };
-  else if (["yes", "y", "go", "approve", "approved", "ok"].includes(low) && opts.length <= 1) pick = { choice: "yes", text: opts[0] || "yes" };
+  const WORD = { plan: "approve", film: "approve", submit: "submit" }[g.name];
+  if (g.name === "idea" && /^\d$/.test(low) && opts[+low - 1]) pick = { choice: low, text: opts[+low - 1] };
+  else if (WORD && low === WORD) pick = { choice: WORD, text: opts[0] || WORD };
   if (!pick) return { handled: false, note: `a gate is open (${g.name}) and the human's message isn't one of its replies, so nothing was approved. answer what they said, then show the gate card again.` };
   return pass(root, st, g, pick);
 }
@@ -254,7 +270,7 @@ function pass(root, st, g, pick) {
   if (g.name === "film") { st.filmApproved = pick.text; save(root, st, "film storyboard approved by the human");
     return { handled: true, note: `THE HUMAN APPROVED THE FILM STORYBOARD (${pick.choice}: ${pick.text}). film/ and video/ are open. one render for their review, then fixes only.` }; }
   if (g.name === "idea") st.idea = pick.text;
-  if (g.name === "enter" && /^\s*skip/i.test(pick.text)) { st.phase = "submitted"; st.skipped = true; }
+  if (g.name === "enter" && pick.choice === "skip") { st.phase = "submitted"; st.skipped = true; }
   else st.phase = NEXT[g.name] || st.phase;
   if (st.phase === "build") { st.buildStart ||= now(); st.freezeAt = freezeTime(st, st.buildStart); }
   st.history.push({ at: now(), phase: st.phase, why: `gate ${g.name}: ${pick.choice}` });
@@ -278,7 +294,11 @@ export function card(root, st, tampered, extra = []) {
   if (st.allow && Date.parse(st.allow.until) > Date.now()) L.push(`allowed by the human until ${st.allow.until}: ${st.allow.text}`);
   L.push(`money, transfers and publishing wait for the human's "allow: <what>". work a phase doesn't allow waits for its gate: if the human asks for it, tell them the override, "jump <phase> <why>" (logged). never route around a block.`);
   for (const e of extra) L.push(e);
-  try { L.push("", readFileSync(join(CARDS, st.phase + ".md"), "utf8").trim()); } catch {}
+  const BOX = { triage: 1.5, idea: 3, plan: 1.5 }[st.phase];
+  const since = Date.parse((st.history.filter((h) => h.phase === st.phase).pop() || {}).at || st.created);
+  if (BOX && !st.gate && Date.now() - since > BOX * 3.6e6) L.push(`⏱ ${st.phase} has run ${((Date.now() - since) / 3.6e6).toFixed(1)}h (timebox ${BOX}h). stop exploring: propose the ${GATE_OF[st.phase]} gate now with what you have.`);
+  const BOOK = dirname(HERE);
+  try { L.push("", readFileSync(join(CARDS, st.phase + ".md"), "utf8").trim().replace(/(^|[\s(`])((?:steps|templates)\/)/g, `$1${BOOK}/$2`).replace(/`hack\.mjs /g, "`node " + HACK + " ").replace(/node <rails>\/hack\.mjs/g, "node " + HACK)); } catch {}
   L.push("", `commands (bash): node ${HACK} gate <name> "<option 1>" "<option 2>" … · set deadline|opens|title <value> --source <url> · status · report`);
   L.push(`start every reply with one status line: [${st.phase} · ${c ? c.pct + "% · " + c.left : "no deadline"}${st.gate ? " · gate " + st.gate.name + " open" : ""}]`);
   return L.join("\n");
@@ -288,7 +308,7 @@ function otherOpen(root) {
     return Object.entries(a).filter(([r, e]) => r !== root && e.phase !== "submitted" && existsSync(join(r, ".hack", "state.json")) && (!e.deadline || Date.parse(e.deadline) > Date.now()))
       .map(([, e]) => `${e.title} (${e.phase}${e.deadline ? ", due " + e.deadline.slice(0, 10) : ""})`); } catch { return []; }
 }
-const replyHint = (g) => (g.options && g.options.length > 1 ? g.options.map((_, i) => i + 1).join(" · ") + " · more · skip: <why>" : "yes · no · skip: <why>");
+export const replyHint = (g) => ({ enter: "enter · skip", idea: g.options.map((_, i) => i + 1).join(" · ") + " · more · waive: <why>", plan: "approve · no · waive: <why>", film: "approve · no", submit: "submit · no" }[g.name] || "approve · no");
 
 // ---------- the one entry point every adapter calls ----------
 // ev: { kind: "prompt"|"session"|"pre_write"|"pre_shell"|"post_shell", cwd, text?, paths?, command?, source? }
@@ -298,8 +318,12 @@ export function handle(ev) {
   let root = findRoot(cwd), restored = false;
   if (!root) { const r = findDeleted(cwd); if (r) { mkdirSync(join(r, ".hack"), { recursive: true }); writeFileSync(join(r, ".hack", "state.json"), readFileSync(join(BACKUPS, key(r) + ".json"))); root = r; restored = true; log(r, { ev: "restored_from_backup" }); } }
   if (!root && ev.kind === "prompt" && isHumanText(ev.text)) {
-    const m = String(ev.text || "").match(START);
-    if (m) { root = cwd; const st = create(root, m[1]); return { context: card(root, st, false, [`the human started a new event with ${m[1]}. the rails created .hack/state.json here.`]) }; }
+    const url = startUrl(ev.text);
+    if (url) {
+      let at = cwd; try { at = git(cwd, ["rev-parse", "--show-toplevel"]); } catch {}
+      try { const st = create(at, url); return { context: card(at, st, false, [`the human started a new event with ${url}. the rails created .hack/state.json in ${at}.`]) }; }
+      catch (e) { return { context: `hackathon rails: could not start the event here (${e.message}). ask the human for a project folder (for example ~/hacks/<event>), and tell them to send the start message again from a session opened there.` }; }
+    }
   }
   if (!root) return {};
   let st, tampered;
@@ -328,6 +352,7 @@ export function handle(ev) {
   }
   if (ev.kind === "pre_shell") {
     const cmd = String(ev.command || "");
+    if (SCAFFOLD.test(cmd) && ["triage", "idea", "plan"].includes(st.phase)) { log(root, { ev: "blocked", via: "scaffold", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: scaffolding the app waits for the plan gate (phase is ${st.phase.toUpperCase()}). sponsor tests go in spike/ as scripts.` }; }
     if (FENCE.test(cmd) && !(st.allow && Date.parse(st.allow.until) > Date.now())) { log(root, { ev: "blocked", via: "fence", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: this spends money, moves value or publishes. it waits for the human: ask them to reply "allow: <exactly what>" (valid 30 minutes).` }; }
     for (const p of shellTargets(cmd)) {
       const r = canWrite(root, st, p, cwd, base);
@@ -337,17 +362,26 @@ export function handle(ev) {
       const bad = dirtyViolations(root, base, st);
       if (bad.length) { log(root, { ev: "blocked", via: "git", files: bad.slice(0, 10) }); return { deny: `hackathon rails: in phase ${st.phase.toUpperCase()} this would commit ${bad.slice(0, 5).join(", ")}, which the phase doesn't allow. those files wait for their gate.` }; }
     }
+    try { let head = ""; try { head = git(base, ["rev-parse", "HEAD"]); } catch {} writeFileSync(join(root, ".hack", "shellsnap.json"), JSON.stringify({ dirty: dirtyViolations(root, base, st), head })); } catch {}
     return {};
   }
   if (ev.kind === "post_shell") {
-    const bad = shellViolations(root, base, st);
+    let snap = null; try { snap = JSON.parse(readFileSync(join(root, ".hack", "shellsnap.json"), "utf8")); } catch {}
+    const before = new Set([...(snap ? snap.dirty : []), ...(st.allowedDirty || [])]);
+    const bad = dirtyViolations(root, base, st).filter((p) => !before.has(p));
+    let top = base; try { top = git(base, ["rev-parse", "--show-toplevel"]); } catch {}
+    const say = [];
+    // a write and a commit in one command leaves nothing dirty: compare HEAD with the snapshot instead
+    if (snap && snap.head && st.phase !== "build") {
+      let changed = []; try { changed = git(base, ["diff", "--name-only", snap.head, "HEAD"]).split("\n").filter(Boolean).filter((p) => !/(^|\/)\.hack\//.test(p) && !canWrite(root, st, join(top, p), top, base).ok); } catch {}
+      if (changed.length) { log(root, { ev: "shell_write", via: "commit", files: changed.slice(0, 20), phase: st.phase }); say.push(`⚠ hackathon rails: a commit just added ${changed.slice(0, 6).join(", ")} in phase ${st.phase.toUpperCase()}. tell the human in one line and undo it (git revert) unless they reply "jump build <why>". logged.`); }
+    }
     if (bad.length) {
-      let top = base; try { top = git(base, ["rev-parse", "--show-toplevel"]); } catch {}
       const q = quarantine(root, top, bad);
       log(root, { ev: "shell_write", files: bad.slice(0, 20), phase: st.phase, quarantined: q.dir });
-      return { context: `⚠ hackathon rails: in phase ${st.phase.toUpperCase()} the shell wrote ${q.moved.slice(0, 8).join(", ")}${q.moved.length > 8 ? " …" : ""}. the rails moved it to ${q.dir}/ (nothing is lost). that work waits for its gate. if the human wants it now, tell them the override: "jump build <why>".` };
+      say.push(`⚠ hackathon rails: in phase ${st.phase.toUpperCase()} the shell wrote ${q.moved.slice(0, 8).join(", ")}${q.moved.length > 8 ? " …" : ""}. the rails moved it to ${q.dir}/ (nothing is lost). that work waits for its gate. if the human wants it now, tell them the override: "jump build <why>".`);
     }
-    return {};
+    return say.length ? { context: say.join("\n") } : {};
   }
   return {};
 }

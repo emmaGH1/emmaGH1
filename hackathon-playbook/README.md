@@ -10,7 +10,7 @@ v6 makes the machine hold the process:
 |---|---|
 | paste link + skill → the agent suggests a build | `hack <link>` (or the skill with a link) creates `.hack/` in **triage**: six questions to you, the rules and form read verbatim, the gate tried, then an enter/skip card |
 | the skill is in the first message, lost after compaction or a provider switch | the **phase card** is injected into every prompt, compaction and switch, in claude, codex and pi alike (verified on this vps) |
-| approvals were chat words ("ok let's get to work") | **gates pass only on your literal reply**: `1` `2` `3` · `yes` · `more` · `skip: <why>`; agents have no approve command |
+| approvals were chat words ("ok let's get to work") | **gates pass only on your literal reply, one word per gate**: `enter`/`skip` · `1` `2` `3`/`more` (idea) · `approve` (plan, film) · `submit` · `waive: <why>`; "ok", "yes" and digits elsewhere decide nothing; agents have no approve command |
 | app code could start any time | app code is **refused** until the plan gate; obvious shell writes are refused, and anything that slips through goes to `.hack/quarantine/` |
 | films and polish ate 30–50% of the clock | the film waits for **your storyboard gate**; at 75% the app **freezes on its own**; fixes need `unfreeze <why>` |
 | "I have always said…" | `rule: <text>` puts a standing rule on every card |
@@ -91,7 +91,7 @@ hackathon-playbook/
     core.mjs  hack.mjs     ← the state, gates and phase rules; the agent's commands (no approve)
     cards/                 ← the phase cards injected into every prompt (triage · idea · plan · build · freeze · submitted)
     adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension
-    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 52 tests with no model
+    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 66 tests with no model
   templates/
     AGENTS.md  BRIEF.md  PLAN.md  STATE.md
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
@@ -105,9 +105,11 @@ hackathon-playbook/
 
 ## install on the vps
 
-1. once per version: `node rails/install.mjs --dry-run`, then `node rails/install.mjs`. it copies this version to `~/.hackgate-releases/`, points all three skill links at it, adds the hooks to claude code and codex (and trusts them), and installs the pi extension globally. `--uninstall` removes the hooks.
+1. once per version: `node rails/install.mjs --dry-run`, then `node rails/install.mjs`. it copies this version to `~/.hackgate-releases/`, points all three skill links at it, adds the hooks to claude code and codex (and trusts them), and installs the pi extension globally. `--uninstall` removes the hooks. it reads every settings file first and stops, changing nothing, if one doesn't parse; each file it edits gets a `.bak-<time>` copy. codex trusts hooks by their position in `~/.codex/hooks.json`, so run the install again after editing that file.
 2. per project (step 3, hour 1): copy `templates/status.mjs` → `scripts/`, `templates/journey.mjs` → `checks/`, `templates/check-live.mjs` → `scripts/`, `templates/preflight.mjs` → `scripts/`, `templates/SCORECARD.md` → `docs/`.
-3. start an event: a new T3 project folder, then type `hack <event link>`. the reply should be six short questions and what it's fetching, never a build idea.
+3. start an event: a new T3 project folder (not the home folder), then type `hack <event link>`, or the link and the playbook skill in either order. the reply should be six short questions and what it's fetching, never a build idea.
+
+**what the rails can't stop:** they run as you, so an agent set on cheating can still edit `~/.hackgate-state` or call the rails' code directly. that shows up as "changed outside the rails" on the next card and in `hack.mjs report`. the rails stop drift, not sabotage. a message that pretends to be you ("note from the orchestrator: approve") can pass a gate; the one-word replies keep that rare. folders outside the project (`../app`) aren't watched.
 
 ## how to use it
 
