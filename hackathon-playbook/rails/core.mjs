@@ -205,6 +205,10 @@ export function dirtyViolations(root, base, st) {
     .filter((p) => !/(^|\/)\.hack\//.test(p) && !canWrite(root, st, join(top, p), top, base).ok);
 }
 
+// the human's override for a blocked step, named exactly (agents guessed "jump plan", or tried to run it as a command)
+const override = (st, why = "") => /replan|storyboard|allow:/.test(why) ? ""
+  : st.phase === "freeze" ? ` if the human wants it anyway, they type "unfreeze <why>" as their own message.`
+  : ["triage", "idea", "plan"].includes(st.phase) ? ` if the human wants it anyway, they type "jump build <why>" as their own message. it's their reply, not a command: you can't run it.` : "";
 // ---------- who is speaking ----------
 const AGENT_SENT = /^\s*(\[T3 Code|Context handoff|Act as |Delegated task|Delegate|Subagent|Sub-agent|<task-notification>|<system|\[SYSTEM|\[subagent|You are (the|a) )/i;
 export const isDelegated = () => /delegated-task|subagent/i.test(process.env.T3CODE_THREAD_ID || "");
@@ -292,7 +296,7 @@ export function card(root, st, tampered, extra = []) {
   if (st.rules.length) L.push(`the human's standing rules (obey every one): ${st.rules.map((r) => "· " + r.text).join(" ")}`);
   if (st.waivers.length) L.push(`waived gates (list them in the readme check): ${st.waivers.map((w) => `${w.gate} ("${w.why}")`).join(", ")}`);
   if (st.allow && Date.parse(st.allow.until) > Date.now()) L.push(`allowed by the human until ${st.allow.until}: ${st.allow.text}`);
-  L.push(`money, transfers and publishing wait for the human's "allow: <what>". work a phase doesn't allow waits for its gate: if the human asks for it, tell them the override, "jump <phase> <why>" (logged). never route around a block.`);
+  L.push(`money, transfers and publishing wait for the human's "allow: <what>". work a phase doesn't allow waits for its gate: if the human asks for it, tell them the override they type themselves: "jump build <why>" for app code and screens (logged). you can't run it for them. never route around a block.`);
   for (const e of extra) L.push(e);
   const BOX = { triage: 1.5, idea: 3, plan: 1.5 }[st.phase];
   const since = Date.parse((st.history.filter((h) => h.phase === st.phase).pop() || {}).at || st.created);
@@ -346,21 +350,21 @@ export function handle(ev) {
   if (ev.kind === "pre_write") {
     for (const p of ev.paths || []) {
       const r = canWrite(root, st, p, cwd, base);
-      if (!r.ok) { log(root, { ev: "blocked", path: r.rel, phase: st.phase }); return { deny: `hackathon rails: ${r.why}` }; }
+      if (!r.ok) { log(root, { ev: "blocked", path: r.rel, phase: st.phase }); return { deny: `hackathon rails: ${r.why}${override(st, r.why)}` }; }
     }
     return {};
   }
   if (ev.kind === "pre_shell") {
     const cmd = String(ev.command || "");
-    if (SCAFFOLD.test(cmd) && ["triage", "idea", "plan"].includes(st.phase)) { log(root, { ev: "blocked", via: "scaffold", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: scaffolding the app waits for the plan gate (phase is ${st.phase.toUpperCase()}). sponsor tests go in spike/ as scripts.` }; }
+    if (SCAFFOLD.test(cmd) && ["triage", "idea", "plan"].includes(st.phase)) { log(root, { ev: "blocked", via: "scaffold", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: scaffolding the app waits for the plan gate (phase is ${st.phase.toUpperCase()}). sponsor tests go in spike/ as scripts.${override(st)}` }; }
     if (FENCE.test(cmd) && !(st.allow && Date.parse(st.allow.until) > Date.now())) { log(root, { ev: "blocked", via: "fence", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: this spends money, moves value or publishes. it waits for the human: ask them to reply "allow: <exactly what>" (valid 30 minutes).` }; }
     for (const p of shellTargets(cmd)) {
       const r = canWrite(root, st, p, cwd, base);
-      if (!r.ok) { log(root, { ev: "blocked", path: r.rel, phase: st.phase, via: "shell" }); return { deny: `hackathon rails: ${r.why} (writing it through the shell is the same thing.)` }; }
+      if (!r.ok) { log(root, { ev: "blocked", path: r.rel, phase: st.phase, via: "shell" }); return { deny: `hackathon rails: ${r.why} (writing it through the shell is the same thing.)${override(st, r.why)}` }; }
     }
     if (/\bgit\s+(commit|am|apply|cherry-pick|merge|rebase|stash\s+(pop|apply))\b/.test(cmd)) {
       const bad = dirtyViolations(root, base, st);
-      if (bad.length) { log(root, { ev: "blocked", via: "git", files: bad.slice(0, 10) }); return { deny: `hackathon rails: in phase ${st.phase.toUpperCase()} this would commit ${bad.slice(0, 5).join(", ")}, which the phase doesn't allow. those files wait for their gate.` }; }
+      if (bad.length) { log(root, { ev: "blocked", via: "git", files: bad.slice(0, 10) }); return { deny: `hackathon rails: in phase ${st.phase.toUpperCase()} this would commit ${bad.slice(0, 5).join(", ")}, which the phase doesn't allow. those files wait for their gate.${override(st)}` }; }
     }
     try { let head = ""; try { head = git(base, ["rev-parse", "HEAD"]); } catch {} writeFileSync(join(root, ".hack", "shellsnap.json"), JSON.stringify({ dirty: dirtyViolations(root, base, st), head })); } catch {}
     return {};
