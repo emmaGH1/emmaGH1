@@ -4,6 +4,7 @@
 - checks/journey.mjs: one check per row, run against the **deployed** url (never localhost). copy templates/status.mjs and templates/preflight.mjs into scripts/.
 - docs/SCORECARD.md: predicted score per criterion against the closest past winner; the "missing" column is the build list.
 - the plan names: where it's hosted, which accounts are used (from the human's triage answers), mainnet or testnet (law 3), what the film needs and who approves it.
+- short event (4 days or less): the idea pick was the approval; the gate command below passes at once. longer events:
 - then `hack.mjs gate plan "approve: <north star> · J1–J<n> · deploy <where>"` and stop until the human types `approve`.
 after approval, docs/PLAN.md and checks/ are locked. changing them needs the human's "replan <why>".
 depth: steps/3-build.md (hour 1), templates/PLAN.md, templates/SCORECARD.md.

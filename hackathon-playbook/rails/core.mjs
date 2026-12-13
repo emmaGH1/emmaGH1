@@ -261,7 +261,7 @@ export function humanSays(root, st, text) {
   if ((m = t.match(/^allow:\s*(.+)$/is))) { st.allow = { text: m[1].trim(), until: new Date(Date.now() + 30 * 6e4).toISOString() }; save(root, st, "allow"); return { handled: true, note: `the human allowed, for 30 minutes: "${m[1].trim()}". do exactly that, nothing broader, and report the result (tx hash, url).` }; }
   if ((m = t.match(/^replan\s+(.+)$/is))) {
     const back = ["build", "freeze"].includes(st.phase) ? "plan" : st.phase;
-    st.phase = back; st.gate = null; st.history.push({ at: now(), phase: back, why: "replan: " + m[1] }); save(root, st, "replan");
+    st.phase = back; st.gate = null; st.autoPlan = false; st.history.push({ at: now(), phase: back, why: "replan: " + m[1] }); save(root, st, "replan");
     return { handled: true, note: `the human reopened the plan ("${m[1].trim()}"). say what this costs on the clock in one line, draft the change in docs/PLAN.md and checks/, then propose the plan gate again.` };
   }
   if ((m = t.match(/^unfreeze\s+(.+)$/is)) && st.phase === "freeze") {
@@ -301,17 +301,21 @@ export function humanSays(root, st, text) {
   return pass(root, st, g, pick);
 }
 
+// a short event (4 days or less, opening to deadline): the human's idea pick also approves the plan
+export const isShort = (st) => !!st.deadline && Date.parse(st.deadline) - Date.parse(st.opens || st.created) <= 4 * 864e5;
+export function passGate(root, st, g, pick) { return pass(root, st, g, pick); }
 function pass(root, st, g, pick) {
   st.decisions.push({ at: now(), gate: g.name, choice: pick.choice, text: pick.text });
   st.gate = null;
   if (g.name === "film") { st.filmApproved = pick.text; save(root, st, "film storyboard approved by the human");
     return { handled: true, note: `THE HUMAN APPROVED THE FILM STORYBOARD (${pick.choice}: ${pick.text}). film/ and video/ are open. one render for their review, then fixes only.` }; }
-  if (g.name === "idea") st.idea = pick.text;
+  if (g.name === "idea") { st.idea = pick.text; st.autoPlan = isShort(st); }
   if (g.name === "enter" && pick.choice === "skip") { st.phase = "submitted"; st.skipped = true; }
   else st.phase = NEXT[g.name] || st.phase;
   if (st.phase === "build") { st.buildStart ||= now(); st.freezeAt = freezeTime(st, st.buildStart); st.locked = lockList(root); }
   st.history.push({ at: now(), phase: st.phase, why: `gate ${g.name}: ${pick.choice}` });
   save(root, st, `gate ${g.name} passed by the human: ${pick.choice}`);
+  if (g.name === "idea" && st.autoPlan) return { handled: true, note: `THE HUMAN PICKED THE IDEA ("${pick.choice}": ${pick.text}). this is a short event, so the pick also approves the plan: write docs/PLAN.md and checks/journey.mjs now (the plan card), prove the checks fail on a blank url, then run the plan gate command. it passes at once, locks them and starts the build. show the human the journey table in one message as you start.` };
   return { handled: true, note: `THE HUMAN PASSED THE ${g.name.toUpperCase()} GATE with "${pick.choice}"${pick.text ? `: ${pick.text}` : ""}. recorded by the rails. phase is now ${st.phase.toUpperCase()}; follow the new card.` };
 }
 
@@ -334,6 +338,7 @@ export function card(root, st, tampered, extra = []) {
   const BOX = { triage: 1.5, idea: 3, plan: 1.5 }[st.phase];
   const since = Date.parse((st.history.filter((h) => h.phase === st.phase).pop() || {}).at || st.created);
   if (BOX && !st.gate && Date.now() - since > BOX * 3.6e6) L.push(`⏱ ${st.phase} has run ${((Date.now() - since) / 3.6e6).toFixed(1)}h (timebox ${BOX}h). stop exploring: propose the ${GATE_OF[st.phase]} gate now with what you have.`);
+  if (st.phase === "plan" && st.autoPlan) L.push("SHORT EVENT: the human's idea pick already approved this plan. write docs/PLAN.md and checks/journey.mjs, prove the checks fail on a blank url, then run the plan gate command: it passes at once and the build starts. don't wait for 'approve'.");
   const BOOK = dirname(HERE);
   try { L.push("", readFileSync(join(CARDS, st.phase + ".md"), "utf8").trim().replace(/(^|[\s(`])((?:steps|templates)\/)/g, `$1${BOOK}/$2`).replace(/`hack\.mjs /g, "`node " + HACK + " ").replace(/node <rails>\/hack\.mjs/g, "node " + HACK)); } catch {}
   L.push("", `commands (bash): node ${HACK} gate <name> "<option 1>" "<option 2>" … · set deadline|opens|title <value> --source <url> · status · report`);

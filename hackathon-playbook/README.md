@@ -15,6 +15,8 @@
 
 the human judges posts, not tables. `my idea: <text>` makes the human's own idea the pick at once; the plan step then reviews it against the marks.
 
+**one approval fewer on short events.** on an event of 4 days or less, picking `1`, `2` or `3` also approves that idea's plan: the agent writes the journey and checks, the rails lock them, and the build starts without another `approve`. `replan <why>` still reopens it.
+
 **parallel entries.** up to 3 at once, each in its own folder and thread, each with an hour budget set at triage. every card lists the other entries and any gate waiting on the human; `hack.mjs board` shows them all, soonest deadline first.
 
 ## what changed in v6 (dec 12): the playbook is on rails

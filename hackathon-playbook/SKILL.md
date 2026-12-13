@@ -53,7 +53,7 @@ every reply starts with the rails' status line (`[build · 48% · 2d 3h left]`),
 
 ## the human decides (the gates)
 
-**enter** (end of step 1) · **which idea** (end of step 2) · **the plan** (`approve`, end of step 2) · **the film storyboard** (`approve`) · **submit** (end of step 6). the rails hold each one until the human's word arrives.
+**enter** (end of step 1) · **which idea** (end of step 2) · **the plan** (`approve`, end of step 2; on an event of 4 days or less, opening to deadline, the idea pick approves the plan too) · **the film storyboard** (`approve`) · **submit** (end of step 6). the rails hold each one until the human's word arrives.
 - **plan changes:** after the plan gate, `docs/PLAN.md` and `checks/` are locked by the rails. a change needs the human's `replan <why>`; the agent says what it costs on the clock first. a new feature or "10x" mid-build is a replan.
 - never spend money, submit, publish, post or contact organizers without the human's explicit yes.
 - **slow replies:** the human works from a phone and may not see a question for hours. on a blocking choice that is reversible (an idea detail, a design call, a scope cut), wait 20 minutes, then take the recommended option, log it in `docs/STATE.md` → decisions, and keep going. the gates above, money, publishing and anything irreversible always wait.

@@ -174,9 +174,13 @@ ok(/edits blocked: \d+/.test(hack("report")), "report counts what the rails did"
   ok(/reply: enter · skip/.test(out) && !/^1 /m.test(out), "the enter gate card says 'enter · skip' and doesn't number the options");
   s5(wrap("enter")); ok(ph5() === "idea", "a T3-wrapped 'enter' passes the enter gate");
   writeFileSync(join(P5, "docs/IDEAS.md"), IDEAS()); out = h5("gate", "idea", "A: one", "B: two"); ok(/reply: 1 · 2 · more · waive: <why>/.test(out), "the idea gate card shows the words the rails accept");
+  ok(/short event: your pick also approves its plan/.test(out), "a 4-day event's idea card says the pick approves the plan");
   s5("1"); s5("note: the faucet is slow"); ok(/faucet is slow/.test(readFileSync(join(P5, "problems.md"), "utf8")), "note: goes to problems.md");
   ok(!w5(".gitignore").deny && !w5("evidence/run.json").deny, "plan: .gitignore and evidence/ writable");
   writeFileSync(join(P5, "docs/PLAN.md"), "x"); mkdirSync(join(P5, "checks")); writeFileSync(join(P5, "checks/journey.mjs"), "x");
+  ok(/SHORT EVENT/.test(s5("hi").context), "short event: the plan card says the idea pick already approved the plan");
+  out = h5("gate", "plan", "approve: J1-J3"); ok(/approved with the human's idea pick/.test(out) && ph5() === "build", "short event (4 days): the plan gate passes on the idea pick and the build starts");
+  s5("replan the journey misses the payoff"); ok(ph5() === "plan" && !load(P5).st.autoPlan, "replan needs the human's approve again, even on a short event");
   out = h5("gate", "plan", "approve: J1-J3"); ok(/reply: approve · no · waive: <why>/.test(out), "the plan gate card says 'approve', not 'yes'");
   s5("approve"); ok(ph5() === "build", "plan approved with the printed word");
   ok(w5("checks/journey.mjs").deny && !w5("scripts/check-live.mjs").deny && !w5("scripts/preflight.mjs").deny, "build: approved checks locked; check-live.mjs and a new preflight.mjs can be written");

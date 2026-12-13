@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // rails/hack.mjs: what the agent may do to the rails. it can propose a gate, set facts before the plan
 // is approved, and read status or the report. there is no approve command: only the human's reply does that.
-import { findRoot, load, save, card, clock, VERSION, GATE_OF, replyHint, boardLines } from "./core.mjs";
+import { findRoot, load, save, card, clock, VERSION, GATE_OF, replyHint, boardLines, passGate, isShort } from "./core.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -52,7 +52,12 @@ if (cmd === "gate") {
     if (posts < options.length) miss.push(`## launch posts has ${posts} written posts (need one per option: a ### poster line, then the first-person post, 150+ characters)`);
     if (miss.length) die("the idea gate needs the work in docs/IDEAS.md first:\n- " + miss.join("\n- ") + "\nsteps/2-idea.md §0–4. the human can still reply 'waive: <why>' to skip it.");
   }
-  if (name === "plan") { for (const f of ["docs/PLAN.md", "checks/journey.mjs"]) if (!existsSync(join(root, f))) die(`${f} is missing. the plan gate approves a written journey and its checks.`); }
+  if (name === "plan") { for (const f of ["docs/PLAN.md", "checks/journey.mjs"]) if (!existsSync(join(root, f))) die(`${f} is missing. the plan gate approves a written journey and its checks.`);
+    if (st.autoPlan) { // short event: the human's idea pick was the approval
+      const g = { name: "plan", options, proposed: new Date().toISOString() };
+      passGate(root, st, g, { choice: "approved with the idea pick (short event)", text: options[0] });
+      console.log(`plan approved with the human's idea pick (an event of 4 days or less). docs/PLAN.md and checks/ are locked; phase is BUILD. tell the human in one message: the journey table, the deploy target, and that "replan <why>" reopens it.`);
+      process.exit(0); } }
   if (name === "submit") {
     const pf = join(root, "scripts/preflight.mjs");
     if (!existsSync(pf)) die("copy templates/preflight.mjs to scripts/ and make it pass first.");
@@ -66,8 +71,9 @@ if (cmd === "gate") {
   st.gate = { name, options, proposed: new Date().toISOString() };
   save(root, st, `gate ${name} proposed by the agent`);
   // only idea options are numbered: digits pick an idea and nothing else
+  const note = name === "idea" && isShort(st) ? "\n(short event: your pick also approves its plan, and the build starts.)" : "";
   const opts = name === "idea" ? options.map((o, i) => `${i + 1}  ${o}`).join("\n") : options.map((o) => `· ${o}`).join("\n");
-  console.log(`gate ${name} is open. end your reply with this card, exactly, and stop until the human answers:\n\nGATE ${name} · ${clock(st)?.pct ?? "?"}%\n${opts}\nreply: ${replyHint(st.gate)}`);
+  console.log(`gate ${name} is open. end your reply with this card, exactly, and stop until the human answers:\n\nGATE ${name} · ${clock(st)?.pct ?? "?"}%\n${opts}${note}\nreply: ${replyHint(st.gate)}`);
   process.exit(0);
 }
 

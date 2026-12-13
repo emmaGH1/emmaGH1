@@ -143,7 +143,7 @@ send the human, phone-sized: per finalist the **poster line**, the launch post, 
 1. `docs/PLAN.md` from `templates/PLAN.md`: the north star (the singularity line, the cut list), the journey table (J1…J5 with "done means: what a judge sees" and the sponsor step marked), the clock with start and deadline.
 2. `checks/journey.mjs` from `templates/journey.mjs`: one check per step, run at phone width against the live url. the sponsor step ties the sponsor's real response to a fresh input. add a fail-closed row (`J3!`): with the sponsor blocked, the app must not show success.
 3. **prove the checks bite:** run `node scripts/status.mjs` against a url with no app yet (a blank page or the spike's url: the app isn't built before the plan gate). every step must fail. a check that passes now is worthless; rewrite it.
-4. propose the plan gate (`hack.mjs gate plan "approve: …"`) with the journey table and the status board. the human's `approve` passes it (with the rails, `status.mjs --approve` is off: the gate is the approval); commit.
+4. **an event of 4 days or less** (opening to deadline): the human's idea pick approved the plan, so `hack.mjs gate plan` passes at once, locks the plan and checks, and starts the build. send the human the journey table as you start; `replan <why>` reopens it and then needs their `approve`. longer events: propose the plan gate (`hack.mjs gate plan "approve: …"`) with the journey table and the status board. the human's `approve` passes it (with the rails, `status.mjs --approve` is off: the gate is the approval); commit.
 
 ## one entry, many tracks (jenny's pattern)
 
