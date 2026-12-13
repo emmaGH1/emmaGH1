@@ -6,7 +6,7 @@
 //   node scripts/status.mjs --approve "why" record the current plan + checks as approved (the human's call only)
 //
 // it reads:
-//   docs/PLAN.md         the journey table (| J1 | step | done means | sponsor |) and the clock (start, deadline)
+//   docs/PLAN.md         the journey table (| J1 | step | done means | sponsor |) and the clock (opens, start, deadline)
 //   checks/journey.mjs   one check per journey id (templates/journey.mjs). a step with no check is a failure, never a pass.
 //   docs/approved.json   the fingerprint of PLAN.md + checks/ when the human approved them
 // it writes evidence/status/latest.json and a dated copy, so every board can be traced to a run.
@@ -14,7 +14,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const ROOT = resolve(process.env.STATUS_ROOT ?? process.cwd());
@@ -31,7 +31,7 @@ const asJson = args.includes("--json");
 // ---------- reading the plan ----------
 
 function readPlan() {
-  if (!existsSync(PLAN)) return { steps: [], start: null, deadline: null };
+  if (!existsSync(PLAN)) return { steps: [], opens: null, start: null, deadline: null };
   const md = readFileSync(PLAN, "utf8");
   const steps = [];
   for (const line of md.split("\n")) {
@@ -50,7 +50,7 @@ function readPlan() {
     const d = new Date(m[1]);
     return Number.isNaN(d.getTime()) ? null : d;
   };
-  return { steps, start: when("start"), deadline: when("deadline") };
+  return { steps, opens: when("opens"), start: when("start"), deadline: when("deadline") };
 }
 
 // ---------- fingerprint (tamper-evident, not tamper-proof) ----------
@@ -83,8 +83,23 @@ function git(...a) {
   }
 }
 
+// with the rails installed (.hack/state.json), the plan gate in the rails is the one approval: the human typed "approve" to it.
+function railsState() {
+  const spots = [ROOT];
+  try { spots.push(dirname(execFileSync("git", ["-C", ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).trim())); } catch {}
+  for (const d of spots) { const f = join(d, ".hack/state.json"); if (existsSync(f)) { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return { phase: "?" }; } } }
+  return null;
+}
 function approvalState() {
   const fp = fingerprint();
+  const rails = railsState();
+  if (rails) {
+    const plan = (rails.history || []).filter((h) => /^gate plan/.test(h.why || "")).pop();
+    if (["build", "freeze", "submitted"].includes(rails.phase) && !plan) return { ok: true, line: "⚠ no plan was approved: the human jumped to build (a logged waiver)", fp };
+    return ["build", "freeze", "submitted"].includes(rails.phase)
+      ? { ok: true, line: `✓ plan approved at the rails' plan gate (${plan.at.slice(0, 16)})`, fp }
+      : { ok: false, line: `⚠ plan not approved yet (rails phase: ${String(rails.phase).toUpperCase()})`, fp };
+  }
   if (!existsSync(APPROVED)) return { ok: false, line: "⚠ plan + checks never approved", fp };
   const a = JSON.parse(readFileSync(APPROVED, "utf8"));
   const count = existsSync(APPROVALS_LOG) ? readFileSync(APPROVALS_LOG, "utf8").trim().split("\n").length : 1;
@@ -99,6 +114,7 @@ function approvalState() {
 }
 
 if (args[0] === "--approve") {
+  if (railsState()) { console.error("this project runs on the rails: the plan is approved when the human types \"approve\" at the plan gate (node ~/.hackgate/hack.mjs gate plan …). --approve is off."); process.exit(2); }
   const note = args.slice(1).join(" ") || "(no note)";
   const entry = { fingerprint: fingerprint(), at: new Date().toISOString(), commit: git("rev-parse", "HEAD") || null, note };
   mkdirSync(join(ROOT, "docs"), { recursive: true });
@@ -138,6 +154,10 @@ async function run() {
     },
   };
 
+  // a journey that only passes on this machine isn't done: judges open the public url
+  if (/^(https?:\/\/)?(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/i.test(ctx.url))
+    problems.push(`the url is local (${ctx.url}): the journey only counts on the public url judges will open`);
+
   const results = [];
   let blocked = null;
   for (const s of plan.steps) {
@@ -174,8 +194,13 @@ async function run() {
   // ---------- the clock ----------
   const now = new Date();
   let clock = { line: "Clock unknown (add start and deadline rows to the clock table in docs/PLAN.md)", pct: null, red: [] };
-  if (plan.start && plan.deadline && plan.deadline > plan.start) {
-    const pct = Math.max(0, Math.round(((now - plan.start) / (plan.deadline - plan.start)) * 100));
+  // v5: the clock runs from the event's opening (law 6); falls back to the build start if `opens` is missing
+  const clockStart = plan.opens ?? plan.start;
+  if (clockStart && plan.deadline && plan.deadline > clockStart) {
+    const pct = Math.max(0, Math.round(((now - clockStart) / (plan.deadline - clockStart)) * 100));
+    const lateStart = plan.opens && plan.start
+      ? Math.round(((plan.start - plan.opens) / (plan.deadline - plan.opens)) * 100)
+      : null;
     const sponsorSteps = results.filter((r) => r.sponsor);
     const sponsorGreen = sponsorSteps.length > 0 && sponsorSteps.every((r) => r.state === "pass");
     const allGreen = results.length > 0 && results.every((r) => r.state === "pass");
@@ -185,7 +210,11 @@ async function run() {
     const marks = [];
     if (pct < 25) marks.push(sponsorGreen ? "25% sponsor milestone already green" : "25% mark: sponsor step must pass");
     else if (pct < 50) marks.push(allGreen ? "50% mark already green" : "50% mark: whole journey must pass");
-    clock = { line: `Clock ${pct}% elapsed · ${red.length ? red.join(" · ") : marks[0] ?? (allGreen ? "journey green" : "")}`, pct, red };
+    // law 6: a late start is a warning, not a verdict. under 25% of the window left at build start, say so
+    const leftAtStart = lateStart === null ? null : 100 - lateStart;
+    if (leftAtStart !== null && leftAtStart < 25) marks.unshift(`late start: ${leftAtStart}% of the window was left at build start (law 6: the fit must be sharper)`);
+    const basis = plan.opens ? "event clock" : "build clock (add an opens row)";
+    clock = { line: `Clock ${pct}% elapsed (${basis}) · ${red.length ? red.join(" · ") : marks[0] ?? (allGreen ? "journey green" : "")}`, pct, red };
   }
 
   const approval = approvalState();

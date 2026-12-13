@@ -1,5 +1,13 @@
 # brief: <event name>
 
+## the human's answers (the enter gate needs all six, in their words)
+1. hours, and when:
+2. accounts, wallets, keys, tools:
+3. entries open right now, and this one's hours beside them:
+4. money:
+5. team or solo:
+6. already decided:
+
 ## facts
 
 - event page: <url> · rules: <url>
@@ -7,6 +15,15 @@
 - time left at triage: <days/hours> of <window length> · plan size: full / one journey / late start
 - judges: <who>
 - paid prize slots: <count, and how they break down>
+
+## the odds (which slot you enter is the biggest lever measured)
+
+| slot | cash $ (not credits) | paid places | expected entries (source or guess) | odds |
+|---|---|---|---|---|
+| <main track> | | | | <places ÷ entries> |
+| <side / bonus / sponsor slot> | | | | |
+
+aim for a slot at 10% or better. a crowded main track (under 4%) needs a thin side slot beside it, or it's a skip.
 
 ## disqualifiers (each needs evidence before submitting)
 
@@ -34,4 +51,4 @@ special awards / bounties we qualify for:
 
 ## triage score
 
-fit <n>/6 · biggest risk: · clashes: · human's decision: enter / skip
+fit <n>/9 · biggest risk: · clashes: · human's decision: enter / skip

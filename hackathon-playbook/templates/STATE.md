@@ -2,6 +2,10 @@
 
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
+run: stop
+
+> `run: working` is read only by the optional keep-going hook (not installed by default). phase, gates and the human's rules live in `.hack/state.json` (the rails), not here.
+
 ## next action
 
 - <the first journey step that isn't passing, and the next concrete move on it>
@@ -9,6 +13,19 @@
 ## later (parked: moves no journey step yet)
 
 -
+
+## strategy log (mrnetwork's habit)
+
+- <date> · organizer said (discord, x, faq): "<quote>" · what it changes
+- <date> · rival scan: <entry> · <what it does> · our wedge
+
+## decisions taken without a reply (the 20-minute rule)
+
+- <time> · <the choice> · took: <the recommended option> · why · how to undo
+
+## handoff (for the next agent, if this session ends mid-task)
+
+- working on: <task and journey step> · last commit: <sha> · half-done: <what, where> · don't redo: <what's verified>
 
 ## proposed plan changes (waiting for the human's yes)
 
