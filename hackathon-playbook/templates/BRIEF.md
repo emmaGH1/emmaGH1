@@ -3,7 +3,7 @@
 ## the human's answers (the enter gate needs all six, in their words)
 1. hours, and when:
 2. accounts, wallets, keys, tools:
-3. entries open right now:
+3. entries open right now, and this one's hours beside them:
 4. money:
 5. team or solo:
 6. already decided:

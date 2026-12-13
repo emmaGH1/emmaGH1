@@ -2,7 +2,7 @@
 
 > output: `docs/BRIEF.md` (from `templates/BRIEF.md`) and a phone-sized verdict. no ideas yet.
 
-**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 11 logged losses got 1 to 3 days of building, whatever the window (mnemo got ~18 and still lost, so time alone doesn't win), and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage states the focused days you can give with nothing else open (2–4 is the target) and the share of the window left (under 25% is a warning: the fit must be sharper). the human still decides.
+**commit or skip (law 6).** v4 said time is never a reason to skip. the results log says otherwise: 8 of 11 logged losses got 1 to 3 days of building, whatever the window (mnemo got ~18 and still lost, so time alone doesn't win), and the one win got 4 days of a 1-week event. the commit history is starker: 11 entries in nov 11–30, 9 of them built in under 3 days (`cases.md` → the load). so triage states the hours this entry gets, next to the other open entries (`hack.mjs board`; 2–4 focused days, or their hours spread across parallel entries, is the target) and the share of the window left (under 25% is a warning: the fit must be sharper). the human still decides.
 
 read the official sources: the event page, the rules/terms, faq, judging, prizes, sponsor docs, and last edition's winners if there was one. read them yourself, or hand them to the reading model in the human's routing notes.
 
@@ -81,7 +81,10 @@ report the time; don't judge it. the clock marks are percentages, so they shrink
 **clashes:**
 
 - **keep a calendar** in `results.md` → "upcoming": every event you're in or considering, with its window and deadline in WAT.
-- **count active entries.** one main entry at a time (law 6). a new event while one is running is a head-to-head, even when the deadlines are weeks apart: it takes days from the running one.
+- **parallel entries (law 6).** up to 3 at once, each in its own folder and its own thread. run `hack.mjs board` at triage. ask the human for this entry's hours, and write them in the brief beside the others' (e.g. "apart 10h by mon · subq 8h by wed"). the agents work in parallel; the human doesn't, so:
+  - stagger the gates: an entry whose deadline is soonest gets its gates answered first; the others keep working on what doesn't need the human (research, taste, seeds, spikes).
+  - one idea step at a time across entries where possible: ideation needs the human's taste, building mostly doesn't.
+  - a 4th entry means one of the 3 waits or is skipped; the human names which.
 - **long events get the early weeks**, so their last week is polish and a sprint can sit beside them.
 - **two deadlines within 3 days of each other: a head-to-head.** for each: reachable prizes from the prize map, hours to credible proof, outside approvals needed (store review, api access, wallet pairing), and which entry would slip. name the better bet and why; it gets the full clock, the other gets the late-start plan. if both have a verified hard stop, report both. the human decides, and can swap them.
 - short builds work with a method, not shared code: the rivals build each entry fresh in 2–4 focused days from a starter repo and an agent kit (enoch placed 3rd with a 32-hour build in a 6-week window). with no method ready and under 25% of the window, law 6 says skip.

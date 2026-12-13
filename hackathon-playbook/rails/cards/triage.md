@@ -11,5 +11,5 @@ B. what you're fetching now. then fetch, read and write to docs/BRIEF.md (from t
    - try the gate for real in spike/: sign-up, faucet, sponsor key, billing. say what's blocked and what only the human can do.
    - the odds table in the brief: for each slot you could enter, cash places ÷ expected entries (past editions, the organizer's counts, or a stated guess). credits aren't cash.
 then propose the enter gate: `hack.mjs gate enter "enter: <slot> (~<odds>%, $<cash>) · <hours> · fit <n>/9" "skip: <one reason>"`.
-law 6: skip when the human can't give 2–4 focused days, or the room doesn't reward this kind of entry. a second open entry is a skip unless the human says otherwise.
+law 6: parallel entries are fine (up to 3), each with its own hours. ask the human how many hours this one gets beside the others on the card, and skip when that is too few to reach credible proof, or the room doesn't reward this kind of entry.
 depth: steps/1-triage.md (prize map, fit score, the room).

@@ -173,7 +173,7 @@ v5's first draft counted 9 logged losses. the repos show more entries than the l
 | glask | even realities (7-day window) | nov 29 | 5 hrs |
 | bramblemoor | fly.io (7-day window) | nov 29 → 30 | 9 hrs |
 
-9 of 11 got under 3 days. this isn't starting late on one event; it's spreading the same days across many. the rivals enter as often or more (1.4 to 3 entries a week), and none of them shares app code between events (dec 12 study). what they reuse is a method: a starter repo, an agent kit, a readme skeleton, an evidence shape. → law 6: an entry gets focused days with nothing else open.
+9 of 11 got under 3 days. this isn't starting late on one event; it's spreading the same days across many. the rivals enter as often or more (1.4 to 3 entries a week), and none of them shares app code between events (dec 12 study). what they reuse is a method: a starter repo, an agent kit, a readme skeleton, an evidence shape. → law 6: every entry gets a budget of hours at triage (v7: parallel entries are allowed, unbudgeted ones are not).
 
 ## what v5 added (dec 11): four winning repos, read closely
 

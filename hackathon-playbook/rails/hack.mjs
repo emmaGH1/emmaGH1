@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // rails/hack.mjs: what the agent may do to the rails. it can propose a gate, set facts before the plan
 // is approved, and read status or the report. there is no approve command: only the human's reply does that.
-import { findRoot, load, save, card, clock, VERSION, GATE_OF, replyHint } from "./core.mjs";
+import { findRoot, load, save, card, clock, VERSION, GATE_OF, replyHint, boardLines } from "./core.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -9,7 +9,8 @@ import { spawnSync } from "node:child_process";
 const [cmd, ...args] = process.argv.slice(2);
 const root = findRoot(process.cwd());
 const die = (m) => { console.error(m); process.exit(1); };
-if (!cmd || cmd === "help") { console.log(`hackathon rails ${VERSION}\n  gate <enter|idea|plan|film|submit> "<option>" ["<option>" …]\n  set <deadline|opens|title> <value> --source <url>\n  status\n  report`); process.exit(0); }
+if (!cmd || cmd === "help") { console.log(`hackathon rails ${VERSION}\n  gate <enter|idea|plan|film|submit> "<option>" ["<option>" …]\n  set <deadline|opens|title> <value> --source <url>\n  status\n  board\n  report`); process.exit(0); }
+if (cmd === "board") { console.log("open entries, soonest deadline first:\n" + boardLines(findRoot(process.cwd())).join("\n")); process.exit(0); }
 if (!root) die("no .hack/state.json here. the human starts an event by typing: hack <event link>");
 const { st, tampered } = load(root);
 
@@ -37,6 +38,20 @@ if (cmd === "gate") {
     options = options.map((o, i) => (i === 0 ? `${o} · deadline ${st.deadline} (${src})` : o));
   }
   if (name === "idea" && options.length < 2) die("give the human 2–3 options to choose from.");
+  if (name === "idea") { // ideas start from taste and volume, and the human judges launch posts, not tables
+    const f = join(root, "docs/IDEAS.md");
+    if (!existsSync(f)) die("write docs/IDEAS.md from templates/IDEAS.md first (taste, seeds, launch posts). steps/2-idea.md has the method.");
+    const txt = readFileSync(f, "utf8");
+    const sec = (h) => { const m = txt.match(new RegExp(`^##\\s*${h}[^\\n]*\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, "im")); return m ? m[1].replace(/<!--[\s\S]*?-->/g, "").trim() : ""; };
+    const lines = (t) => t.split("\n").filter((l) => /^\s*(?:[-*]|\d+[.)])\s*\S/.test(l) && !/<[^>]+>/.test(l));
+    const taste = lines(sec("taste")).length, seeds = lines(sec("seeds")).length;
+    const posts = sec("launch posts").split(/^###\s+/m).slice(1).filter((p) => !/<[^>]+>/.test(p.split("\n")[0]) && p.split("\n").slice(1).join(" ").replace(/<[^>]+>/g, "").trim().length >= 150).length;
+    const miss = [];
+    if (taste < 3) miss.push(`## taste has ${taste} past winners (need 3+, aim for 5 and 2 that didn't place)`);
+    if (seeds < 20) miss.push(`## seeds has ${seeds} (need 20+, aim for 30, from 2+ model families)`);
+    if (posts < options.length) miss.push(`## launch posts has ${posts} written posts (need one per option: a ### poster line, then the first-person post, 150+ characters)`);
+    if (miss.length) die("the idea gate needs the work in docs/IDEAS.md first:\n- " + miss.join("\n- ") + "\nsteps/2-idea.md §0–4. the human can still reply 'waive: <why>' to skip it.");
+  }
   if (name === "plan") { for (const f of ["docs/PLAN.md", "checks/journey.mjs"]) if (!existsSync(join(root, f))) die(`${f} is missing. the plan gate approves a written journey and its checks.`); }
   if (name === "submit") {
     const pf = join(root, "scripts/preflight.mjs");

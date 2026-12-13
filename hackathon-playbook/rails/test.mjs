@@ -52,6 +52,14 @@ say("enter"); ok(phase() === "idea", "the human's 'enter' passes the enter gate"
 ok(write("src/app.ts").deny, "idea: app code still blocked");
 ok(/ERR/.test(hack("gate", "plan", "x")), "can't skip ahead to the plan gate");
 ok(shell("npx create-vite@latest app").deny && shell("npm create next-app web").deny && shell("cargo new app").deny, "idea: scaffolders wait for the plan gate");
+ok(/IDEAS\.md/.test(hack("gate", "idea", "A", "B")), "idea gate refuses without docs/IDEAS.md");
+const IDEAS = (n = 3, seeds = 20) => "## taste\n" + Array.from({ length: n }, (_, i) => `- winner ${i} · grand · 1 2 3`).join("\n")
+  + "\n\n## seeds\n" + Array.from({ length: seeds }, (_, i) => `- seed ${i} · claude · kept`).join("\n")
+  + "\n\n## launch posts\n" + [1, 2, 3].map((i) => `### poster ${i}\n` + "a first-person post about what it does every day, what is real, and one honest line. ".repeat(3)).join("\n\n") + "\n";
+put("docs/IDEAS.md", IDEAS(2, 20)); ok(/taste has 2/.test(hack("gate", "idea", "A", "B")), "idea gate counts past winners in ## taste");
+put("docs/IDEAS.md", IDEAS(3, 12)); ok(/seeds has 12/.test(hack("gate", "idea", "A", "B")), "idea gate counts seeds");
+put("docs/IDEAS.md", IDEAS(3, 20).replace(/### poster 2[\s\S]*/, "")); ok(/launch posts has 1/.test(hack("gate", "idea", "A", "B")), "idea gate needs a launch post per option");
+put("docs/IDEAS.md", IDEAS());
 hack("gate", "idea", "Allowance: kids get a weekly budget", "Tavern tab", "Quest board");
 say("more"); say("1"); ok(phase() === "idea", "after 'more', a late '1' doesn't pass the rejected options");
 hack("gate", "idea", "Allowance: kids get a weekly budget", "Tavern tab");
@@ -115,7 +123,14 @@ say("unfreeze the payment button is broken"); ok(phase() === "build" && !write("
   ok(f > Date.now() + 12 * 3.6e6, "a late start still gets build time before the freeze"); }
 // --- other entries
 { const P2 = join(T, "proj2"); mkdirSync(P2); say("hack https://other.event/x", P2);
-  ok(/OTHER OPEN ENTRIES/.test(say("hi", P2).context), "a second event's triage card lists the other open entry"); }
+  ok(/other open entries.*work only on this one.*budget this entry's hours/.test(say("hi", P2).context), "a second event's triage card lists the other open entry and keeps the agent on this one");
+  const b = execFileSync("node", [HACK, "board"], { cwd: P2, encoding: "utf8" });
+  ok(/▶ .*other\.event/.test(b) && b.split("\n").length >= 3, "hack.mjs board lists every open entry and marks this one");
+  { const s2 = load(P2).st; s2.phase = "idea"; save(P2, s2, "test"); }
+  say("my idea: a radio station with one listener", P2);
+  ok(load(P2).st.phase === "plan" && load(P2).st.idea === "a radio station with one listener", "'my idea: <text>' locks the human's own idea and opens the plan");
+  { const s2 = load(P2).st; s2.phase = "build"; save(P2, s2, "test"); }
+  say("my idea: something else", P2); ok(load(P2).st.idea === "a radio station with one listener", "'my idea:' does nothing outside the idea phase"); }
 ok(/edits blocked: \d+/.test(hack("report")), "report counts what the rails did");
 // --- starting
 { const Q = join(T, "q"); mkdirSync(Q);
@@ -158,7 +173,7 @@ ok(/edits blocked: \d+/.test(hack("report")), "report counts what the rails did"
   let out = h5("gate", "enter", "enter: main · 2d · fit 7/9", "skip: no time");
   ok(/reply: enter · skip/.test(out) && !/^1 /m.test(out), "the enter gate card says 'enter · skip' and doesn't number the options");
   s5(wrap("enter")); ok(ph5() === "idea", "a T3-wrapped 'enter' passes the enter gate");
-  out = h5("gate", "idea", "A: one", "B: two"); ok(/reply: 1 · 2 · more · waive: <why>/.test(out), "the idea gate card shows the words the rails accept");
+  writeFileSync(join(P5, "docs/IDEAS.md"), IDEAS()); out = h5("gate", "idea", "A: one", "B: two"); ok(/reply: 1 · 2 · more · waive: <why>/.test(out), "the idea gate card shows the words the rails accept");
   s5("1"); s5("note: the faucet is slow"); ok(/faucet is slow/.test(readFileSync(join(P5, "problems.md"), "utf8")), "note: goes to problems.md");
   ok(!w5(".gitignore").deny && !w5("evidence/run.json").deny, "plan: .gitignore and evidence/ writable");
   writeFileSync(join(P5, "docs/PLAN.md"), "x"); mkdirSync(join(P5, "checks")); writeFileSync(join(P5, "checks/journey.mjs"), "x");

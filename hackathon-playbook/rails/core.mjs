@@ -276,6 +276,10 @@ export function humanSays(root, st, text) {
     st.history.push({ at: now(), phase: to, why: "jump: " + m[2] }); save(root, st, "jump by the human");
     return { handled: true, note: `the human jumped to ${to.toUpperCase()} ("${m[2].trim()}"), waiving the gates in between. it's logged and shows on every card. follow the ${to} card.` };
   }
+  if ((m = t.match(/^my idea:\s*(.+)$/is)) && st.phase === "idea") { // the human's own idea: the pick, no ideation needed
+    st.gate = { name: "idea", options: [m[1].trim()], proposed: now() };
+    return pass(root, st, st.gate, { choice: "human's own", text: m[1].trim() });
+  }
   if (!st.gate) return { handled: false };
   const g = st.gate;
   if (g.name === "enter") {
@@ -321,7 +325,7 @@ export function card(root, st, tampered, extra = []) {
     : `clock: no deadline yet. set the official deadline and opening time: node ${HACK} set deadline <ISO UTC> --source <url> (and set opens …)`);
   if (st.gate) L.push(`OPEN GATE: ${st.gate.name}. waiting for the human's reply: ${replyHint(st.gate)}. options as recorded: ${st.gate.options.map((o, i) => (st.gate.name === "idea" ? `${i + 1}) ` : "· ") + o).join(" ")}. you cannot pass it; only their message can.`);
   if (st.idea) L.push(`locked idea: ${st.idea}`);
-  if (["triage", "idea"].includes(st.phase)) { const o = otherOpen(root); if (o.length) L.push(`OTHER OPEN ENTRIES (law 6: one at a time): ${o.join(" · ")}. ask the human which one waits.`); }
+  { const o = otherOpen(root); if (o.length) L.push(`other open entries (each in its own folder and thread; work only on this one here): ${o.join(" · ")}${st.phase === "triage" ? ". at triage: budget this entry's hours against them (steps/1-triage.md, clashes)" : ""}.`); }
   if (st.rules.length) L.push(`the human's standing rules (obey every one): ${st.rules.map((r) => "· " + r.text).join(" ")}`);
   if (st.waivers.length) L.push(`waived gates (list them in the readme check): ${st.waivers.map((w) => `${w.gate} ("${w.why}")`).join(", ")}`);
   if (st.allow && Date.parse(st.allow.until) > Date.now()) L.push(`allowed by the human until ${st.allow.until}: ${st.allow.text}`);
@@ -336,11 +340,22 @@ export function card(root, st, tampered, extra = []) {
   L.push(`start every reply with one status line: [${st.phase} · ${c ? c.pct + "% · " + c.left : "no deadline"}${st.gate ? " · gate " + st.gate.name + " open" : ""}]`);
   return L.join("\n");
 }
-function otherOpen(root) {
+// every open entry on this machine, for the board and the card. a stale entry with no deadline drops off after 72h
+export function openEntries() {
   try { const a = JSON.parse(readFileSync(ACTIVE, "utf8"));
-    return Object.entries(a).filter(([r, e]) => r !== root && e.phase !== "submitted" && existsSync(join(r, ".hack", "state.json"))
-        && (e.deadline ? Date.parse(e.deadline) > Date.now() : Date.now() - Date.parse(e.updated || 0) < 72 * 3.6e6))
-      .map(([, e]) => `${e.title} (${e.phase}${e.deadline ? ", due " + e.deadline.slice(0, 10) : ""})`); } catch { return []; }
+    return Object.entries(a).map(([r, e]) => { let s = null; try { s = JSON.parse(readFileSync(join(r, ".hack", "state.json"), "utf8")); } catch {} return { root: r, e, s }; })
+      .filter(({ e, s }) => s && s.phase !== "submitted" && (s.deadline ? Date.parse(s.deadline) > Date.now() : Date.now() - Date.parse(e.updated || 0) < 72 * 3.6e6))
+      .sort((x, y) => Date.parse(x.s.deadline || "9999") - Date.parse(y.s.deadline || "9999")); } catch { return []; }
+}
+export function boardLines(here) {
+  const rows = openEntries();
+  if (!rows.length) return ["no open entries."];
+  return rows.map(({ root: r, s }) => { const c = clock(s);
+    return `${r === here ? "▶ " : "  "}${s.event?.title || s.event?.url || r} · ${s.phase}${c ? " · " + c.pct + "% · " + c.left : ""}${s.gate ? ` · WAITING ON YOU: ${s.gate.name} gate (${replyHint(s.gate)})` : ""} · ${r}`; });
+}
+function otherOpen(root) {
+  return openEntries().filter((x) => x.root !== root).map(({ s }) => { const c = clock(s);
+    return `${s.event?.title || s.event?.url || "?"} (${s.phase}${c ? ", " + c.left : ""}${s.gate ? ", " + s.gate.name + " gate waiting on the human" : ""})`; });
 }
 export const replyHint = (g) => ({ enter: "enter · skip", idea: g.options.map((_, i) => i + 1).join(" · ") + " · more · waive: <why>", plan: "approve · no · waive: <why>", film: "approve · no", submit: "submit · no" }[g.name] || "approve · no");
 

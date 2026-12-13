@@ -1,5 +1,22 @@
 # hackathon playbook v6: read this first
 
+## what changed in v6.1 (dec 13): better ideas, parallel entries
+
+**ideas.** at fly.io hacksgiving, our bramblemoor (a pig butler who gossips; 47 views, unplaced) lost the weird uncle prize to "one, 1.0 fm" ("this radio station has one listener"; 7.8k views). the old idea step produced bramblemoor: show the sponsor's newest feature, add a turn, outweird each other. one won on a real job that runs every hour, a familiar form, a thesis ("the model writes the words but doesn't pick what airs"), the sponsor as the engine, a three-second line, an honest self-score, and a person with a stake. the idea step now:
+
+| step | what | enforced |
+|---|---|---|
+| taste | 5+ past winners and 2 losers, with the marks they hit or missed | the idea gate needs 3+ in `docs/IDEAS.md` |
+| the human's material | one optional phone question; no digging in old chats | — |
+| seeds | 30+ from 2+ model families: "<form> for <someone>, fed by <live input>, where <sponsor primitive> is why it works. thesis: …" | the gate needs 20+ |
+| kill fast | stranger · tomorrow · engine · cast · gate | — |
+| launch posts | the submission-day post and the poster line for each survivor, judged in pairs by a fresh model with the judges' bios | the gate needs one per option |
+| finalists | the sponsor line, guarantee, gate, proof, then a 20-point score (taste and line added) | — |
+
+the human judges posts, not tables. `my idea: <text>` makes the human's own idea the pick at once; the plan step then reviews it against the marks.
+
+**parallel entries.** up to 3 at once, each in its own folder and thread, each with an hour budget set at triage. every card lists the other entries and any gate waiting on the human; `hack.mjs board` shows them all, soonest deadline first.
+
 ## what changed in v6 (dec 12): the playbook is on rails
 
 we read every transcript of 18 entries (nov 7 – dec 8). the playbook's advice was mostly right; it just wasn't there when it mattered. three tools had three different playbooks (claude had none until nov 22). each provider switch dropped it (builder.io changed provider 16 times). the pi extension never loaded under T3, and "go ahead" in chat counted as approval. the full evidence is in `/data/workspace/playbook-forensics/SYNTHESIS.md` on the vps.
@@ -93,7 +110,7 @@ hackathon-playbook/
     adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension · adapters/antigravity.mjs ← antigravity hooks
     install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 96 tests with no model
   templates/
-    AGENTS.md  BRIEF.md  PLAN.md  STATE.md
+    AGENTS.md  BRIEF.md  IDEAS.md  PLAN.md  STATE.md
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
     status.mjs  journey.mjs ← the honest progress board and its checks
     preflight.mjs          ← the submission rules, checked before freeze and before submitting
