@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// rails/install.mjs: install the playbook and its rails once, globally, for claude code, codex and pi.
+// rails/install.mjs: install the playbook and its rails once, globally, for claude code, codex, pi and antigravity.
 //   node rails/install.mjs --dry-run     show what would change
 //   node rails/install.mjs               install this version (a frozen copy, not the working tree)
 //   node rails/install.mjs --uninstall   remove the hooks and the pi extension (skill links are left as they are)
@@ -110,9 +110,8 @@ if (!UN) {
   const AG = `node ${join(LINK, "adapters", "antigravity.mjs")}`;
   const h = (timeout = 10) => ({ type: "command", command: AG, timeout });
   const OURS = {
-    SessionStart: [h()],
     PreInvocation: [h()],
-    PreToolUse: [{ matcher: "run_command|write_file|edit_file|.*write.*|.*edit.*|.*replace.*|.*create.*", hooks: [h()] }],
+    PreToolUse: [{ matcher: "run_command|write_file|edit_file|run_workflow|.*write.*|.*edit.*|.*replace.*|.*create.*", hooks: [h()] }],
     PostToolUse: [{ matcher: "run_command", hooks: [h(20)] }],
   };
   for (const [f, s] of AG_FILES) {

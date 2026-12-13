@@ -9,6 +9,7 @@ B. what you're fetching now. then fetch, read and write to docs/BRIEF.md (from t
    - the official deadline and opening time (`hack.mjs set deadline|opens … --source <url>`; both are required before the enter gate), prize map (cash/credits, side and bonus slots), judges and partner companies, past winners of this host.
    - the room (law 8): how many entries, who judges (AI screen? sponsor engineers?), infrastructure or product.
    - try the gate for real in spike/: sign-up, faucet, sponsor key, billing. say what's blocked and what only the human can do.
-then propose the enter gate: `hack.mjs gate enter "enter: <prize slot(s)> · <hours> · fit <n>/9" "skip: <one reason>"`.
+   - the odds table in the brief: for each slot you could enter, cash places ÷ expected entries (past editions, the organizer's counts, or a stated guess). credits aren't cash.
+then propose the enter gate: `hack.mjs gate enter "enter: <slot> (~<odds>%, $<cash>) · <hours> · fit <n>/9" "skip: <one reason>"`.
 law 6: skip when the human can't give 2–4 focused days, or the room doesn't reward this kind of entry. a second open entry is a skip unless the human says otherwise.
 depth: steps/1-triage.md (prize map, fit score, the room).

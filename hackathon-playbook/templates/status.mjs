@@ -95,8 +95,9 @@ function approvalState() {
   const rails = railsState();
   if (rails) {
     const plan = (rails.history || []).filter((h) => /^gate plan/.test(h.why || "")).pop();
+    if (["build", "freeze", "submitted"].includes(rails.phase) && !plan) return { ok: true, line: "⚠ no plan was approved: the human jumped to build (a logged waiver)", fp };
     return ["build", "freeze", "submitted"].includes(rails.phase)
-      ? { ok: true, line: `✓ plan approved at the rails' plan gate${plan ? ` (${plan.at.slice(0, 16)})` : ""}`, fp }
+      ? { ok: true, line: `✓ plan approved at the rails' plan gate (${plan.at.slice(0, 16)})`, fp }
       : { ok: false, line: `⚠ plan not approved yet (rails phase: ${String(rails.phase).toUpperCase()})`, fp };
   }
   if (!existsSync(APPROVED)) return { ok: false, line: "⚠ plan + checks never approved", fp };
@@ -152,6 +153,10 @@ async function run() {
       return f;
     },
   };
+
+  // a journey that only passes on this machine isn't done: judges open the public url
+  if (/^(https?:\/\/)?(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/i.test(ctx.url))
+    problems.push(`the url is local (${ctx.url}): the journey only counts on the public url judges will open`);
 
   const results = [];
   let blocked = null;

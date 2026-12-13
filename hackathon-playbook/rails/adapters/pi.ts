@@ -20,7 +20,7 @@ export default async function (pi: any) {
   pi.on("tool_call", async (event: any, ctx: any) => {
     try {
       if (event.toolName === "bash") {
-        const r = core.handle({ kind: "pre_shell", cwd: ctx.cwd, command: event.input?.command });
+        const r = core.handle({ kind: "pre_shell", cwd: ctx.cwd, command: event.input?.command, id: event.toolCallId });
         if (r.deny) return { block: true, reason: r.deny };
         return;
       }
@@ -34,7 +34,7 @@ export default async function (pi: any) {
   pi.on("tool_result", async (event: any, ctx: any) => {
     try {
       if (event.toolName !== "bash") return;
-      const r = core.handle({ kind: "post_shell", cwd: ctx.cwd });
+      const r = core.handle({ kind: "post_shell", cwd: ctx.cwd, id: event.toolCallId });
       if (r.context) return { content: [...(event.content || []), { type: "text", text: "\n" + r.context }] };
     } catch {}
   });

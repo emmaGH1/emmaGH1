@@ -1,12 +1,12 @@
 // checks/journey.mjs: one check per journey step in docs/PLAN.md. copy to <repo>/checks/journey.mjs.
 //
 // rules (step 3 of the playbook):
-// - written when the idea is approved, before the app exists. it must FAIL against a landing-page-only deploy.
+// - written in the plan phase, before the app exists. it must FAIL against a url with no app yet.
 // - each check runs against the LIVE url, the way a judge arrives: logged out, phone width.
 // - return a short sentence of what you SAW ("drawer opened; key visible"). throw with what went wrong.
 // - the sponsor step proves the sponsor's real response is used, not just that their api answers.
 // - add a fail-closed check: block the sponsor's domain and make sure the app does NOT show success.
-// - after approval (`node scripts/status.mjs --approve`), agents don't edit this file. they propose; the human approves.
+// - after the human's "approve" at the plan gate, the rails lock this file. changes need the human's "replan <why>".
 //
 // needs playwright for browser steps: `npm i -D playwright && npx playwright install chromium`.
 

@@ -26,16 +26,16 @@ J1 Start the game ✗ No playable game opens from the homepage
 J2 Get real Lux3D joints [sponsor] — unreached
 J3 Open the drawer with those joints — unreached
 Failed at J1 · checked 14:06 WAT · deploy a31f92
-✓ checks match what you approved (21/11/2026, 09:12 WAT · approvals: 1)
+✓ plan approved at the rails' plan gate (2026-11-21T08:12)
 Next: make J1 pass — a playable room opens from the homepage at phone width
 ```
 
 how it stays honest:
 
 1. **the journey is the contract.** every step in `docs/PLAN.md` appears on the board. a step with no check is a failure, never a pass. no steps, or no checks file, is a failure.
-2. **checks are written at idea time and must bite:** they fail against the landing-page deploy, and the fail-closed row fails when the sponsor is faked. a check that passes on day one is rewritten before approval.
+2. **checks are written at plan time and must bite:** they fail against a url with no app yet, and the fail-closed row fails when the sponsor is faked. a check that passes on day one is rewritten before approval.
 3. **checks run the way a judge arrives:** the public url, logged out, phone width, a fresh input. the sponsor step ties the sponsor's real response to that input. a homepage ping or a separate api call proves nothing about the app.
-4. **approved = fingerprinted.** `--approve` records a fingerprint of `docs/PLAN.md` and `checks/`. if either changes afterwards, the board shows **⚠ CHANGED since you approved them**, with what changed. it's tamper-evident, not tamper-proof: the approval count is on every board, so an extra approval the human didn't give is visible.
+4. **approved = locked.** the human's `approve` at the plan gate locks `docs/PLAN.md`, `checks/`, `scripts/status.mjs` and `scripts/preflight.mjs` as they were (the rails record each file's content). a change needs `replan <why>`. a localhost url never counts: the board refuses it.
 5. **the board comes from the run.** pi shows it under every reply that changed files (the extension) and on `/status`. any other agent pastes the script's output verbatim. a claim in chat ("it works locally") never moves a step.
 6. **every run is kept** in `evidence/status/` with the time and deploy. a new deploy starts unverified; a failed rerun turns the step red at once and keeps the earlier pass for diagnosis.
 7. **`status` never spends money.** a paid, destructive or manual-only step shows the last witnessed result (from `evidence/`) and what still needs verifying.
@@ -75,4 +75,4 @@ how it stays honest:
 - reduce scope, not quality. "build passed" is never proof a ui works.
 - next.js apps: typescript + tailwind + real shadcn/ui components; verify imports.
 - **parallel lanes after a frozen contract.** enoch's second commit freezes the wire contract every lane shares (types, routes, money as integers); two agent lanes then build against it. at most 2 lanes, folder ownership in `AGENTS.md`, and only after phase 0 passed.
-- **keep going between check-ins** (optional, claude only): `templates/claude/keep-going.mjs` is a stop hook that keeps a claude code session on the first red journey step while `docs/STATE.md` says `run: working` (tim runs agents around the clock this way). it stops itself after a set number of rounds and never covers money, publishing or plan changes.
+- **keep going between check-ins** (optional, claude only, not installed by the rails): `templates/claude/keep-going.mjs` is a stop hook that keeps a claude code session on the first red journey step while `docs/STATE.md` says `run: working`. install it by hand only if you want it; it never covers money, publishing or plan changes.

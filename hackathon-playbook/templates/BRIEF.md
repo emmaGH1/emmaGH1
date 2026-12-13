@@ -16,6 +16,15 @@
 - judges: <who>
 - paid prize slots: <count, and how they break down>
 
+## the odds (which slot you enter is the biggest lever measured)
+
+| slot | cash $ (not credits) | paid places | expected entries (source or guess) | odds |
+|---|---|---|---|---|
+| <main track> | | | | <places ÷ entries> |
+| <side / bonus / sponsor slot> | | | | |
+
+aim for a slot at 10% or better. a crowded main track (under 4%) needs a thin side slot beside it, or it's a skip.
+
 ## disqualifiers (each needs evidence before submitting)
 
 - [ ] <e.g. live on google play by the deadline> · evidence:

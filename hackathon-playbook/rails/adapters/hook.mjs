@@ -15,7 +15,7 @@ try {
     const r = handle({ kind: "session", cwd, source: ev.source });
     if (r.context) out = { hookSpecificOutput: { hookEventName: name, additionalContext: r.context } };
   } else if (name === "PreToolUse" && /^(Bash|shell|exec_command)$/.test(ev.tool_name || "")) {
-    const r = handle({ kind: "pre_shell", cwd, command: ti.command });
+    const r = handle({ kind: "pre_shell", cwd, command: ti.command, id: ev.tool_use_id });
     if (r.deny) out = { hookSpecificOutput: { hookEventName: name, permissionDecision: "deny", permissionDecisionReason: r.deny } };
   } else if (name === "PreToolUse") {
     const paths = ev.tool_name === "apply_patch" ? patchPaths(ti.command || ti.patch || ti.input)
@@ -25,7 +25,7 @@ try {
       if (r.deny) out = { hookSpecificOutput: { hookEventName: name, permissionDecision: "deny", permissionDecisionReason: r.deny } };
     }
   } else if (name === "PostToolUse") {
-    const r = handle({ kind: "post_shell", cwd });
+    const r = handle({ kind: "post_shell", cwd, id: ev.tool_use_id });
     if (r.context) out = { hookSpecificOutput: { hookEventName: name, additionalContext: r.context } };
   }
 } catch (e) {

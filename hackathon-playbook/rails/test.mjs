@@ -142,4 +142,53 @@ ok(/edits blocked: \d+/.test(hack("report")), "report counts what the rails did"
   ag({ hookEventName: "PostToolUse", toolCall: { name: "run_command", args: { CommandLine: "ls" } } });
   o = ag({ hookEventName: "PreInvocation", invocationNum: 1, lastUserInput: "" });
   ok(!existsSync(join(P4, "app/main.js")) && o && /quarantine/.test(o.injectSteps[0].systemMessage.systemMessage), "antigravity: a shell-written file is quarantined and the note arrives before the next model call"); }
+// --- neon's review (dec 13)
+{ const P5 = join(T, "proj5"); mkdirSync(P5);
+  const h5 = (...a) => { try { return execFileSync("node", [HACK, ...a], { cwd: P5, encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { return "ERR " + (e.stderr || e.message); } };
+  const s5 = (t) => say(t, P5), w5 = (f) => write(f, P5), sh5 = (c) => shell(c, P5), ph5 = () => load(P5).st.phase;
+  const set5 = (o) => { const st = load(P5).st; Object.assign(st, o); save(P5, st, "test"); };
+  const wrap = (t) => `<t3_code_instructions>\n## T3 Code interaction mode\n</t3_code_instructions>\n\n<user_request>\n${t}\n</user_request><runtime_info>x</runtime_info>`;
+  s5(wrap("hack https://example.com/e5")); ok(existsSync(join(P5, ".hack/state.json")), "a T3-wrapped start message starts the event");
+  ok(/node_modules\//.test(readFileSync(join(P5, ".gitignore"), "utf8")), "new events ignore node_modules/ (so installs aren't quarantined)");
+  ok(!w5("CLAIMS.md").deny && !w5("evidence/status/latest.json").deny, "CLAIMS.md and evidence/status/ are writable from triage (research sprints)");
+  mkdirSync(join(P5, "docs"), { recursive: true });
+  writeFileSync(join(P5, "docs/BRIEF.md"), "## the human's answers\n1. hours: 6\n2. accounts: none\n3. open entries: none\n4. money: 0\n5. solo\n6. decided: no\n\n## disqualifiers\n- [ ] one per person · evidence:\n");
+  h5("set", "deadline", new Date(Date.now() + 3 * 864e5).toISOString(), "--source", "https://example.com/rules");
+  h5("set", "opens", new Date(Date.now() - 864e5).toISOString(), "--source", "https://example.com/rules");
+  let out = h5("gate", "enter", "enter: main · 2d · fit 7/9", "skip: no time");
+  ok(/reply: enter · skip/.test(out) && !/^1 /m.test(out), "the enter gate card says 'enter · skip' and doesn't number the options");
+  s5(wrap("enter")); ok(ph5() === "idea", "a T3-wrapped 'enter' passes the enter gate");
+  out = h5("gate", "idea", "A: one", "B: two"); ok(/reply: 1 · 2 · more · waive: <why>/.test(out), "the idea gate card shows the words the rails accept");
+  s5("1"); s5("note: the faucet is slow"); ok(/faucet is slow/.test(readFileSync(join(P5, "problems.md"), "utf8")), "note: goes to problems.md");
+  ok(!w5(".gitignore").deny && !w5("evidence/run.json").deny, "plan: .gitignore and evidence/ writable");
+  writeFileSync(join(P5, "docs/PLAN.md"), "x"); mkdirSync(join(P5, "checks")); writeFileSync(join(P5, "checks/journey.mjs"), "x");
+  out = h5("gate", "plan", "approve: J1-J3"); ok(/reply: approve · no · waive: <why>/.test(out), "the plan gate card says 'approve', not 'yes'");
+  s5("approve"); ok(ph5() === "build", "plan approved with the printed word");
+  ok(w5("checks/journey.mjs").deny && !w5("scripts/check-live.mjs").deny && !w5("scripts/preflight.mjs").deny, "build: approved checks locked; check-live.mjs and a new preflight.mjs can be written");
+  ok(sh5("ffmpeg -i rec.webm film/demo.mp4").deny && sh5("npx hyperframes render").deny && !sh5("ffmpeg -i rec.webm media/one-take.mp4").deny, "build: rendering the film waits for the storyboard; a one-take safety recording doesn't");
+  ok(!w5("media/one-take.mp4").deny, "build: media/one-take.mp4 is allowed before the storyboard");
+  ok(!sh5('git commit -m "fix tweet parser"').deny && sh5('tweet "we shipped"').deny, "the publishing fence doesn't trip on the word tweet in a commit message");
+  set5({ freezeAt: new Date(Date.now() - 1000).toISOString() }); s5("status"); ok(ph5() === "freeze", "freeze arrives");
+  ok(!w5("SUBMISSION.md").deny && !w5("report.md").deny && !w5("figures/f1.png").deny && !w5("public/llms.txt").deny, "freeze: SUBMISSION.md, report, figures, llms.txt writable");
+  ok(!sh5(`node -e "console.log(require('./package.json').version)"`).deny, "freeze: a read-only node command isn't treated as a write");
+  ok(/unfreeze/.test(w5("src/app.ts").deny), "freeze: the block names 'unfreeze', not 'jump build'");
+  s5("jump build the payment button"); ok(ph5() === "build" && !w5("src/app.ts").deny, "jump build after the freeze opens a 2h window instead of re-freezing at once");
+  // pi expands the skill before extensions see the prompt
+  const P6 = join(T, "proj6"); mkdirSync(P6);
+  say('<skill name="hackathon-playbook" location="/x/SKILL.md">\nReferences are relative to /x.\n\nbody with no link\n</skill>\n\nhttps://dorahacks.io/hackathon/x', P6);
+  ok(existsSync(join(P6, ".hack/state.json")) && load(P6).st.event.url === "https://dorahacks.io/hackathon/x", "pi's expanded /skill:hackathon-playbook <link> starts the event with the right link");
+  // antigravity: a wakeup replays the last message; it must not pass a later gate
+  const AGA = new URL("./adapters/antigravity.mjs", import.meta.url).pathname, P7 = join(T, "proj7"); mkdirSync(P7);
+  const tr = join(T, "tr7.jsonl"); writeFileSync(tr, '{"type":"USER_INPUT"}\n');
+  const ag = (o) => { const r = execFileSync("node", [AGA], { input: JSON.stringify({ conversationId: "c7", cwd: P7, transcriptPath: tr, ...o }), encoding: "utf8", env: process.env }); return r ? JSON.parse(r) : null; };
+  ag({ hookEventName: "PreInvocation", invocationNum: 0, lastUserInput: wrap("hack https://example.com/e7") });
+  ok(existsSync(join(P7, ".hack/state.json")), "antigravity: the T3-wrapped start message opens the event");
+  const st7 = load(P7).st; st7.phase = "build"; st7.gate = { name: "film", options: ["storyboard"] }; save(P7, st7, "test");
+  writeFileSync(tr, '{"type":"USER_INPUT"}\n{"type":"USER_INPUT"}\n'); ag({ hookEventName: "PreInvocation", invocationNum: 0, lastUserInput: "approve" });
+  ok(load(P7).st.filmApproved, "antigravity: a new 'approve' passes the film gate");
+  const st7b = load(P7).st; st7b.filmApproved = null; st7b.gate = { name: "film", options: ["storyboard v2"] }; save(P7, st7b, "test");
+  const o7 = ag({ hookEventName: "PreInvocation", invocationNum: 0, lastUserInput: "approve" });
+  ok(!load(P7).st.filmApproved, "antigravity: a wakeup replaying the old 'approve' doesn't pass the next gate");
+  const o8 = ag({ hookEventName: "PreInvocation", invocationNum: 0, lastUserInput: "approve" });
+  ok(o8 && o8.injectSteps[0].systemMessage.systemMessage.length < 800, "antigravity: an unchanged card is a one-line reminder, not another full copy"); }
 console.log(fail ? `\n${fail} failed` : "\nall rails tests passed"); process.exit(fail ? 1 : 0);

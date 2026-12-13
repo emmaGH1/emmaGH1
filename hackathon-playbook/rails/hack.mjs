@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // rails/hack.mjs: what the agent may do to the rails. it can propose a gate, set facts before the plan
 // is approved, and read status or the report. there is no approve command: only the human's reply does that.
-import { findRoot, load, save, card, clock, VERSION, GATE_OF } from "./core.mjs";
+import { findRoot, load, save, card, clock, VERSION, GATE_OF, replyHint } from "./core.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -43,12 +43,16 @@ if (cmd === "gate") {
     if (!existsSync(pf)) die("copy templates/preflight.mjs to scripts/ and make it pass first.");
     const r = spawnSync("node", [pf], { cwd: root, encoding: "utf8" });
     if (r.status !== 0) die(`preflight has blocking lines; fix them before the submit gate:\n${(r.stdout || "").split("\n").slice(-15).join("\n")}`);
+    const sb = join(root, "scripts/status.mjs");
+    if (existsSync(sb)) { const b = spawnSync("node", [sb], { cwd: root, encoding: "utf8" });
+      if (b.status !== 0) die(`the status board isn't green (scripts/status.mjs exit ${b.status}); the journey must pass on the live url before the submit gate:\n${(b.stdout || "").split("\n").slice(-15).join("\n")}`); }
   }
   if (st.gate) (st.reproposed ||= []).push({ at: new Date().toISOString(), gate: st.gate.name, was: st.gate.options });
   st.gate = { name, options, proposed: new Date().toISOString() };
   save(root, st, `gate ${name} proposed by the agent`);
-  const opts = options.length > 1 ? options.map((o, i) => `${i + 1}  ${o}`).join("\n") : options[0];
-  console.log(`gate ${name} is open. end your reply with this card, exactly, and stop until the human answers:\n\nGATE ${name} · ${clock(st)?.pct ?? "?"}%\n${opts}\nreply ${options.length > 1 ? options.map((_, i) => i + 1).join(" · ") + " · more" : "yes · no"} · skip: <why>`);
+  // only idea options are numbered: digits pick an idea and nothing else
+  const opts = name === "idea" ? options.map((o, i) => `${i + 1}  ${o}`).join("\n") : options.map((o) => `· ${o}`).join("\n");
+  console.log(`gate ${name} is open. end your reply with this card, exactly, and stop until the human answers:\n\nGATE ${name} · ${clock(st)?.pct ?? "?"}%\n${opts}\nreply: ${replyHint(st.gate)}`);
   process.exit(0);
 }
 

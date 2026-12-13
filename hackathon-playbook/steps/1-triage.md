@@ -57,7 +57,7 @@ how well the event suits you. time and how many events you're in are not part of
 
 | question | points |
 |---|---|
-| paid prize slots | 5+ → 2 · 2–4 → 1 · 1 → 0 |
+| your odds in the best slot you can enter: cash places ÷ expected entries in that slot (credits don't count; see the odds table in the brief) | 10%+ → 2 · 4–9% → 1 · under 4% → 0 |
 | the sponsor's core product is reachable in hour 1 (keys, sdk, faucet, access approval) | 2 · partly → 1 · no → 0 |
 | you have an edge: the lane (`lane.md`) and its core fit, something in `problems.md` fits, or domain knowledge (geology and mining, everyday money and cash habits, crypto communities, webtoon creators) | 1 |
 | the judging rewards a working product over a pitch (demo, completeness, sponsor use weigh more than slides) | 1 |

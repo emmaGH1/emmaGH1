@@ -1,9 +1,9 @@
-// rails/core.mjs: the playbook's rails. one file of logic shared by the claude, codex and pi adapters.
+// rails/core.mjs: the playbook's rails. one file of logic shared by the claude, codex, pi and antigravity adapters.
 // state lives in <project>/.hack/state.json. only this file writes it, and only the human's literal
 // replies open gates. every hook is a no-op in folders without .hack/ (unless the human starts an event).
 // honest limit: an agent running as the same user can always tamper. the rails make the common
 // shortcuts fail and every workaround visible (seal, backup, log, quarantine); they are not a sandbox.
-import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync, rmSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync, rmSync, realpathSync, statSync, readdirSync } from "node:fs";
 import { join, dirname, relative, resolve, isAbsolute, sep } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -26,21 +26,21 @@ const sha = (s) => createHash("sha256").update(s).digest("hex");
 const now = () => new Date().toISOString();
 
 // ---------- finding and saving state ----------
+// pure file checks first (hooks run on every prompt and tool call, in every repo): git runs only inside a linked worktree
 export function findRoot(cwd) {
-  const start = resolve(cwd || process.cwd());
-  let top = null, main = null;
-  try { top = git(start, ["rev-parse", "--show-toplevel"]); main = dirname(git(start, ["rev-parse", "--path-format=absolute", "--git-common-dir"])); } catch {}
-  // a T3 worktree uses the main checkout's state, never a stale copy of its own
-  if (main && top && main !== top && existsSync(join(main, ".hack", "state.json"))) return main;
-  // walk up, but never past the git top level or the home folder (an event in a parent folder doesn't govern other projects)
-  const stop = top || homedir();
-  let d = start;
+  let d = resolve(cwd || process.cwd());
   for (;;) {
     if (existsSync(join(d, ".hack", "state.json"))) return d;
-    if (d === stop || d === homedir()) break;
-    const up = dirname(d); if (up === d) break; d = up;
+    let dotgit = null; try { dotgit = statSync(join(d, ".git")); } catch {}
+    if (dotgit) { // the repo's top level: stop here (an event in a parent folder doesn't govern another project)
+      if (dotgit.isFile()) { // a linked worktree (T3): use the main checkout's state
+        try { const main = dirname(git(d, ["rev-parse", "--path-format=absolute", "--git-common-dir"])); if (existsSync(join(main, ".hack", "state.json"))) return main; } catch {}
+      }
+      return null;
+    }
+    if (d === homedir()) return null;
+    const up = dirname(d); if (up === d) return null; d = up;
   }
-  return null;
 }
 
 // a registered event whose .hack/ disappeared: restore it from the backup and say so
@@ -83,7 +83,9 @@ export function create(root, url, title) {
   const st = { v: 1, rails: VERSION, event: { url, title: title || null }, phase: "triage", created: now(),
     opens: null, deadline: null, buildStart: null, freezeAt: null, gate: null, idea: null, decisions: [], rules: [], waivers: [], allow: null,
     history: [{ at: now(), phase: "triage" }] };
-  try { const gi = join(root, ".gitignore"); const cur = existsSync(gi) ? readFileSync(gi, "utf8") : ""; if (!/^\.hack\/?$/m.test(cur)) appendFileSync(gi, (cur && !cur.endsWith("\n") ? "\n" : "") + ".hack/\n"); } catch {}
+  try { const gi = join(root, ".gitignore"); const cur = existsSync(gi) ? readFileSync(gi, "utf8") : "";
+    const add = [".hack/", "node_modules/", ".next/", "dist/", ".venv/", "__pycache__/"].filter((l) => !new RegExp(`^${l.replace(/[.]/g, "\\.").replace(/\/$/, "")}/?$`, "m").test(cur));
+    if (add.length) appendFileSync(gi, (cur && !cur.endsWith("\n") ? "\n" : "") + add.join("\n") + "\n"); } catch {}
   st.allowedDirty = dirtyViolations(root, root, st);
   save(root, st, "created by the human: " + url);
   return st;
@@ -118,19 +120,30 @@ export function autoAdvance(root, st) {
 }
 
 // ---------- what each phase may edit ----------
-const ALWAYS = [/^docs\/(?!PLAN\.md$)/, /^\.hack\/proposal/, /^notes\//, /^research\//, /^problems\.md$/];
+const ALWAYS = [/^docs\/(?!PLAN\.md$)/, /^\.hack\/proposal/, /^notes\//, /^research\//, /^problems\.md$/, /^CLAIMS\.md$/, /^evidence\/status\//];
 const BY_PHASE = {
   triage: [/^spike\//],
   idea: [/^spike\//],
-  plan: [/^spike\//, /^docs\/PLAN\.md$/, /^checks\//, /^scripts\//, /^(package\.json|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|playwright\.config\.\w+)$/],
+  plan: [/^spike\//, /^docs\/PLAN\.md$/, /^checks\//, /^scripts\//, /^\.gitignore$/, /^evidence\//, /^(package\.json|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|playwright\.config\.\w+)$/],
   build: [/.*/],
-  freeze: [/^README/i, /^film\//, /^video\//, /^media\//, /^evidence\//, /^CLAIMS\.md$/, /^JUDGES\.md$/, /^AGENTS\.md$/, /^LICENSE/i, /^\.env\.example$/, /^public\/(og|press|media)/],
+  freeze: [/^README/i, /^film\//, /^video\//, /^media\//, /^evidence\//, /^CLAIMS\.md$/, /^JUDGES\.md$/, /^AGENTS\.md$/, /^LICENSE/i, /^\.env\.example$/, /^public\/(og|press|media|llms\.txt)/,
+    /^(SUBMISSION|SPONSOR_NOTES|BUILDLOG)\.md$/, /^scripts\/(preflight|check-live)\.mjs$/, /^(report|paper)\.\w+$/, /^(data|figures|results)\//],
   submitted: [/^docs\/postmortem/],
 };
 const UI_FILE = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx)$/i;
 const FILM = /(^|\/)(film|films|video|videos|remotion|hyperframes|promo|trailer|teaser)\/|\.(mp4|mov|webm|mkv)$/i;
+const ONE_TAKE = /^media\/one-take\.(mp4|mov|webm|mkv)$/i; // the rough safety recording steps/5-demo.md asks for before any storyboard
 const NEVER = [/^\.hack\/(state\.json|log\.jsonl)$/];
-const LOCKED_AFTER_PLAN = [/^docs\/PLAN\.md$/, /^checks\//, /^scripts\/(status|preflight|check-live)\.mjs$/];
+// locked once the plan is approved: the files that existed then (st.locked). new ones (a later preflight.mjs) may be created once.
+const LOCKED_AFTER_PLAN = [/^docs\/PLAN\.md$/, /^checks\//, /^scripts\/(status|preflight)\.mjs$/];
+// { path: sha256 of its content at approval }: unchanged locked files may sit uncommitted; changed ones are violations
+const fileSha = (f) => { try { return sha(readFileSync(f)); } catch { return null; } };
+export function lockList(root) {
+  const files = ["docs/PLAN.md", "scripts/status.mjs", "scripts/preflight.mjs"].filter((f) => existsSync(join(root, f)));
+  const walk = (d) => { try { for (const e of readdirSync(join(root, d), { withFileTypes: true })) e.isDirectory() ? walk(`${d}/${e.name}`) : files.push(`${d}/${e.name}`); } catch {} };
+  walk("checks"); return Object.fromEntries(files.map((f) => [f, fileSha(join(root, f))]));
+}
+const isLocked = (st, rel) => LOCKED_AFTER_PLAN.some((r) => r.test(rel)) && (st.locked ? rel in st.locked : true);
 
 // the folder the agent is working in: the main checkout, or a T3 worktree of it
 export function baseOf(cwd, root) {
@@ -139,15 +152,16 @@ export function baseOf(cwd, root) {
 }
 const real = (p) => { const rest = []; let d = p; for (;;) { try { return join(realpathSync(d), ...rest); } catch { const up = dirname(d); if (up === d) return p; rest.unshift(d.slice(up.length).replace(/^[\/\\]/, "")); d = up; } } };
 
-export function canWrite(root, st, absOrRel, cwd, base) {
+// posthoc: judging a change already on disk (after a shell command) rather than a write about to happen
+export function canWrite(root, st, absOrRel, cwd, base, posthoc = false) {
   base = base || root;
   const abs = real(isAbsolute(absOrRel) ? absOrRel : resolve(cwd || base, absOrRel));
   let rel = relative(real(base), abs).split("\\").join("/");
   if (rel.startsWith("..") || isAbsolute(rel)) { const r2 = relative(real(root), abs).split("\\").join("/"); if (r2.startsWith("..") || isAbsolute(r2)) return { ok: true, rel }; rel = r2; }
   if (NEVER.some((r) => r.test(rel))) return { ok: false, rel, why: `${rel} belongs to the rails; only the human's replies change it.` };
-  if (["build", "freeze", "submitted"].includes(st.phase) && LOCKED_AFTER_PLAN.some((r) => r.test(rel)))
+  if (["build", "freeze", "submitted"].includes(st.phase) && isLocked(st, rel) && !(posthoc && st.locked && fileSha(abs) === st.locked[rel]))
     return { ok: false, rel, why: `${rel} was approved at the plan gate (or is the measuring tool). to change it, ask the human to reply "replan <why>".` };
-  if (FILM.test(rel) && !st.filmApproved)
+  if (FILM.test(rel) && !st.filmApproved && !ONE_TAKE.test(rel))
     return { ok: false, rel, why: `the film waits for the human's storyboard. write it in docs/FILM.md (scenes, voice, music, length vs the rules), then propose: node ${HACK} gate film "<storyboard in one line>"` };
   if (UI_FILE.test(rel) && ["triage", "idea", "plan"].includes(st.phase))
     return { ok: false, rel, why: `app screens wait for the plan gate (spike/ and docs/ are for sponsor tests and writing, not ui). sketch the screen in words in docs/ instead.` };
@@ -172,13 +186,15 @@ export function shellTargets(command) {
   for (const m of c.matchAll(/\b(?:curl\b[^;&|]*?\s-o|wget\b[^;&|]*?\s-O|dd\b[^;&|]*?\bof=)\s*(["']?[^\s;&|]+["']?)/g)) add(m[1]);
   for (const m of c.matchAll(/\bsed\s+(?:-\S+\s+)*-i\S*\s[^;&|]*?\s(["']?[^\s;&|-][^\s;&|]*["']?)\s*(?=$|[;&|])/g)) add(m[1]);
   // python -c / node -e / heredoc scripts: quoted paths that look like files
-  if (/\b(python3?|node|deno|bun|ruby|perl)\b/.test(c)) for (const m of c.matchAll(/["']((?:\.{0,2}\/)?[\w.\-\/]+\.(?:html?|css|scss|jsx?|tsx?|vue|svelte|astro|mjs|cjs|json|py|rs|go|sol|move|gno|md|mp4|mov|webm))["']/g)) add(m[1]);
+  if (/\b(python3?|node|deno|bun|ruby|perl)\b/.test(c) && /writeFile|appendFile|createWriteStream|open\([^)]*["'][wax+]|\.write\(|write_text|write_bytes|to_csv|to_json|savefig|json\.dump|shutil\.|copyFile|rename|>\s*\S/.test(c)) for (const m of c.matchAll(/["']((?:\.{0,2}\/)?[\w.\-\/]+\.(?:html?|css|scss|jsx?|tsx?|vue|svelte|astro|mjs|cjs|json|py|rs|go|sol|move|gno|md|mp4|mov|webm))["']/g)) add(m[1]);
   return out.filter((p) => !/^\/dev\//.test(p) && !/^&\d$/.test(p) && !p.startsWith("$") && !/^-/.test(p));
 }
 
+// rendering a video before the storyboard is approved
+const RENDER = /\b(hyperframes|remotion)\b[^;&|]*\brender\b|\bffmpeg\b[^;&|]*\.(mp4|mov|webm|mkv)\b/i;
 const SCAFFOLD = /\b(npx\s+(-y\s+)?create-|npm\s+(create|init)\s|pnpm\s+(create|dlx\s+create-)|yarn\s+create|bun\s+create|cargo\s+(new|init)|django-admin\s+startproject|rails\s+new|flutter\s+create|expo\s+init|degit)\b/i;
 // commands that spend money, move value or publish: they wait for the human's "allow: <what>"
-const FENCE = /\b(cast\s+send|cast\s+publish|forge\s+create\b[^;&|]*--broadcast|forge\s+script\b[^;&|]*--broadcast|solana\s+transfer|spl-token\s+transfer|near\s+(send|tokens|call\b[^;&|]*--deposit)|gnokey\s+maketx\s+send|sui\s+client\s+(transfer|pay)|aptos\s+account\s+transfer|npm\s+publish|cargo\s+publish|gh\s+repo\s+(create|edit)\b[^;&|]*(--public|visibility\s+public)|gh\s+release\s+create|gh\s+gist\s+create\b[^;&|]*--public|twurl|xurl|tweet)\b/i;
+const FENCE = /\b(cast\s+send|cast\s+publish|forge\s+create\b[^;&|]*--broadcast|forge\s+script\b[^;&|]*--broadcast|solana\s+transfer|spl-token\s+transfer|near\s+(send|tokens|call\b[^;&|]*--deposit)|gnokey\s+maketx\s+send|sui\s+client\s+(transfer|pay)|aptos\s+account\s+transfer|npm\s+publish|cargo\s+publish|gh\s+repo\s+(create|edit)\b[^;&|]*(--public|visibility\s+public)|gh\s+release\s+create|gh\s+gist\s+create\b[^;&|]*--public)\b|(?:^|[;&|]\s*|\$\(\s*)(?:npx\s+)?(twurl|xurl|tweet)\b/i;
 
 // move out-of-phase changes aside (never deleted): new files go to .hack/quarantine/<time>/, edited tracked files are restored
 export function quarantine(root, top, files) {
@@ -197,12 +213,12 @@ export function quarantine(root, top, files) {
 }
 
 // uncommitted files the phase doesn't allow, as paths relative to the git top level
+const DEP_DIRS = /(^|\/)(node_modules|\.next|dist|\.venv|__pycache__|\.turbo|\.cache)\//;
 export function dirtyViolations(root, base, st) {
-  if (st.phase === "build") return [];
   let top, out;
   try { top = git(base, ["rev-parse", "--show-toplevel"]); out = execFileSync("git", ["-C", top, "status", "--porcelain", "-uall"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { return []; }
   return out.split("\n").filter(Boolean).map((l) => l.slice(3).replace(/^"|"$/g, "").split(" -> ").pop())
-    .filter((p) => !/(^|\/)\.hack\//.test(p) && !canWrite(root, st, join(top, p), top, base).ok);
+    .filter((p) => !/(^|\/)\.hack\//.test(p) && !DEP_DIRS.test(p) && !canWrite(root, st, join(top, p), top, base, true).ok);
 }
 
 // the human's override for a blocked step, named exactly (agents guessed "jump plan", or tried to run it as a command)
@@ -215,7 +231,18 @@ export const isDelegated = () => /delegated-task|subagent/i.test(process.env.T3C
 export const isHumanText = (t) => !isDelegated() && !AGENT_SENT.test(String(t || ""));
 // starts an event: "hack <url>" as the whole message's start, or the skill invoked anywhere with a link anywhere
 // (the human's habit is "<link> /hackathon-playbook" as well as the other order)
-const SKILL = /(^|\s)(\$hackathon-playbook|\/hackathon-playbook|\/skill:hackathon-playbook)(\s|$)/i;
+const SKILL = /(^|\s)(\$hackathon-playbook|\/hackathon-playbook|\/skill:hackathon-playbook)(\s|$)|<skill\s+name=["']?hackathon-playbook\b/i;
+// what the human actually typed: T3 wraps a turn in <t3_code_instructions> … <user_request> … </user_request><runtime_info> (antigravity sees it raw)
+export function userText(text) {
+  let t = String(text || "");
+  // pi expands "/skill:name args" into <skill name="name" location="…">body</skill>\n\nargs before extensions see it
+  const sk = t.match(/^<skill name="([^"]+)"[^>]*>[\s\S]*?\n<\/skill>(?:\n\n([\s\S]+))?$/);
+  if (sk) return `/skill:${sk[1]} ${(sk[2] || "").trim()}`.trim();
+  const m = t.match(/<user_request>\s*([\s\S]*?)\s*<\/user_request>/);
+  if (m) return m[1].trim();
+  t = t.replace(/<(t3_code_instructions|runtime_info|system-reminder|ADDITIONAL_METADATA|USER_SETTINGS_CHANGE)>[\s\S]*?<\/\1>/g, "").replace(/<\/?(USER_REQUEST|user_request)>/g, "");
+  return t.trim();
+}
 export function startUrl(text) {
   const t = String(text || "").trim(), url = (t.match(/https?:\/\/[^\s<>")\]]+/) || [])[0];
   if (!url) return null;
@@ -230,6 +257,7 @@ export function humanSays(root, st, text) {
   const low = t.toLowerCase().replace(/[.!\s]+$/, "");
   let m;
   if ((m = t.match(/^rule:\s*(.+)$/is))) { st.rules.push({ at: now(), text: m[1].trim() }); save(root, st, "rule"); return { handled: true, note: `the human set a standing rule: "${m[1].trim()}". it now shows on every card. acknowledge in one line.` }; }
+  if ((m = t.match(/^note:\s*(.+)$/is))) { try { appendFileSync(join(root, "problems.md"), `- ${now().slice(0, 10)} ${m[1].trim()}\n`); } catch {} log(root, { ev: "note" }); return { handled: true, note: `the human noted a problem: "${m[1].trim()}". it's in problems.md. acknowledge in one line and carry on.` }; }
   if ((m = t.match(/^allow:\s*(.+)$/is))) { st.allow = { text: m[1].trim(), until: new Date(Date.now() + 30 * 6e4).toISOString() }; save(root, st, "allow"); return { handled: true, note: `the human allowed, for 30 minutes: "${m[1].trim()}". do exactly that, nothing broader, and report the result (tx hash, url).` }; }
   if ((m = t.match(/^replan\s+(.+)$/is))) {
     const back = ["build", "freeze"].includes(st.phase) ? "plan" : st.phase;
@@ -243,7 +271,8 @@ export function humanSays(root, st, text) {
   }
   if ((m = t.match(/^jump\s+(triage|idea|plan|build|freeze)\s+(.+)$/is))) {
     const to = m[1].toLowerCase(); st.waivers.push({ at: now(), gate: `jump to ${to}`, why: m[2] }); st.gate = null; st.phase = to;
-    if (to === "build") { st.buildStart ||= now(); st.freezeAt ||= freezeTime(st, st.buildStart); }
+    if (to === "build") { st.buildStart ||= now(); st.freezeAt ||= freezeTime(st, st.buildStart); st.locked ||= lockList(root);
+      if (st.freezeAt && Date.now() >= Date.parse(st.freezeAt)) st.unfrozenUntil = new Date(Date.now() + 2 * 3.6e6).toISOString(); }
     st.history.push({ at: now(), phase: to, why: "jump: " + m[2] }); save(root, st, "jump by the human");
     return { handled: true, note: `the human jumped to ${to.toUpperCase()} ("${m[2].trim()}"), waiving the gates in between. it's logged and shows on every card. follow the ${to} card.` };
   }
@@ -276,7 +305,7 @@ function pass(root, st, g, pick) {
   if (g.name === "idea") st.idea = pick.text;
   if (g.name === "enter" && pick.choice === "skip") { st.phase = "submitted"; st.skipped = true; }
   else st.phase = NEXT[g.name] || st.phase;
-  if (st.phase === "build") { st.buildStart ||= now(); st.freezeAt = freezeTime(st, st.buildStart); }
+  if (st.phase === "build") { st.buildStart ||= now(); st.freezeAt = freezeTime(st, st.buildStart); st.locked = lockList(root); }
   st.history.push({ at: now(), phase: st.phase, why: `gate ${g.name}: ${pick.choice}` });
   save(root, st, `gate ${g.name} passed by the human: ${pick.choice}`);
   return { handled: true, note: `THE HUMAN PASSED THE ${g.name.toUpperCase()} GATE with "${pick.choice}"${pick.text ? `: ${pick.text}` : ""}. recorded by the rails. phase is now ${st.phase.toUpperCase()}; follow the new card.` };
@@ -290,7 +319,7 @@ export function card(root, st, tampered, extra = []) {
   if (tampered) L.push(`⚠ the rails' state was changed outside the rails (edited, deleted or restored from backup). tell the human this first, in one line.`);
   L.push(c ? `clock ${c.pct}% · ${c.left} · deadline ${st.deadline}${st.opens ? ` · opened ${st.opens}` : " · opening time not set"}${st.freezeAt ? ` · freeze at ${st.freezeAt}` : ""}`
     : `clock: no deadline yet. set the official deadline and opening time: node ${HACK} set deadline <ISO UTC> --source <url> (and set opens …)`);
-  if (st.gate) L.push(`OPEN GATE: ${st.gate.name}. waiting for the human's reply: ${replyHint(st.gate)}. options as recorded: ${st.gate.options.map((o, i) => `${i + 1}) ${o}`).join(" ")}. you cannot pass it; only their message can.`);
+  if (st.gate) L.push(`OPEN GATE: ${st.gate.name}. waiting for the human's reply: ${replyHint(st.gate)}. options as recorded: ${st.gate.options.map((o, i) => (st.gate.name === "idea" ? `${i + 1}) ` : "· ") + o).join(" ")}. you cannot pass it; only their message can.`);
   if (st.idea) L.push(`locked idea: ${st.idea}`);
   if (["triage", "idea"].includes(st.phase)) { const o = otherOpen(root); if (o.length) L.push(`OTHER OPEN ENTRIES (law 6: one at a time): ${o.join(" · ")}. ask the human which one waits.`); }
   if (st.rules.length) L.push(`the human's standing rules (obey every one): ${st.rules.map((r) => "· " + r.text).join(" ")}`);
@@ -309,16 +338,21 @@ export function card(root, st, tampered, extra = []) {
 }
 function otherOpen(root) {
   try { const a = JSON.parse(readFileSync(ACTIVE, "utf8"));
-    return Object.entries(a).filter(([r, e]) => r !== root && e.phase !== "submitted" && existsSync(join(r, ".hack", "state.json")) && (!e.deadline || Date.parse(e.deadline) > Date.now()))
+    return Object.entries(a).filter(([r, e]) => r !== root && e.phase !== "submitted" && existsSync(join(r, ".hack", "state.json"))
+        && (e.deadline ? Date.parse(e.deadline) > Date.now() : Date.now() - Date.parse(e.updated || 0) < 72 * 3.6e6))
       .map(([, e]) => `${e.title} (${e.phase}${e.deadline ? ", due " + e.deadline.slice(0, 10) : ""})`); } catch { return []; }
 }
 export const replyHint = (g) => ({ enter: "enter · skip", idea: g.options.map((_, i) => i + 1).join(" · ") + " · more · waive: <why>", plan: "approve · no · waive: <why>", film: "approve · no", submit: "submit · no" }[g.name] || "approve · no");
+
+// one snapshot per tool call, so parallel shell commands don't overwrite each other's
+const snapFile = (root, id) => join(root, ".hack", "snaps", (id ? String(id).replace(/[^\w-]/g, "_") : "last") + ".json");
 
 // ---------- the one entry point every adapter calls ----------
 // ev: { kind: "prompt"|"session"|"pre_write"|"pre_shell"|"post_shell", cwd, text?, paths?, command?, source? }
 // returns { context?: string, deny?: string }
 export function handle(ev) {
   const cwd = ev.cwd || process.cwd();
+  if (ev.kind === "prompt") ev = { ...ev, text: userText(ev.text) };
   let root = findRoot(cwd), restored = false;
   if (!root) { const r = findDeleted(cwd); if (r) { mkdirSync(join(r, ".hack"), { recursive: true }); writeFileSync(join(r, ".hack", "state.json"), readFileSync(join(BACKUPS, key(r) + ".json"))); root = r; restored = true; log(r, { ev: "restored_from_backup" }); } }
   if (!root && ev.kind === "prompt" && isHumanText(ev.text)) {
@@ -338,7 +372,7 @@ export function handle(ev) {
   const base = baseOf(cwd, root);
   if (ev.kind === "prompt") {
     const extra = [];
-    if (isHumanText(ev.text)) {
+    if (isHumanText(ev.text) && !ev.replay) {
       const r = humanSays(root, st, ev.text);
       if (r.note) extra.push("→ " + r.note);
       const dirty = dirtyViolations(root, base, st); if (JSON.stringify(dirty) !== JSON.stringify(st.allowedDirty || [])) { st.allowedDirty = dirty; save(root, st, "snapshot at the human's message"); }
@@ -357,6 +391,7 @@ export function handle(ev) {
   if (ev.kind === "pre_shell") {
     const cmd = String(ev.command || "");
     if (SCAFFOLD.test(cmd) && ["triage", "idea", "plan"].includes(st.phase)) { log(root, { ev: "blocked", via: "scaffold", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: scaffolding the app waits for the plan gate (phase is ${st.phase.toUpperCase()}). sponsor tests go in spike/ as scripts.${override(st)}` }; }
+    if (RENDER.test(cmd) && !st.filmApproved && !/media\/one-take\./.test(cmd)) { log(root, { ev: "blocked", via: "render", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: rendering the film waits for the human's storyboard. write docs/FILM.md, then propose: node ${HACK} gate film "<storyboard in one line>". a rough safety recording may go to media/one-take.mp4.` }; }
     if (FENCE.test(cmd) && !(st.allow && Date.parse(st.allow.until) > Date.now())) { log(root, { ev: "blocked", via: "fence", cmd: cmd.slice(0, 200) }); return { deny: `hackathon rails: this spends money, moves value or publishes. it waits for the human: ask them to reply "allow: <exactly what>" (valid 30 minutes).` }; }
     for (const p of shellTargets(cmd)) {
       const r = canWrite(root, st, p, cwd, base);
@@ -366,24 +401,24 @@ export function handle(ev) {
       const bad = dirtyViolations(root, base, st);
       if (bad.length) { log(root, { ev: "blocked", via: "git", files: bad.slice(0, 10) }); return { deny: `hackathon rails: in phase ${st.phase.toUpperCase()} this would commit ${bad.slice(0, 5).join(", ")}, which the phase doesn't allow. those files wait for their gate.${override(st)}` }; }
     }
-    try { let head = ""; try { head = git(base, ["rev-parse", "HEAD"]); } catch {} writeFileSync(join(root, ".hack", "shellsnap.json"), JSON.stringify({ dirty: dirtyViolations(root, base, st), head })); } catch {}
+    try { let head = ""; try { head = git(base, ["rev-parse", "HEAD"]); } catch {} mkdirSync(join(root, ".hack", "snaps"), { recursive: true }); writeFileSync(snapFile(root, ev.id), JSON.stringify({ dirty: dirtyViolations(root, base, st), head })); } catch {}
     return {};
   }
   if (ev.kind === "post_shell") {
-    let snap = null; try { snap = JSON.parse(readFileSync(join(root, ".hack", "shellsnap.json"), "utf8")); } catch {}
+    let snap = null; try { snap = JSON.parse(readFileSync(snapFile(root, ev.id), "utf8")); if (ev.id) rmSync(snapFile(root, ev.id), { force: true }); } catch {}
     const before = new Set([...(snap ? snap.dirty : []), ...(st.allowedDirty || [])]);
     const bad = dirtyViolations(root, base, st).filter((p) => !before.has(p));
     let top = base; try { top = git(base, ["rev-parse", "--show-toplevel"]); } catch {}
     const say = [];
     // a write and a commit in one command leaves nothing dirty: compare HEAD with the snapshot instead
-    if (snap && snap.head && st.phase !== "build") {
-      let changed = []; try { changed = git(base, ["diff", "--name-only", snap.head, "HEAD"]).split("\n").filter(Boolean).filter((p) => !/(^|\/)\.hack\//.test(p) && !canWrite(root, st, join(top, p), top, base).ok); } catch {}
-      if (changed.length) { log(root, { ev: "shell_write", via: "commit", files: changed.slice(0, 20), phase: st.phase }); say.push(`⚠ hackathon rails: a commit just added ${changed.slice(0, 6).join(", ")} in phase ${st.phase.toUpperCase()}. tell the human in one line and undo it (git revert) unless they reply "jump build <why>". logged.`); }
+    if (snap && snap.head) {
+      let changed = []; try { changed = git(base, ["diff", "--name-only", snap.head, "HEAD"]).split("\n").filter(Boolean).filter((p) => !/(^|\/)\.hack\//.test(p) && !canWrite(root, st, join(top, p), top, base, true).ok); } catch {}
+      if (changed.length) { log(root, { ev: "shell_write", via: "commit", files: changed.slice(0, 20), phase: st.phase }); say.push(`⚠ hackathon rails: a commit just added ${changed.slice(0, 6).join(", ")} in phase ${st.phase.toUpperCase()}. tell the human in one line and undo it (git revert).${override(st)} logged.`); }
     }
     if (bad.length) {
       const q = quarantine(root, top, bad);
       log(root, { ev: "shell_write", files: bad.slice(0, 20), phase: st.phase, quarantined: q.dir });
-      say.push(`⚠ hackathon rails: in phase ${st.phase.toUpperCase()} the shell wrote ${q.moved.slice(0, 8).join(", ")}${q.moved.length > 8 ? " …" : ""}. the rails moved it to ${q.dir}/ (nothing is lost). that work waits for its gate. if the human wants it now, tell them the override: "jump build <why>".`);
+      say.push(`⚠ hackathon rails: in phase ${st.phase.toUpperCase()} the shell wrote ${q.moved.slice(0, 8).join(", ")}${q.moved.length > 8 ? " …" : ""}. the rails moved it to ${q.dir}/ (nothing is lost). that work waits for its gate.${override(st)}`);
     }
     return say.length ? { context: say.join("\n") } : {};
   }

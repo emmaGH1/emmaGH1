@@ -4,7 +4,7 @@
 
 run: stop
 
-> `run: working` lets the keep-going hook keep the agent on the next red step between check-ins; `run: stop` ends it. a `blocked: <what>` line also stops it. phase, gates and the human's rules live in `.hack/state.json` (the rails), not here.
+> `run: working` is read only by the optional keep-going hook (not installed by default). phase, gates and the human's rules live in `.hack/state.json` (the rails), not here.
 
 ## next action
 

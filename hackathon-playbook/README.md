@@ -9,7 +9,7 @@ v6 makes the machine hold the process:
 | before | v6 |
 |---|---|
 | paste link + skill → the agent suggests a build | `hack <link>` (or the skill with a link) creates `.hack/` in **triage**: six questions to you, the rules and form read verbatim, the gate tried, then an enter/skip card |
-| the skill is in the first message, lost after compaction or a provider switch | the **phase card** is injected into every prompt, compaction and switch, in claude, codex and pi alike (verified on this vps) |
+| the skill is in the first message, lost after compaction or a provider switch | the **phase card** is injected into every prompt, compaction and switch, in claude, codex, pi and antigravity alike (verified on this vps) |
 | approvals were chat words ("ok let's get to work") | **gates pass only on your literal reply, one word per gate**: `enter`/`skip` · `1` `2` `3`/`more` (idea) · `approve` (plan, film) · `submit` · `waive: <why>`; "ok", "yes" and digits elsewhere decide nothing; agents have no approve command |
 | app code could start any time | app code is **refused** until the plan gate; obvious shell writes are refused, and anything that slips through goes to `.hack/quarantine/` |
 | films and polish ate 30–50% of the clock | the film waits for **your storyboard gate**; at 75% the app **freezes on its own**; fixes need `unfreeze <why>` |
@@ -91,7 +91,7 @@ hackathon-playbook/
     core.mjs  hack.mjs     ← the state, gates and phase rules; the agent's commands (no approve)
     cards/                 ← the phase cards injected into every prompt (triage · idea · plan · build · freeze · submitted)
     adapters/hook.mjs      ← claude code + codex hooks · adapters/pi.ts ← pi extension · adapters/antigravity.mjs ← antigravity hooks
-    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 72 tests with no model
+    install.mjs  test.mjs  ← one global install (--dry-run, --uninstall); 96 tests with no model
   templates/
     AGENTS.md  BRIEF.md  PLAN.md  STATE.md
     README.md  JUDGES.md  CLAIMS.md  check-live.mjs  run-demo.ts
@@ -99,7 +99,6 @@ hackathon-playbook/
     preflight.mjs          ← the submission rules, checked before freeze and before submitting
     SCORECARD.md           ← predicted score per criterion against past winners; the missing column is the build list
     claude/keep-going.mjs  ← stop hook: keeps the agent on the next red step while STATE.md says run: working
-    pi/stay-on-course.ts   ← v4's pi extension (never loaded under T3; replaced by rails/)
     core/                  ← reusable parts: guard.ts, evidence.ts, telegram.ts
 ```
 

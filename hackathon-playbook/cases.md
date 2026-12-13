@@ -1,6 +1,6 @@
 # cases: why the playbook says what it says
 
-> the evidence behind the laws. read once per new event. dates are 2026. "built" means first to last commit in the repo.
+> the evidence behind the laws. read at the postmortem, or when a law seems wrong; not at every kickoff. dates are 2026. "built" means first to last commit in the repo.
 
 ## the win
 

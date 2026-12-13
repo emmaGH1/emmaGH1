@@ -16,7 +16,7 @@ the playbook is enforced by the machine, not by memory. `rails/` installs once f
 
 **starting an event:** the human types `hack <link>`, or the playbook skill with a link, in an empty project folder. that creates `.hack/` in triage; no build suggestion comes first.
 
-**the human's replies** (anything else is ordinary chat): `enter` / `skip` (the enter gate: take part or not) · `1` `2` `3` pick an idea · `more` (none of these) · `approve` (the plan or the film storyboard) · `submit` · `no` · `waive: <why>` (pass this gate without its work, logged); "ok", "yes", "go" decide nothing · `rule: <text>` (a standing rule, shown on every card) · `allow: <what>` (one money/transfer/publishing action, 30 minutes) · `replan <why>` (reopen the plan) · `unfreeze <why>` (2 hours of app fixes after the freeze) · `jump <phase> <why>` (go straight to a phase, logged as a waiver) · `note: <text>` · `status`.
+**the human's replies** (anything else is ordinary chat): `enter` / `skip` (the enter gate: take part or not) · `1` `2` `3` pick an idea · `more` (none of these) · `approve` (the plan or the film storyboard) · `submit` · `no` · `waive: <why>` (pass this gate without its work, logged); "ok", "yes", "go" decide nothing · `rule: <text>` (a standing rule, shown on every card) · `allow: <what>` (one money/transfer/publishing action, 30 minutes) · `replan <why>` (reopen the plan) · `unfreeze <why>` (2 hours of app fixes after the freeze) · `jump <phase> <why>` (go straight to a phase, logged as a waiver) · `note: <text>` (saved to problems.md by the rails) · `status` (ordinary chat: the agent runs the status board).
 
 `node ~/.hackgate/hack.mjs report` shows what the rails did: cards injected, edits blocked, gates, waivers. every postmortem starts with it.
 
@@ -49,14 +49,14 @@ the clock runs from **the event's opening** to the deadline; marks are percentag
 
 until the journey passes, the agent only works on the first step that isn't passing.
 
-every build reply starts with one line: `step 3 · build · clock 48% · next: J2 sponsor call`. no completion percentage.
+every reply starts with the rails' status line (`[build · 48% · 2d 3h left]`), then the next red step. no completion percentage.
 
-## the human decides (three things, plus approvals)
+## the human decides (the gates)
 
-1. **enter** (end of step 1) · 2. **which idea** (end of step 2) · 3. **submit** (end of step 6)
+**enter** (end of step 1) · **which idea** (end of step 2) · **the plan** (`approve`, end of step 2) · **the film storyboard** (`approve`) · **submit** (end of step 6). the rails hold each one until the human's word arrives.
 - **plan changes:** after the plan gate, `docs/PLAN.md` and `checks/` are locked by the rails. a change needs the human's `replan <why>`; the agent says what it costs on the clock first. a new feature or "10x" mid-build is a replan.
 - never spend money, submit, publish, post or contact organizers without the human's explicit yes.
-- **slow replies:** the human works from a phone and may not see a question for hours. on a blocking choice that is reversible (an idea detail, a design call, a scope cut), wait 20 minutes, then take the recommended option, log it in `docs/STATE.md` → decisions, and keep going. the three decisions above, money, publishing and anything irreversible always wait.
+- **slow replies:** the human works from a phone and may not see a question for hours. on a blocking choice that is reversible (an idea detail, a design call, a scope cut), wait 20 minutes, then take the recommended option, log it in `docs/STATE.md` → decisions, and keep going. the gates above, money, publishing and anything irreversible always wait.
 
 ## steps
 
